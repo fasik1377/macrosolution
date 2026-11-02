@@ -10,3 +10,7 @@ node_modules/
 # Build files
 out/
 dist/
+
+# Local secrets (never commit)
+.env*.local
+.env

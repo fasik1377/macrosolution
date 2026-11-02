@@ -4,8 +4,7 @@ import nodemailer from "nodemailer";
 // nodemailer needs Node.js APIs (net/tls), so this route must not run on the Edge runtime.
 export const runtime = "nodejs";
 
-// TODO: switch back to "info@macrosolution.mu" once the form is confirmed working.
-const CONTACT_TO_EMAIL = process.env.CONTACT_TO_EMAIL || "fasikabera1@gmail.com";
+const CONTACT_TO_EMAIL = process.env.CONTACT_TO_EMAIL || "info@macrosolution.mu";
 
 type ContactPayload = {
   name: string;
