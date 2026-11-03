@@ -11,7 +11,7 @@ export default function Navbar() {
   const [open, setOpen] = useState(false);
   const [isMobile, setIsMobile] = useState(true);
   const pathname = usePathname();
-
+// comment
   useEffect(() => {
     const mobileQuery = window.matchMedia("(max-width: 767px)");
     const updateIsMobile = () => setIsMobile(mobileQuery.matches);
