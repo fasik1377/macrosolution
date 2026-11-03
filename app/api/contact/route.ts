@@ -44,62 +44,47 @@ async function sendWithSmtp(data: ContactPayload, subject: string) {
     ["Message", data.message],
   ];
 
-  await transporter.sendMail({
-    // Most SMTP providers reject mail whose From does not match the authenticated account,
-    // so the visitor's address goes in Reply-To instead.
-    from: `"Macro Solution Website" <${process.env.SMTP_FROM || process.env.SMTP_USER}>`,
-    to: CONTACT_TO_EMAIL,
-    replyTo: `"${data.name.replace(/"/g, "")}" <${data.email}>`,
-    subject,
-    text: rows.map(([label, value]) => `${label}: ${value}`).join("\n\n"),
-    html: `<table cellpadding="8" style="border-collapse:collapse;font-family:Arial,sans-serif;font-size:14px">
+  const fromAddress = process.env.SMTP_FROM || process.env.SMTP_USER;
+  const rowsText = rows.map(([label, value]) => `${label}: ${value}`).join("\n\n");
+  const rowsHtml = `<table cellpadding="8" style="border-collapse:collapse;font-family:Arial,sans-serif;font-size:14px">
 ${rows
   .map(
     ([label, value]) =>
       `<tr><td style="border:1px solid #ddd;font-weight:bold;vertical-align:top">${label}</td><td style="border:1px solid #ddd;white-space:pre-wrap">${escapeHtml(value)}</td></tr>`
   )
   .join("\n")}
-</table>`,
-  });
-}
+</table>`;
 
-async function sendWithFormSubmit(data: ContactPayload, subject: string, request: NextRequest) {
-  const formData = new FormData();
-  formData.append("name", data.name);
-  formData.append("company", data.company);
-  formData.append("email", data.email);
-  formData.append("solution", data.solution);
-  formData.append("message", data.message);
-  formData.append("_subject", subject);
-  formData.append("_replyto", data.email);
-  formData.append("_template", "table");
-  formData.append("_captcha", "false");
-
-  const origin = request.headers.get("origin") || request.nextUrl.origin;
-  const response = await fetch(`https://formsubmit.co/ajax/${CONTACT_TO_EMAIL}`, {
-    method: "POST",
-    headers: {
-      Accept: "application/json",
-      Origin: origin,
-      Referer: `${origin}/contact`,
-    },
-    body: formData,
+  await transporter.sendMail({
+    // Most SMTP providers reject mail whose From does not match the authenticated account,
+    // so the visitor's address goes in Reply-To instead.
+    from: `"Macro Solution Website" <${fromAddress}>`,
+    to: CONTACT_TO_EMAIL,
+    replyTo: `"${data.name.replace(/"/g, "")}" <${data.email}>`,
+    subject,
+    text: rowsText,
+    html: rowsHtml,
   });
 
-  // FormSubmit sometimes sends JSON with a text/html content type, so parse the body directly.
-  const text = await response.text();
-  let result: { success?: string | boolean; message?: string };
+  // Confirmation to the visitor. The inquiry has already reached the company at this point,
+  // so a failure here is logged but does not fail the submission.
   try {
-    result = JSON.parse(text);
-  } catch {
-    console.error("FormSubmit non-JSON response:", text);
-    throw new Error("FormSubmit returned an invalid response");
-  }
-
-  // FormSubmit answers 200 with success "false" (e.g. while the address is not yet activated).
-  if (!response.ok || String(result.success) !== "true") {
-    console.error(`FormSubmit error (HTTP ${response.status}):`, text);
-    throw new Error(result.message || "FormSubmit rejected the submission");
+    await transporter.sendMail({
+      from: `"Macro Solution" <${fromAddress}>`,
+      to: data.email,
+      replyTo: CONTACT_TO_EMAIL,
+      subject: "Your message has been sent - Macro Solution",
+      text: `Hello ${data.name},\n\nYour mail is sent and the company will contact you back soon!\n\nHere is a copy of your message:\n\n${rowsText}\n\nBest regards,\nMacro Solution\n${CONTACT_TO_EMAIL}`,
+      html: `<div style="font-family:Arial,sans-serif;font-size:14px;color:#222">
+<p>Hello ${escapeHtml(data.name)},</p>
+<p><strong>Your mail is sent and the company will contact you back soon!</strong></p>
+<p>Here is a copy of your message:</p>
+${rowsHtml}
+<p>Best regards,<br>Macro Solution<br><a href="mailto:${CONTACT_TO_EMAIL}">${CONTACT_TO_EMAIL}</a></p>
+</div>`,
+    });
+  } catch (error) {
+    console.error("Contact form confirmation email failed:", error);
   }
 }
 
@@ -125,14 +110,12 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: "Please enter a valid email address" }, { status: 400 });
     }
 
-    const subject = `New Contact Form Submission: ${data.solution || "General Inquiry"}`;
-    const smtpConfigured = process.env.SMTP_HOST && process.env.SMTP_USER && process.env.SMTP_PASS;
-
-    if (smtpConfigured) {
-      await sendWithSmtp(data, subject);
-    } else {
-      await sendWithFormSubmit(data, subject, request);
+    if (!process.env.SMTP_HOST || !process.env.SMTP_USER || !process.env.SMTP_PASS) {
+      throw new Error("SMTP is not configured: set SMTP_HOST, SMTP_USER and SMTP_PASS (see .env.example)");
     }
+
+    const subject = `New Contact Form Submission: ${data.solution || "General Inquiry"}`;
+    await sendWithSmtp(data, subject);
 
     return NextResponse.json({ success: true, message: "Email sent successfully" });
   } catch (error) {
