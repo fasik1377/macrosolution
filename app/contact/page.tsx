@@ -70,7 +70,7 @@ export default function ContactPage() {
     setErrorMessage("");
 
     try {
-      // Sent server-side with nodemailer (see app/api/contact/route.ts).
+      // Sent server-side with Mailtrap (see app/api/contact/route.ts).
       const response = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },

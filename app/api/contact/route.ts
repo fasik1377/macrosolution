@@ -4,7 +4,12 @@ import nodemailer from "nodemailer";
 // nodemailer needs Node.js APIs (net/tls), so this route must not run on the Edge runtime.
 export const runtime = "nodejs";
 
+// Contact form emails are sent with the Mailtrap Email API (Transactional Stream) when
+// MAILTRAP_API_TOKEN is set; the From address must be on a domain verified in Mailtrap.
+// Otherwise they are sent over SMTP (e.g. Gmail with an App Password) using nodemailer.
+const MAILTRAP_SEND_URL = "https://send.api.mailtrap.io/api/send";
 const CONTACT_TO_EMAIL = process.env.CONTACT_TO_EMAIL || "info@macrosolution.mu";
+const CONTACT_FROM_EMAIL = process.env.CONTACT_FROM_EMAIL || "info@macrosolution.mu";
 
 type ContactPayload = {
   name: string;
@@ -12,6 +17,16 @@ type ContactPayload = {
   email: string;
   solution: string;
   message: string;
+};
+
+type MailtrapEmail = {
+  from: { email: string; name: string };
+  to: { email: string; name?: string }[];
+  reply_to?: { email: string; name?: string };
+  subject: string;
+  text: string;
+  html: string;
+  category: string;
 };
 
 const escapeHtml = (value: string) =>
@@ -24,7 +39,22 @@ const escapeHtml = (value: string) =>
 
 const isValidEmail = (value: string) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
 
-async function sendWithSmtp(data: ContactPayload, subject: string) {
+async function sendWithMailtrap(email: MailtrapEmail) {
+  const response = await fetch(MAILTRAP_SEND_URL, {
+    method: "POST",
+    headers: {
+      Authorization: `Bearer ${process.env.MAILTRAP_API_TOKEN}`,
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify(email),
+  });
+
+  if (!response.ok) {
+    throw new Error(`Mailtrap error (HTTP ${response.status}): ${await response.text()}`);
+  }
+}
+
+async function sendWithSmtp(email: MailtrapEmail) {
   const port = Number(process.env.SMTP_PORT || 465);
   const transporter = nodemailer.createTransport({
     host: process.env.SMTP_HOST,
@@ -36,6 +66,24 @@ async function sendWithSmtp(data: ContactPayload, subject: string) {
     },
   });
 
+  const formatAddress = ({ email: address, name }: { email: string; name?: string }) =>
+    name ? `"${name.replace(/"/g, "")}" <${address}>` : address;
+
+  await transporter.sendMail({
+    // SMTP providers like Gmail only send as the authenticated account, so From uses SMTP_USER.
+    from: formatAddress({ email: process.env.SMTP_FROM || process.env.SMTP_USER || "", name: email.from.name }),
+    to: email.to.map(formatAddress),
+    replyTo: email.reply_to ? formatAddress(email.reply_to) : undefined,
+    subject: email.subject,
+    text: email.text,
+    html: email.html,
+  });
+}
+
+const sendEmail = (email: MailtrapEmail) =>
+  process.env.MAILTRAP_API_TOKEN ? sendWithMailtrap(email) : sendWithSmtp(email);
+
+async function sendContactEmails(data: ContactPayload) {
   const rows: [string, string][] = [
     ["Name", data.name],
     ["Company", data.company || "-"],
@@ -44,7 +92,6 @@ async function sendWithSmtp(data: ContactPayload, subject: string) {
     ["Message", data.message],
   ];
 
-  const fromAddress = process.env.SMTP_FROM || process.env.SMTP_USER;
   const rowsText = rows.map(([label, value]) => `${label}: ${value}`).join("\n\n");
   const rowsHtml = `<table cellpadding="8" style="border-collapse:collapse;font-family:Arial,sans-serif;font-size:14px">
 ${rows
@@ -55,24 +102,24 @@ ${rows
   .join("\n")}
 </table>`;
 
-  await transporter.sendMail({
-    // Most SMTP providers reject mail whose From does not match the authenticated account,
-    // so the visitor's address goes in Reply-To instead.
-    from: `"Macro Solution Website" <${fromAddress}>`,
-    to: CONTACT_TO_EMAIL,
-    replyTo: `"${data.name.replace(/"/g, "")}" <${data.email}>`,
-    subject,
+  // Inquiry to the company. Reply-To is the visitor so replying answers them directly.
+  await sendEmail({
+    from: { email: CONTACT_FROM_EMAIL, name: "Macro Solution Website" },
+    to: [{ email: CONTACT_TO_EMAIL }],
+    reply_to: { email: data.email, name: data.name },
+    subject: `New Contact Form Submission: ${data.solution || "General Inquiry"}`,
     text: rowsText,
     html: rowsHtml,
+    category: "Contact Form",
   });
 
   // Confirmation to the visitor. The inquiry has already reached the company at this point,
   // so a failure here is logged but does not fail the submission.
   try {
-    await transporter.sendMail({
-      from: `"Macro Solution" <${fromAddress}>`,
-      to: data.email,
-      replyTo: CONTACT_TO_EMAIL,
+    await sendEmail({
+      from: { email: CONTACT_FROM_EMAIL, name: "Macro Solution" },
+      to: [{ email: data.email, name: data.name }],
+      reply_to: { email: CONTACT_TO_EMAIL, name: "Macro Solution" },
       subject: "Your message has been sent - Macro Solution",
       text: `Hello ${data.name},\n\nYour mail is sent and the company will contact you back soon!\n\nHere is a copy of your message:\n\n${rowsText}\n\nBest regards,\nMacro Solution\n${CONTACT_TO_EMAIL}`,
       html: `<div style="font-family:Arial,sans-serif;font-size:14px;color:#222">
@@ -82,6 +129,7 @@ ${rows
 ${rowsHtml}
 <p>Best regards,<br>Macro Solution<br><a href="mailto:${CONTACT_TO_EMAIL}">${CONTACT_TO_EMAIL}</a></p>
 </div>`,
+      category: "Contact Form Confirmation",
     });
   } catch (error) {
     console.error("Contact form confirmation email failed:", error);
@@ -110,16 +158,16 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: "Please enter a valid email address" }, { status: 400 });
     }
 
-    if (!process.env.SMTP_HOST || !process.env.SMTP_USER || !process.env.SMTP_PASS) {
-      throw new Error("SMTP is not configured: set SMTP_HOST, SMTP_USER and SMTP_PASS (see .env.example)");
+    const smtpConfigured = process.env.SMTP_HOST && process.env.SMTP_USER && process.env.SMTP_PASS;
+    if (!process.env.MAILTRAP_API_TOKEN && !smtpConfigured) {
+      throw new Error("Email is not configured: set MAILTRAP_API_TOKEN or SMTP_HOST/SMTP_USER/SMTP_PASS (see .env.example)");
     }
 
-    const subject = `New Contact Form Submission: ${data.solution || "General Inquiry"}`;
-    await sendWithSmtp(data, subject);
+    await sendContactEmails(data);
 
     return NextResponse.json({ success: true, message: "Email sent successfully" });
   } catch (error) {
-    console.error("Contact form error:", error, error instanceof Error ? error.cause : "");
+    console.error("Contact form error:", error);
     return NextResponse.json(
       { error: "Sorry, our form could not send your message automatically. Your details are kept below." },
       { status: 500 }
