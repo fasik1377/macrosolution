@@ -1,0 +1,22 @@
+User-agent: *
+Allow: /
+
+# Block private and administrative areas
+Disallow: /admin/
+Disallow: /login/
+Disallow: /dashboard/
+Disallow: /wp-admin/
+Disallow: /wp-login.php/
+
+# Allow important resources
+Allow: /wp-admin/admin-ajax.php
+Allow: /*.css$
+Allow: /*.js$
+Allow: /*.jpg$
+Allow: /*.jpeg$
+Allow: /*.png$
+Allow: /*.webp$
+Allow: /*.svg$
+
+# Sitemap
+Sitemap: https://www.macrosolution.mu/sitemap.xml
