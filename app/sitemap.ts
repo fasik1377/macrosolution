@@ -1,16 +1,15 @@
 import type { MetadataRoute } from "next";
+import { SITE_URL } from "@/components/seo";
 
-// Served at /sitemap.xml (referenced from public/robots.txt).
-const SITE_URL = "https://www.macrosolution.mu";
-
+// Served at /sitemap.xml (referenced from public/robots.txt and public/llms.txt).
 export default function sitemap(): MetadataRoute.Sitemap {
   const lastModified = new Date();
 
   return [
-    { url: SITE_URL, lastModified, changeFrequency: "weekly", priority: 1 },
-    { url: `${SITE_URL}/services`, lastModified, changeFrequency: "monthly", priority: 0.9 },
-    { url: `${SITE_URL}/products`, lastModified, changeFrequency: "monthly", priority: 0.9 },
-    { url: `${SITE_URL}/about`, lastModified, changeFrequency: "monthly", priority: 0.7 },
-    { url: `${SITE_URL}/contact`, lastModified, changeFrequency: "yearly", priority: 0.7 },
+    { url: `${SITE_URL}/`, lastModified, changeFrequency: "weekly", priority: 1 },
+    { url: `${SITE_URL}/about`, lastModified, changeFrequency: "monthly", priority: 0.8 },
+    { url: `${SITE_URL}/products`, lastModified, changeFrequency: "weekly", priority: 0.9 },
+    { url: `${SITE_URL}/services`, lastModified, changeFrequency: "weekly", priority: 0.9 },
+    { url: `${SITE_URL}/contact`, lastModified, changeFrequency: "monthly", priority: 0.7 },
   ];
 }

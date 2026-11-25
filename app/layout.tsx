@@ -1,9 +1,13 @@
 import type { Metadata, Viewport } from "next";
+import { SITE_URL } from "@/components/seo";
 import "./globals.css";
 
+// Defaults; each page's layout sets its own title, description, canonical, social tags and schema.
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: "Macro Solution | ERP, POS, HRMS & IT Solutions Mauritius",
-  description: "Macro Solution builds ERP, POS, Payroll, HRMS, cloud, mobile, security, and custom IT solutions for businesses in Mauritius.",
+  description:
+    "End-to-end IT solutions in Mauritius across ERP, POS, PRIMUS HR & payroll, document management, cloud, security, and custom software.",
   icons: {
     icon: "/logo.png",
     shortcut: "/logo.png",

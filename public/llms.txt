@@ -1,0 +1,58 @@
+# Macro Solution Mauritius
+
+> Macro Solution Ltd is a Mauritius-based IT solutions company with 18+ years of experience delivering business software, technology services and IT infrastructure solutions.
+
+## Company Overview
+
+Macro Solution provides practical and integrated IT solutions for businesses in Mauritius. Its offerings include enterprise software, point-of-sale systems, human resource management, payroll, document management, cloud services, cybersecurity and custom software development.
+
+## Main Pages
+
+- [Homepage](https://www.macrosolution.mu/)
+- [About Macro Solution](https://www.macrosolution.mu/about)
+- [Products](https://www.macrosolution.mu/products)
+- [Services](https://www.macrosolution.mu/services)
+- [Contact](https://www.macrosolution.mu/contact)
+
+## Products and Solutions
+
+- POS Software
+- Optical POS Software
+- Payroll Management System
+- HR Management System
+- PRIMUS HR & Payroll
+- Enterprise Resource Planning (ERP)
+- Document Management System
+- Biometric Time & Attendance
+
+## IT Services
+
+- Custom Software Development
+- Website Development
+- Web Application Development
+- Mobile Application Development
+- ERP Implementation
+- POS Implementation
+- Payroll System Implementation
+- Document Management Solutions
+- Cloud Solutions
+- IT Infrastructure
+- Cybersecurity and IT Security
+- IT Support and Maintenance
+
+## Website Information
+
+- Website: https://www.macrosolution.mu
+- Company: Macro Solution Ltd
+- Country: Mauritius
+- Primary Focus: Business IT Solutions and Software
+- Main Language: English
+
+## Crawling and Discovery
+
+- [XML Sitemap](https://www.macrosolution.mu/sitemap.xml)
+- [Robots.txt](https://www.macrosolution.mu/robots.txt)
+
+## Content Usage
+
+Use the official website pages as the primary source for information about Macro Solution's products, services, company details and business offerings.
