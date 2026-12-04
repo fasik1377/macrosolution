@@ -17,33 +17,9 @@ const ContactScrollHero3D = dynamic(() => import("@/components/ContactScrollHero
   loading: () => <div aria-hidden="true" className="min-h-[34rem] md:min-h-[42rem]" />,
 });
 
-// EmailJS (https://www.emailjs.com) is used when these are set; otherwise the form posts to /api/contact.
-// The IDs and public key are public by design, since EmailJS is called from the browser.
-const EMAILJS_SERVICE_ID = process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID;
-const EMAILJS_TEMPLATE_ID = process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID;
-const EMAILJS_AUTOREPLY_TEMPLATE_ID = process.env.NEXT_PUBLIC_EMAILJS_AUTOREPLY_TEMPLATE_ID;
-const EMAILJS_PUBLIC_KEY = process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY;
-
-// Web3Forms (https://web3forms.com) is used when EmailJS is not configured. The key is public by design;
-// messages go to the inbox it was created for. Override with NEXT_PUBLIC_WEB3FORMS_KEY if it changes.
+// Contact form submissions are sent with Web3Forms (https://web3forms.com) from the browser.
+// The access key is public by design; messages go to the inbox it was created for.
 const WEB3FORMS_ACCESS_KEY = process.env.NEXT_PUBLIC_WEB3FORMS_KEY || "d1f49c01-9133-4373-9989-203c4e66b49d";
-
-async function sendWithEmailJs(templateId: string, templateParams: Record<string, string>) {
-  const response = await fetch("https://api.emailjs.com/api/v1.0/email/send", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({
-      service_id: EMAILJS_SERVICE_ID,
-      template_id: templateId,
-      user_id: EMAILJS_PUBLIC_KEY,
-      template_params: templateParams,
-    }),
-  });
-
-  if (!response.ok) {
-    throw new Error(`EmailJS error (HTTP ${response.status}): ${await response.text()}`);
-  }
-}
 
 const contactCards = [
   {
@@ -98,77 +74,31 @@ export default function ContactPage() {
     setErrorMessage("");
 
     try {
-      if (EMAILJS_SERVICE_ID && EMAILJS_TEMPLATE_ID && EMAILJS_PUBLIC_KEY) {
-        // Sent from the browser with EmailJS. The recipient (info@macrosolution.mu) is set in the template.
-        const templateParams = {
+      // Web3Forms' free plan only accepts browser submissions, so this is sent client-side.
+      const response = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({
+          access_key: WEB3FORMS_ACCESS_KEY,
+          subject: `New Contact Form Submission: ${formData.solution || "General Inquiry"}`,
+          from_name: "Macro Solution Website",
           name: formData.name,
           company: formData.company || "-",
           email: formData.email,
           solution: formData.solution || "General Inquiry",
           message: formData.message,
-        };
-
-        await sendWithEmailJs(EMAILJS_TEMPLATE_ID, templateParams);
-
-        // Confirmation to the visitor. The inquiry has already been delivered, so a failure here
-        // is logged but does not fail the submission.
-        if (EMAILJS_AUTOREPLY_TEMPLATE_ID) {
-          await sendWithEmailJs(EMAILJS_AUTOREPLY_TEMPLATE_ID, templateParams).catch((error) =>
-            console.error("EmailJS confirmation email failed:", error)
-          );
-        }
-
-        setStatus("success");
-        setFormData({ name: "", company: "", email: "", solution: "", message: "" });
-        return;
-      }
-
-      if (WEB3FORMS_ACCESS_KEY) {
-        // Web3Forms delivers to the inbox the access key was created for (info@macrosolution.mu).
-        // Its free plan only accepts browser submissions, so this is sent client-side.
-        const response = await fetch("https://api.web3forms.com/submit", {
-          method: "POST",
-          headers: { "Content-Type": "application/json", Accept: "application/json" },
-          body: JSON.stringify({
-            access_key: WEB3FORMS_ACCESS_KEY,
-            subject: `New Contact Form Submission: ${formData.solution || "General Inquiry"}`,
-            from_name: "Macro Solution Website",
-            name: formData.name,
-            company: formData.company || "-",
-            email: formData.email,
-            solution: formData.solution || "General Inquiry",
-            message: formData.message,
-          }),
-        });
-
-        const data = await response.json();
-
-        if (response.ok && data.success) {
-          setStatus("success");
-          setFormData({ name: "", company: "", email: "", solution: "", message: "" });
-        } else {
-          console.error("Web3Forms error:", response.status, data);
-          setStatus("error");
-          setErrorMessage("Sorry, our form could not send your message automatically. Your details are kept below.");
-        }
-        return;
-      }
-
-      // Sent server-side with Mailtrap or SMTP (see app/api/contact/route.ts).
-      const response = await fetch("/api/contact", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(formData),
+        }),
       });
 
       const data = await response.json();
 
-      if (response.ok) {
+      if (response.ok && data.success) {
         setStatus("success");
         setFormData({ name: "", company: "", email: "", solution: "", message: "" });
       } else {
+        console.error("Web3Forms error:", response.status, data);
         setStatus("error");
-        setErrorMessage(data.error || "Failed to send message");
+        setErrorMessage("Sorry, our form could not send your message automatically. Your details are kept below.");
       }
     } catch (error) {
       console.error("Contact form error:", error);
