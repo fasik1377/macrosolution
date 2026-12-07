@@ -93,6 +93,18 @@ export default function ContactPage() {
       const data = await response.json();
 
       if (response.ok && data.success) {
+        // Send the visitor a copy of their message (see app/api/contact/route.ts). The inquiry has
+        // already reached the company, so a failure here is logged but does not fail the submission.
+        await fetch("/api/contact", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(formData),
+        })
+          .then(async (confirmation) => {
+            if (!confirmation.ok) console.error("Confirmation email failed:", await confirmation.text());
+          })
+          .catch((error) => console.error("Confirmation email failed:", error));
+
         setStatus("success");
         setFormData({ name: "", company: "", email: "", solution: "", message: "" });
       } else {

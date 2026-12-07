@@ -83,7 +83,9 @@ async function sendWithSmtp(email: MailtrapEmail) {
 const sendEmail = (email: MailtrapEmail) =>
   process.env.MAILTRAP_API_TOKEN ? sendWithMailtrap(email) : sendWithSmtp(email);
 
-async function sendContactEmails(data: ContactPayload) {
+// The inquiry itself reaches the company through Web3Forms (see app/contact/page.tsx); this route
+// only sends the visitor a copy of their message as a confirmation.
+async function sendConfirmationEmail(data: ContactPayload) {
   const rows: [string, string][] = [
     ["Name", data.name],
     ["Company", data.company || "-"],
@@ -102,38 +104,23 @@ ${rows
   .join("\n")}
 </table>`;
 
-  // Inquiry to the company. Reply-To is the visitor so replying answers them directly.
+  // Reply-To is the company inbox, so if the visitor replies it reaches info@macrosolution.mu.
   await sendEmail({
-    from: { email: CONTACT_FROM_EMAIL, name: "Macro Solution Website" },
-    to: [{ email: CONTACT_TO_EMAIL }],
-    reply_to: { email: data.email, name: data.name },
-    subject: `New Contact Form Submission: ${data.solution || "General Inquiry"}`,
-    text: rowsText,
-    html: rowsHtml,
-    category: "Contact Form",
-  });
-
-  // Confirmation to the visitor. The inquiry has already reached the company at this point,
-  // so a failure here is logged but does not fail the submission.
-  try {
-    await sendEmail({
-      from: { email: CONTACT_FROM_EMAIL, name: "Macro Solution" },
-      to: [{ email: data.email, name: data.name }],
-      reply_to: { email: CONTACT_TO_EMAIL, name: "Macro Solution" },
-      subject: "Your message has been sent - Macro Solution",
-      text: `Hello ${data.name},\n\nYour mail is sent and the company will contact you back soon!\n\nHere is a copy of your message:\n\n${rowsText}\n\nBest regards,\nMacro Solution\n${CONTACT_TO_EMAIL}`,
-      html: `<div style="font-family:Arial,sans-serif;font-size:14px;color:#222">
+    from: { email: CONTACT_FROM_EMAIL, name: "Macro Solution" },
+    to: [{ email: data.email, name: data.name }],
+    reply_to: { email: CONTACT_TO_EMAIL, name: "Macro Solution" },
+    subject: "We have received your message - Macro Solution",
+    text: `Hello ${data.name},\n\nThank you for contacting Macro Solution. Your message has been sent to our team at ${CONTACT_TO_EMAIL}.\n\nPlease wait patiently for our response - we will get back to you as soon as possible.\n\nHere is a copy of your message:\n\n${rowsText}\n\nBest regards,\nMacro Solution\n${CONTACT_TO_EMAIL}`,
+    html: `<div style="font-family:Arial,sans-serif;font-size:14px;color:#222">
 <p>Hello ${escapeHtml(data.name)},</p>
-<p><strong>Your mail is sent and the company will contact you back soon!</strong></p>
+<p>Thank you for contacting Macro Solution. <strong>Your message has been sent to our team at ${CONTACT_TO_EMAIL}.</strong></p>
+<p>Please wait patiently for our response - we will get back to you as soon as possible.</p>
 <p>Here is a copy of your message:</p>
 ${rowsHtml}
 <p>Best regards,<br>Macro Solution<br><a href="mailto:${CONTACT_TO_EMAIL}">${CONTACT_TO_EMAIL}</a></p>
 </div>`,
-      category: "Contact Form Confirmation",
-    });
-  } catch (error) {
-    console.error("Contact form confirmation email failed:", error);
-  }
+    category: "Contact Form Confirmation",
+  });
 }
 
 export async function POST(request: NextRequest) {
@@ -163,14 +150,11 @@ export async function POST(request: NextRequest) {
       throw new Error("Email is not configured: set MAILTRAP_API_TOKEN or SMTP_HOST/SMTP_USER/SMTP_PASS (see .env.example)");
     }
 
-    await sendContactEmails(data);
+    await sendConfirmationEmail(data);
 
-    return NextResponse.json({ success: true, message: "Email sent successfully" });
+    return NextResponse.json({ success: true, message: "Confirmation email sent" });
   } catch (error) {
-    console.error("Contact form error:", error);
-    return NextResponse.json(
-      { error: "Sorry, our form could not send your message automatically. Your details are kept below." },
-      { status: 500 }
-    );
+    console.error("Contact form confirmation email failed:", error);
+    return NextResponse.json({ error: "Could not send the confirmation email" }, { status: 500 });
   }
 }
