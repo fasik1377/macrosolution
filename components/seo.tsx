@@ -210,6 +210,42 @@ export const servicesSchema = {
   ],
 };
 
+export function serviceDetailSchema({ slug, name, description }: { slug: string; name: string; description: string }) {
+  const url = `${SITE_URL}/services/${slug}`;
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": `${url}#webpage`,
+        url,
+        name: `${name} | Macro Solution Mauritius`,
+        description,
+        isPartOf: { "@id": WEBSITE_ID },
+        about: { "@id": `${url}#service` },
+        inLanguage: "en-MU",
+        breadcrumb: {
+          "@type": "BreadcrumbList",
+          itemListElement: [
+            { "@type": "ListItem", position: 1, name: "Home", item: `${SITE_URL}/` },
+            { "@type": "ListItem", position: 2, name: "Services", item: `${SITE_URL}/services` },
+            { "@type": "ListItem", position: 3, name, item: url },
+          ],
+        },
+      },
+      {
+        "@type": "Service",
+        "@id": `${url}#service`,
+        name,
+        description,
+        url,
+        provider: { "@id": ORGANIZATION_ID },
+        areaServed: mauritius,
+      },
+    ],
+  };
+}
+
 export const contactSchema = {
   "@context": "https://schema.org",
   "@graph": [

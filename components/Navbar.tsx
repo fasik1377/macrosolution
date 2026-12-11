@@ -91,7 +91,7 @@ export default function Navbar() {
 
         <nav className="absolute left-1/2 z-10 hidden -translate-x-1/2 items-center gap-1 bg-transparent px-4 py-2.5 md:flex">
           {links.map((item) => {
-            const isActive = item.href === "/" ? pathname === "/" : pathname === item.href;
+            const isActive = item.href === "/" ? pathname === "/" : pathname === item.href || pathname.startsWith(`${item.href}/`);
             const isContact = item.href === "/contact";
 
             return (
@@ -164,7 +164,7 @@ export default function Navbar() {
           >
             <div className="flex flex-col gap-3 p-6">
               {links.map((item) => {
-                const isActive = item.href === "/" ? pathname === "/" : pathname === item.href;
+                const isActive = item.href === "/" ? pathname === "/" : pathname === item.href || pathname.startsWith(`${item.href}/`);
 
                 return (
                   <Link

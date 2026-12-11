@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion";
 import dynamic from "next/dynamic";
+import Link from "next/link";
 import { ArrowRight, Cpu, Layers3, Radar, Settings2, Workflow } from "lucide-react";
 
 import Footer from "@/components/Footer";
@@ -15,6 +16,8 @@ const ServicesScrollHero3D = dynamic(() => import("@/components/ServicesScrollHe
   ssr: false,
   loading: () => <div aria-hidden="true" className="min-h-[34rem] md:min-h-[42rem]" />,
 });
+
+const MotionLink = motion.create(Link);
 
 const approach = [
   "Discovery sessions that clarify your business vision, workflows, users, and technical priorities.",
@@ -66,10 +69,12 @@ export default function ServicesPage() {
               const Icon = service.icon;
 
               return (
-                <motion.article
-                  key={service.title}
+                <MotionLink
+                  key={service.slug}
+                  href={`/services/${service.slug}`}
+                  aria-label={`Learn more about ${service.title}`}
                   whileHover={{ y: -16, rotateX: 7, rotateY: index % 2 === 0 ? 8 : -8, scale: 1.03 }}
-                  className="group relative overflow-hidden rounded-[2rem] border border-white/12 bg-white/8 p-8 shadow-[0_26px_80px_rgba(0,0,0,0.24)] backdrop-blur-xl [transform-style:preserve-3d]"
+                  className="group relative flex flex-col overflow-hidden rounded-[2rem] border border-white/12 bg-white/8 p-8 outline-none focus-visible:ring-4 focus-visible:ring-cyan-300/70 shadow-[0_26px_80px_rgba(0,0,0,0.24)] backdrop-blur-xl [transform-style:preserve-3d]"
                 >
                   <div className="absolute -right-8 -top-8 h-28 w-28 rounded-full bg-button-blue/14 blur-2xl transition duration-500 group-hover:scale-150" />
                   <div className="absolute inset-0 bg-[linear-gradient(135deg,rgba(77,159,255,0.12),transparent_42%,rgba(255,255,255,0.05),rgba(77,159,255,0.08))]" />
@@ -83,7 +88,10 @@ export default function ServicesPage() {
                   </motion.div>
                   <h3 className="relative mt-6 text-2xl font-bold [transform:translateZ(26px)]">{service.title}</h3>
                   <p className="relative mt-4 leading-7 text-white/72">{service.description}</p>
-                </motion.article>
+                  <span className="relative mt-auto inline-flex items-center gap-2 pt-6 text-sm font-semibold uppercase tracking-[0.2em] text-cyan-200 transition group-hover:gap-3 group-hover:text-white">
+                    Learn more <ArrowRight size={16} />
+                  </span>
+                </MotionLink>
               );
             })}
           </div>

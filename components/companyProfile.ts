@@ -38,48 +38,56 @@ export const profileHighlights = [
 
 export const services = [
   {
+    slug: "enterprise-resource-planning",
     title: "Enterprise Resource Planning",
     description:
       "End-to-end ERP solutions for business sectors that need connected finance, stock, sales, purchasing, and operations.",
     icon: Database,
   },
   {
+    slug: "pos",
     title: "POS",
     description:
       "Easy-to-use, highly customizable point-of-sale software for small, medium, single-store, and multi-store retailers.",
     icon: MonitorSmartphone,
   },
   {
+    slug: "payroll-hr-software",
     title: "Payroll & HR Software",
     description:
       "Payroll, PAYE, CSG, NSF, customized payslips, reports, leave, time, attendance, and employee management.",
     icon: Users,
   },
   {
+    slug: "mobile-application-development",
     title: "Mobile Application Development",
     description:
       "Cost-effective iOS, Android, and Windows mobile applications that help teams, customers, and field users work from anywhere.",
     icon: Smartphone,
   },
   {
+    slug: "web-application-development",
     title: "Web Application Development",
     description:
       "Fast, maintainable web platforms for portals, dashboards, e-commerce, internal systems, and digital service delivery.",
     icon: Globe,
   },
   {
+    slug: "custom-software-development",
     title: "Custom Software Development",
     description:
       "Tailor-made business systems built around your workflows, users, and operational edge cases.",
     icon: Code2,
   },
   {
+    slug: "cloud-document-management",
     title: "Cloud & Document Management",
     description:
       "Affordable cloud, hosting, backup, licensing, implementation, and document management support for every organization size.",
     icon: Cloud,
   },
   {
+    slug: "it-security-hardware-networks",
     title: "IT Security, Hardware & Networks",
     description:
       "End-to-end data protection, infrastructure security, compliance, hardware supply, and network solutions.",
