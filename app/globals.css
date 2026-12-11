@@ -129,3 +129,20 @@ canvas {
     --orbit-radius: 23rem;
   }
 }
+
+/* Christmas snowfall (components/ChristmasEffects.tsx) */
+@keyframes christmas-snowfall {
+  from {
+    transform: translate3d(0, -2vh, 0);
+  }
+  to {
+    transform: translate3d(var(--snow-drift, 0px), 105vh, 0);
+  }
+}
+
+.christmas-snowflake {
+  animation-name: christmas-snowfall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  box-shadow: 0 0 6px rgba(255, 255, 255, 0.8);
+}
