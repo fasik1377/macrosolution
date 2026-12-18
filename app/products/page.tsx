@@ -8,6 +8,7 @@ import Footer from "@/components/Footer";
 import Navbar from "@/components/Navbar";
 import DataNetworkBackground from "@/components/DataNetworkBackground";
 import TechPageBackground from "@/components/TechPageBackground";
+import ProductVideoShowcase from "@/components/ProductVideoShowcase";
 import { products } from "@/components/companyProfile";
 import { fadeUp, stagger } from "@/components/motion";
 
@@ -41,6 +42,8 @@ export default function ProductsPage() {
       <ProductsScrollHero3D />
 
       <ProductPortfolio3D />
+
+      <ProductVideoShowcase />
 
       <section className="relative overflow-hidden py-12 text-white [perspective:2000px] md:py-14">
         <DataNetworkBackground variant="light" className="opacity-85" />
