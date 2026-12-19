@@ -44,7 +44,7 @@ export default function ServicesPage() {
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_12%_18%,rgba(77,159,255,0.12),transparent_24%),radial-gradient(circle_at_84%_70%,rgba(11,94,215,0.16),transparent_26%)]" />
         <motion.div
           aria-hidden="true"
-          animate={{ rotate: [0, 180, 360] }}
+          animate={{ transform: ["rotate(0deg)", "rotate(180deg)", "rotate(360deg)"] }}
           transition={{ duration: 26, repeat: Infinity, ease: "linear" }}
           className="absolute left-1/2 top-1/2 h-[26rem] w-[26rem] -translate-x-1/2 -translate-y-1/2 rounded-full border border-white/8 shadow-[0_0_90px_rgba(77,159,255,0.14)] md:h-[42rem] md:w-[42rem]"
         />
@@ -80,7 +80,7 @@ export default function ServicesPage() {
                   <div className="absolute inset-0 bg-[linear-gradient(135deg,rgba(77,159,255,0.12),transparent_42%,rgba(255,255,255,0.05),rgba(77,159,255,0.08))]" />
                   <div className="absolute inset-x-8 top-0 h-px bg-gradient-to-r from-transparent via-hover-blue/70 to-transparent" />
                   <motion.div
-                    animate={{ rotateY: [0, 12, 0, -12, 0], y: [0, -4, 0, 4, 0] }}
+                    animate={{ transform: ["translateY(0px) rotateY(0deg)", "translateY(-4px) rotateY(12deg)", "translateY(0px) rotateY(0deg)", "translateY(4px) rotateY(-12deg)", "translateY(0px) rotateY(0deg)"] }}
                     transition={{ duration: 5.8 + index * 0.18, repeat: Infinity, ease: "easeInOut" }}
                     className="relative flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-brand-blue to-button-blue text-white shadow-[0_18px_45px_rgba(11,94,215,0.28)] [transform:translateZ(34px)]"
                   >

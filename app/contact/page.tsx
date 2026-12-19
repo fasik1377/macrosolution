@@ -9,7 +9,7 @@ import Footer from "@/components/Footer";
 import Navbar from "@/components/Navbar";
 import DataNetworkBackground from "@/components/DataNetworkBackground";
 import TechPageBackground from "@/components/TechPageBackground";
-import { company, products } from "@/components/companyProfile";
+import { company, products, services } from "@/components/companyProfile";
 import { fadeUp, stagger } from "@/components/motion";
 
 const ContactScrollHero3D = dynamic(() => import("@/components/ContactScrollHero3D"), {
@@ -249,10 +249,9 @@ export default function ContactPage() {
                     {products.map((product) => (
                       <option key={product.title} value={product.title} className="text-black">{product.title}</option>
                     ))}
-                    <option value="Mobile Application Development" className="text-black">Mobile Application Development</option>
-                    <option value="Web Application Development" className="text-black">Web Application Development</option>
-                    <option value="Custom Software Development" className="text-black">Custom Software Development</option>
-                    <option value="IT Security, Hardware & Networks" className="text-black">IT Security, Hardware & Networks</option>
+                    {services.map((service) => (
+                      <option key={service.slug} value={service.title} className="text-black">{service.title}</option>
+                    ))}
                   </select>
                 </label>
               </div>

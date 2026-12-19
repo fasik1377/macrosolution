@@ -128,12 +128,9 @@ export const aboutSchema = {
 };
 
 const productList: [string, string][] = [
-  ["POS Software", "Customizable point-of-sale software for small and medium-sized businesses, including single-outlet and multi-store retail."],
-  ["Payroll & HR Management", "Payroll and human resource management software covering PAYE, CSG, NSF, payslips, leave, attendance and employee management."],
-  ["Optical POS", "Point-of-sale, CRM, inventory, stock management and invoicing software for optical retail stores."],
-  ["Enterprise Resource Planning", "ERP applications connecting finance, inventory, purchasing, sales and business operations."],
-  ["Document Management System", "Document management solutions for indexing, retrieval, archiving and enterprise records management."],
-  ["Biometric Time & Attendance", "Fingerprint-based employee attendance and workforce time management solutions."],
+  ["Primus HRMS Mauritius", "HR and payroll management software covering PAYE, CSG, NSF, payslips, leave, time and attendance and employee management."],
+  ["Primus POS Mauritius", "Customizable point-of-sale software for small and medium-sized businesses, including single-outlet and multi-store retail."],
+  ["Primus Stock & Inventory", "Stock and inventory management software for tracking stock levels, movements, purchases and valuations."],
 ];
 
 export const productsSchema = {
@@ -145,7 +142,7 @@ export const productsSchema = {
       url: `${SITE_URL}/products`,
       name: "Products | Macro Solution Mauritius",
       description:
-        "Explore POS, Optical POS, Payroll & HR Management, ERP, Document Management, and Biometric Time & Attendance solutions in Mauritius.",
+        "Explore Primus HRMS, Primus POS, and Primus Stock & Inventory: business software built for companies in Mauritius.",
       isPartOf: { "@id": WEBSITE_ID },
       about: { "@id": ORGANIZATION_ID },
       mainEntity: { "@id": `${SITE_URL}/products#product-list` },

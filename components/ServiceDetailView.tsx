@@ -66,13 +66,13 @@ export default function ServiceDetailView({ slug }: { slug: string }) {
             >
               <motion.div
                 aria-hidden="true"
-                animate={{ rotate: 360 }}
+                animate={{ transform: ["rotate(360deg)"] }}
                 transition={{ duration: 22, repeat: Infinity, ease: "linear" }}
                 className="absolute inset-0 rounded-full border border-dashed border-white/25"
               />
               <motion.div
                 aria-hidden="true"
-                animate={{ rotate: -360 }}
+                animate={{ transform: ["rotate(-360deg)"] }}
                 transition={{ duration: 30, repeat: Infinity, ease: "linear" }}
                 className="absolute inset-8 rounded-full border border-cyan-300/30 shadow-[0_0_80px_rgba(77,159,255,0.35)]"
               />

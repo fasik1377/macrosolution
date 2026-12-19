@@ -51,13 +51,13 @@ export default function AboutScrollHero3D() {
         />
         <motion.div
           aria-hidden="true"
-          animate={{ scale: [1, 1.08, 1], opacity: [0.14, 0.24, 0.14] }}
+          animate={{ opacity: [0.14, 0.24, 0.14], transform: ["scale(1)", "scale(1.08)", "scale(1)"] }}
           transition={{ duration: 7.2, repeat: Infinity, ease: "easeInOut" }}
           className="absolute left-[12%] top-[14%] h-44 w-44 rounded-full bg-cyan-200/18 blur-3xl md:h-64 md:w-64"
         />
         <motion.div
           aria-hidden="true"
-          animate={{ scale: [1, 1.12, 1], opacity: [0.1, 0.2, 0.1] }}
+          animate={{ opacity: [0.1, 0.2, 0.1], transform: ["scale(1)", "scale(1.12)", "scale(1)"] }}
           transition={{ duration: 8.6, repeat: Infinity, ease: "easeInOut" }}
           className="absolute right-[10%] bottom-[12%] h-40 w-40 rounded-full bg-sky-300/16 blur-3xl md:h-60 md:w-60"
         />
@@ -66,7 +66,7 @@ export default function AboutScrollHero3D() {
           <motion.span
             key={stream.className}
             aria-hidden="true"
-            animate={{ x: ["-20%", "120%"], opacity: [0, 1, 0] }}
+            animate={{ opacity: [0, 1, 0], transform: ["translateX(-20%)", "translateX(120%)"] }}
             transition={{ duration: 3.2, repeat: Infinity, ease: "easeInOut", delay: stream.delay }}
             className={`absolute h-px bg-[linear-gradient(90deg,transparent,rgba(255,255,255,0.05),rgba(255,255,255,0.78),rgba(186,230,253,0.4),transparent)] blur-[1px] ${stream.className}`}
           />
@@ -88,7 +88,7 @@ export default function AboutScrollHero3D() {
           className="absolute left-1/2 top-1/2 h-[26rem] w-[26rem] -translate-x-1/2 -translate-y-1/2 rounded-full border border-white/22 shadow-[0_0_90px_rgba(255,255,255,0.12)] md:h-[42rem] md:w-[42rem]"
         >
           <motion.div
-            animate={{ rotate: [0, -180, -360] }}
+            animate={{ transform: ["rotate(0deg)", "rotate(-180deg)", "rotate(-360deg)"] }}
             transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
             className="absolute inset-8 rounded-full border border-white/16"
           />
@@ -105,7 +105,7 @@ export default function AboutScrollHero3D() {
               <div className="absolute inset-0 bg-[linear-gradient(135deg,rgba(255,255,255,0.08),rgba(186,230,253,0.14)_38%,rgba(255,255,255,0.04)_60%,rgba(56,189,248,0.1))]" />
               <motion.div
                 aria-hidden="true"
-                animate={{ opacity: [0.12, 0.24, 0.12], x: ["-8%", "8%", "-8%"] }}
+                animate={{ opacity: [0.12, 0.24, 0.12], transform: ["translateX(-8%)", "translateX(8%)", "translateX(-8%)"] }}
                 transition={{ duration: 5.8, repeat: Infinity, ease: "easeInOut" }}
                 className="absolute inset-y-0 left-[-20%] w-1/2 bg-[linear-gradient(90deg,transparent,rgba(255,255,255,0.16),transparent)] skew-x-[-18deg]"
               />

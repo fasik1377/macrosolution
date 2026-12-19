@@ -37,11 +37,9 @@ export default function ContactScrollHero3D() {
     <section ref={sectionRef} className="relative min-h-[108vh] overflow-hidden text-white md:min-h-[112vh]">
       <div className="sticky top-0 flex min-h-screen items-center overflow-hidden bg-[#0000FF] pt-28">
         <DataNetworkBackground variant="dark" className="absolute inset-0 opacity-64" />
-        <motion.div
+        <div
           aria-hidden="true"
-          animate={{ backgroundPosition: ["0% 40%", "100% 60%", "0% 40%"] }}
-          transition={{ duration: 16, repeat: Infinity, ease: "easeInOut" }}
-          className="absolute inset-0 bg-[radial-gradient(circle_at_18%_16%,rgba(34,211,238,0.2),transparent_24%),radial-gradient(circle_at_80%_18%,rgba(96,165,250,0.26),transparent_22%),radial-gradient(circle_at_80%_74%,rgba(14,165,233,0.18),transparent_30%),linear-gradient(135deg,#0000FF_0%,#06174d_38%,#0018a8_68%,#083b8a_100%)] bg-[length:180%_180%]"
+          className="absolute inset-0 bg-[position:30%_45%] bg-[radial-gradient(circle_at_18%_16%,rgba(34,211,238,0.2),transparent_24%),radial-gradient(circle_at_80%_18%,rgba(96,165,250,0.26),transparent_22%),radial-gradient(circle_at_80%_74%,rgba(14,165,233,0.18),transparent_30%),linear-gradient(135deg,#0000FF_0%,#06174d_38%,#0018a8_68%,#083b8a_100%)] bg-[length:180%_180%]"
         />
 
         <motion.div
@@ -56,7 +54,7 @@ export default function ContactScrollHero3D() {
           <motion.span
             key={stream.className}
             aria-hidden="true"
-            animate={{ x: ["-18%", "120%"], opacity: [0, 1, 0] }}
+            animate={{ opacity: [0, 1, 0], transform: ["translateX(-18%)", "translateX(120%)"] }}
             transition={{ duration: 3.3, repeat: Infinity, ease: "easeInOut", delay: stream.delay }}
             className={`absolute h-px bg-[linear-gradient(90deg,transparent,rgba(255,255,255,0.08),rgba(255,255,255,0.85),rgba(186,230,253,0.42),transparent)] blur-[1px] ${stream.className}`}
           />
@@ -78,7 +76,7 @@ export default function ContactScrollHero3D() {
           className="absolute left-1/2 top-1/2 h-[26rem] w-[26rem] -translate-x-1/2 -translate-y-1/2 rounded-full border border-white/18 shadow-[0_0_90px_rgba(255,255,255,0.14)] md:h-[42rem] md:w-[42rem]"
         >
           <motion.div
-            animate={{ rotate: [0, -180, -360] }}
+            animate={{ transform: ["rotate(0deg)", "rotate(-180deg)", "rotate(-360deg)"] }}
             transition={{ duration: 22, repeat: Infinity, ease: "linear" }}
             className="absolute inset-8 rounded-full border border-white/14"
           />
@@ -131,7 +129,7 @@ export default function ContactScrollHero3D() {
             </motion.div>
 
             <motion.div
-              animate={{ y: [0, -14, 0], rotateY: [0, 8, 0] }}
+              animate={{ transform: ["translateY(0px) rotateY(0deg)", "translateY(-14px) rotateY(8deg)", "translateY(0px) rotateY(0deg)"] }}
               transition={{ duration: 5.8, repeat: Infinity, ease: "easeInOut" }}
               className="absolute bottom-0 left-0 w-[48%] rounded-[1.5rem] border border-white/12 bg-[linear-gradient(135deg,rgba(11,94,215,0.9),rgba(77,159,255,0.82))] p-4 shadow-[0_26px_80px_rgba(11,94,215,0.24)]"
             >
@@ -151,7 +149,7 @@ export default function ContactScrollHero3D() {
             </motion.div>
 
             <motion.div
-              animate={{ x: [0, 14, 0] }}
+              animate={{ transform: ["translateX(0px)", "translateX(14px)", "translateX(0px)"] }}
               transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
               className="absolute right-0 top-0 hidden items-center gap-2 rounded-full border border-white/18 bg-white/10 px-5 py-3 text-sm font-semibold text-cyan-100 shadow-[0_18px_60px_rgba(255,255,255,0.12)] backdrop-blur-md xl:inline-flex"
             >

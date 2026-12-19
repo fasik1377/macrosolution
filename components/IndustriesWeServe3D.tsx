@@ -59,13 +59,13 @@ export default function IndustriesWeServe3D() {
     <section className="relative overflow-hidden py-16 text-white md:py-24">
       <motion.div
         aria-hidden="true"
-        animate={{ rotate: [0, 360] }}
+        animate={{ transform: ["rotate(0deg)", "rotate(360deg)"] }}
         transition={{ duration: 36, repeat: Infinity, ease: "linear" }}
         className="absolute left-1/2 top-1/2 h-[44rem] w-[44rem] -translate-x-1/2 -translate-y-1/2 rounded-full border border-white/8"
       />
       <motion.div
         aria-hidden="true"
-        animate={{ rotate: [360, 0] }}
+        animate={{ transform: ["rotate(360deg)", "rotate(0deg)"] }}
         transition={{ duration: 28, repeat: Infinity, ease: "linear" }}
         className="absolute left-1/2 top-1/2 h-[30rem] w-[30rem] -translate-x-1/2 -translate-y-1/2 rounded-full border border-cyan-300/12"
       />
@@ -120,18 +120,18 @@ export default function IndustriesWeServe3D() {
                   <div className="absolute left-[15%] top-[12%] h-16 w-16 rounded-full bg-white/38 blur-xl" />
                   <div className="absolute left-[24%] top-[20%] h-6 w-6 rounded-full bg-cyan-50/75 blur-[1px]" />
                   <motion.div
-                    animate={{ scale: [1, 1.18, 1], opacity: [0.28, 0.5, 0.28] }}
+                    animate={{ opacity: [0.28, 0.5, 0.28], transform: ["scale(1)", "scale(1.18)", "scale(1)"] }}
                     transition={{ duration: 3.8, repeat: Infinity, ease: "easeInOut", delay }}
                     className="absolute right-[16%] top-[18%] h-8 w-8 rounded-full border border-white/22 bg-cyan-100/16"
                   />
                   <motion.div
-                    animate={{ scale: [1, 1.12, 1], y: [0, -4, 0] }}
+                    animate={{ transform: ["translateY(0px) scale(1)", "translateY(-4px) scale(1.12)", "translateY(0px) scale(1)"] }}
                     transition={{ duration: 3.2, repeat: Infinity, ease: "easeInOut", delay: delay + 0.2 }}
                     className="absolute bottom-[18%] left-[20%] h-10 w-10 rounded-full border border-white/16 bg-white/10"
                   />
                   <div className="absolute bottom-[14%] right-[18%] h-12 w-12 rounded-full bg-[radial-gradient(circle,rgba(8,22,52,0.3),transparent_70%)] blur-md" />
                   <motion.div
-                    animate={{ scale: [1, 1.25, 1], opacity: [0.45, 0.8, 0.45] }}
+                    animate={{ opacity: [0.45, 0.8, 0.45], transform: ["scale(1)", "scale(1.25)", "scale(1)"] }}
                     transition={{ duration: 3.4, repeat: Infinity, ease: "easeInOut", delay: delay + 0.1 }}
                     className="absolute bottom-[13%] right-[21%] h-6 w-6 rounded-full bg-cyan-100/60 blur-[2px]"
                   />
@@ -139,7 +139,7 @@ export default function IndustriesWeServe3D() {
                     {Array.from({ length: 10 }).map((_, gridIndex) => (
                       <motion.span
                         key={`${industry.title}-pulse-${gridIndex}`}
-                        animate={{ opacity: [0.45, 1, 0.45], y: [0, -1, 0] }}
+                        animate={{ opacity: [0.45, 1, 0.45], transform: ["translateY(0px)", "translateY(-1px)", "translateY(0px)"] }}
                         transition={{ duration: 2.8, repeat: Infinity, ease: "easeInOut", delay: gridIndex * 0.08 + index * 0.06 }}
                         className="h-1.5 w-1.5 rounded-full bg-white/85"
                       />
@@ -148,7 +148,7 @@ export default function IndustriesWeServe3D() {
 
                   <div className="relative z-10 flex h-full w-full flex-col items-center justify-center px-6 text-center [transform-style:preserve-3d]">
                     <motion.div
-                      animate={{ y: [0, -3, 0], scale: [1, 1.04, 1] }}
+                      animate={{ transform: ["translateY(0px) scale(1)", "translateY(-3px) scale(1.04)", "translateY(0px) scale(1)"] }}
                       transition={{ duration: 4.2, repeat: Infinity, ease: "easeInOut", delay }}
                       className="flex h-12 w-12 items-center justify-center rounded-full border border-cyan-100/35 bg-white/20 text-white shadow-[0_0_18px_rgba(125,211,252,0.35)] [transform:translateZ(38px)]"
                     >
@@ -156,7 +156,7 @@ export default function IndustriesWeServe3D() {
                     </motion.div>
 
                     <motion.div
-                      animate={{ y: [0, -4, 0], opacity: [0.92, 1, 0.92] }}
+                      animate={{ opacity: [0.92, 1, 0.92], transform: ["translateY(0px)", "translateY(-4px)", "translateY(0px)"] }}
                       transition={{ duration: 4.8, repeat: Infinity, ease: "easeInOut", delay: delay + 0.15 }}
                       className="mt-4 [transform:translateZ(48px)]"
                     >
@@ -169,7 +169,7 @@ export default function IndustriesWeServe3D() {
                     </motion.div>
 
                     <motion.div
-                      animate={{ y: [0, -2, 0] }}
+                      animate={{ transform: ["translateY(0px)", "translateY(-2px)", "translateY(0px)"] }}
                       transition={{ duration: 5.2, repeat: Infinity, ease: "easeInOut", delay: delay + 0.25 }}
                       className="mt-4 [transform:translateZ(34px)]"
                     >

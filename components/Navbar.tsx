@@ -3,24 +3,13 @@
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowUpRight, Menu, X } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { usePathname } from "next/navigation";
 
 export default function Navbar() {
   const [open, setOpen] = useState(false);
-  const [isMobile, setIsMobile] = useState(true);
   const pathname = usePathname();
-// comment
-  useEffect(() => {
-    const mobileQuery = window.matchMedia("(max-width: 767px)");
-    const updateIsMobile = () => setIsMobile(mobileQuery.matches);
-
-    updateIsMobile();
-    mobileQuery.addEventListener("change", updateIsMobile);
-
-    return () => mobileQuery.removeEventListener("change", updateIsMobile);
-  }, []);
 
   const links = [
     { label: "Home", href: "/" },
@@ -32,62 +21,46 @@ export default function Navbar() {
 
   return (
     <header className="fixed left-0 top-0 z-50 w-full bg-[linear-gradient(125deg,#0000FF_0%,#06174d_24%,#0018a8_48%,#083b8a_72%,#0000FF_100%)] shadow-[0_12px_36px_rgba(0,0,0,0.12)]">
-      <div className="relative mx-auto flex w-full max-w-[1600px] items-center justify-between px-4 py-4 md:px-6">
-        <motion.div
-          initial={isMobile ? false : { opacity: 0, y: -14, scale: 0.94 }}
-          animate={isMobile ? undefined : { opacity: 1, y: 0, scale: 1 }}
-          transition={isMobile ? undefined : { duration: 0.65, ease: "easeOut" }}
-          whileHover={isMobile ? undefined : { scale: 1.06 }}
-          className="relative z-10 [backface-visibility:hidden] [perspective:1100px] [transform:translateZ(0)]"
+      <div className="relative mx-auto flex w-full max-w-[1600px] items-center justify-between px-4 py-3 md:px-6 md:py-4">
+        <Link
+          href="/"
+          aria-label="Macro Solution home"
+          className="group relative z-10 flex items-center gap-3 rounded-full outline-none focus-visible:ring-2 focus-visible:ring-cyan-300 focus-visible:ring-offset-2 focus-visible:ring-offset-[#06174d]"
         >
-          {!isMobile && (
-            <>
-              <motion.div
+          <span className="relative grid h-14 w-14 shrink-0 place-items-center md:h-16 md:w-16">
+            {/* Soft halo */}
+            <span
+              aria-hidden="true"
+              className="absolute -inset-2 rounded-full bg-[radial-gradient(circle,rgba(125,211,252,0.45),transparent_70%)] opacity-60 blur-md transition duration-500 group-hover:opacity-100"
+            />
+            {/* Rotating light ring (CSS, GPU-composited) */}
+            <span
+              aria-hidden="true"
+              className="ms-anim absolute -inset-[3px] rounded-full bg-[conic-gradient(from_0deg,#22d3ee,rgba(34,211,238,0)_28%,#4d9fff_52%,rgba(77,159,255,0)_76%,#22d3ee)]"
+              style={{ animationName: "ms-spin", animationDuration: "6s", animationTimingFunction: "linear" }}
+            />
+            {/* Badge */}
+            <span className="relative grid h-full w-full place-items-center overflow-hidden rounded-full bg-white shadow-[0_10px_30px_rgba(0,0,0,0.3)] transition duration-300 group-hover:scale-105">
+              <Image src="/logo-mark.png" alt="" width={64} height={64} priority className="h-[92%] w-[92%] object-contain" />
+              {/* Glass highlight + hover shine */}
+              <span aria-hidden="true" className="absolute inset-0 rounded-full bg-[linear-gradient(160deg,rgba(255,255,255,0.55)_0%,transparent_38%)]" />
+              <span
                 aria-hidden="true"
-                animate={{ opacity: [0.22, 0.5, 0.22], scale: [0.95, 1.08, 0.95] }}
-                transition={{ duration: 2.6, repeat: Infinity, ease: "easeInOut" }}
-                className="absolute inset-0 rounded-[2rem] bg-[radial-gradient(circle,rgba(255,255,255,0.88),rgba(255,255,255,0.18),transparent_72%)] blur-2xl"
+                className="absolute inset-y-0 -left-1/2 w-1/3 bg-[linear-gradient(90deg,transparent,rgba(255,255,255,0.85),transparent)] opacity-0 group-hover:animate-[ms-shine_0.9s_ease-out] group-hover:opacity-100"
               />
-              <motion.div
-                aria-hidden="true"
-                animate={{ x: ["-18%", "118%"], opacity: [0, 1, 0] }}
-                transition={{ duration: 1.8, repeat: Infinity, ease: "linear" }}
-                className="absolute inset-y-3 left-0 w-24 bg-[linear-gradient(105deg,transparent,rgba(255,255,255,0.92),transparent)] blur-sm"
-              />
-            </>
-          )}
-          <Link
-            href="/"
-            className="relative flex h-20 w-20 items-center justify-center overflow-hidden rounded-[1.35rem] border border-white/70 bg-[linear-gradient(145deg,rgba(255,255,255,0.98),rgba(236,247,255,0.92))] shadow-[0_14px_36px_rgba(255,255,255,0.18)] [backface-visibility:hidden] [transform:translateZ(0)] md:h-28 md:w-28 md:rounded-[1.8rem] md:shadow-[0_20px_60px_rgba(255,255,255,0.2)] md:backdrop-blur-xl"
-            aria-label="Macro Solution home"
-          >
-            <div className="pointer-events-none absolute bottom-3 right-3 h-6 w-10 rounded-[0.7rem] border border-sky-200/45 bg-[linear-gradient(180deg,rgba(11,94,215,0.08),rgba(255,255,255,0.45))] shadow-[inset_0_1px_0_rgba(255,255,255,0.6)]" />
-            <motion.span
-              animate={
-                isMobile
-                  ? undefined
-                  : {
-                      rotateY: [0, -7, 0, 7, 0],
-                      rotateX: [0, 4, 0, -3, 0],
-                      y: [0, -2, 0, 2, 0],
-                      scale: [1, 1.03, 1, 1.02, 1],
-                    }
-              }
-              transition={isMobile ? undefined : { duration: 2.8, repeat: Infinity, ease: "easeInOut" }}
-              className="relative z-10 block [backface-visibility:hidden] [transform-style:preserve-3d]"
-              whileHover={isMobile ? undefined : { scale: 1.08 }}
-            >
-              <Image
-                src="/logo.png"
-                alt="Macro Solution"
-                width={260}
-                height={86}
-                priority
-                className="h-14 w-14 object-contain brightness-[0.82] contrast-[1.38] saturate-[1.12] drop-shadow-[0_8px_18px_rgba(8,59,138,0.22)] [backface-visibility:hidden] md:h-[4.5rem] md:w-[4.5rem] md:drop-shadow-[0_10px_28px_rgba(8,59,138,0.28)]"
-              />
-            </motion.span>
-          </Link>
-        </motion.div>
+            </span>
+          </span>
+
+          {/* Wordmark: on phones (nav links hidden) and wide screens (room beside the centred links, 1360px+) */}
+          <span className="leading-none md:hidden min-[1360px]:block">
+            <span className="block text-base font-extrabold uppercase tracking-[0.14em] text-white md:text-lg">
+              Macro <span className="text-cyan-300">Solution</span>
+            </span>
+            <span className="mt-1.5 block text-[10px] font-semibold uppercase tracking-[0.28em] text-white/60">
+              Software &amp; IT &middot; Mauritius
+            </span>
+          </span>
+        </Link>
 
         <nav className="absolute left-1/2 z-10 hidden -translate-x-1/2 items-center gap-1 bg-transparent px-4 py-2.5 md:flex">
           {links.map((item) => {

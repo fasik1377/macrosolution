@@ -16,14 +16,9 @@ Macro Solution provides practical and integrated IT solutions for businesses in 
 
 ## Products and Solutions
 
-- POS Software
-- Optical POS Software
-- Payroll Management System
-- HR Management System
-- PRIMUS HR & Payroll
-- Enterprise Resource Planning (ERP)
-- Document Management System
-- Biometric Time & Attendance
+- Primus HRMS Mauritius (HR & Payroll)
+- Primus POS Mauritius
+- Primus Stock & Inventory
 
 ## IT Services
 

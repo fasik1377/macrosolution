@@ -1,166 +1,207 @@
 ﻿"use client";
 
+import Link from "next/link";
 import { motion } from "framer-motion";
-import dynamic from "next/dynamic";
-import { ArrowUpRight, BarChart3, Layers3, ShieldCheck, Zap } from "lucide-react";
+import { ArrowRight, BadgeCheck, CheckCircle2, GraduationCap, Headset, MapPin, Search, Settings2, SlidersHorizontal, Wallet } from "lucide-react";
 
 import Footer from "@/components/Footer";
 import Navbar from "@/components/Navbar";
-import DataNetworkBackground from "@/components/DataNetworkBackground";
-import TechPageBackground from "@/components/TechPageBackground";
+import ProductsHero from "@/components/ProductsHero";
 import ProductVideoShowcase from "@/components/ProductVideoShowcase";
-import { products } from "@/components/companyProfile";
-import { fadeUp, stagger } from "@/components/motion";
+import TechPageBackground from "@/components/TechPageBackground";
+import { ProductMock } from "@/components/ProductMockups";
+import { productDetails } from "@/components/productDetails";
 
-const ProductsScrollHero3D = dynamic(() => import("@/components/ProductsScrollHero3D"), {
-  ssr: false,
-  loading: () => <div aria-hidden="true" className="min-h-[34rem] md:min-h-[42rem]" />,
-});
-
-const ProductPortfolio3D = dynamic(() => import("@/components/ProductPortfolio3D"), {
-  ssr: false,
-  loading: () => <div aria-hidden="true" className="min-h-[24rem]" />,
-});
-
-const productSignals = [
-  { icon: Layers3, label: "Layered Workflows" },
-  { icon: Zap, label: "Faster Operations" },
-  { icon: ShieldCheck, label: "Better Control" },
-  { icon: BarChart3, label: "Clear Visibility" },
+// Based on the company profile: Mauritian compliance, customization, affordability, and support.
+const reasons = [
+  { icon: MapPin, title: "Built for Mauritius", text: "Local statutory requirements such as PAYE, CSG, NSF and PRGF are built in." },
+  { icon: SlidersHorizontal, title: "Customizable", text: "Configured around your workflows, users, and the way your business operates." },
+  { icon: Wallet, title: "Affordable", text: "User-friendly applications at prices that fit real business budgets." },
+  { icon: Headset, title: "Local support", text: "A team in Mauritius for implementation, training, and ongoing help." },
 ];
 
-const visibleProducts = products.filter(
-  (product) => !["Car Rental Management", "PETROSOFT"].includes(product.title),
-);
+const steps = [
+  { icon: Search, title: "Discovery", text: "We learn how your business works and what you need from the product." },
+  { icon: Settings2, title: "Setup & configuration", text: "We install and configure the product around your processes and data." },
+  { icon: GraduationCap, title: "Training", text: "Your team learns the system with hands-on guidance." },
+  { icon: BadgeCheck, title: "Ongoing support", text: "We stay with you after go-live with updates and assistance." },
+];
 
 export default function ProductsPage() {
   return (
     <main className="relative isolate overflow-x-clip bg-[#0000FF] text-white">
       <TechPageBackground />
-
       <Navbar />
-      <ProductsScrollHero3D />
+      <ProductsHero />
 
-      <ProductPortfolio3D />
+      {/* Product showcase */}
+      <section className="relative py-10 md:py-16">
+        <div className="container relative z-10 mx-auto space-y-20 px-6 md:space-y-28">
+          {productDetails.map((product, index) => {
+            const Icon = product.icon;
+            const reversed = index % 2 === 1;
 
-      <ProductVideoShowcase />
+            return (
+              <article key={product.id} id={product.id} className="grid scroll-mt-28 items-center gap-10 lg:grid-cols-2 lg:gap-16">
+                <motion.div
+                  initial={{ opacity: 0, x: reversed ? 40 : -40 }}
+                  whileInView={{ opacity: 1, x: 0 }}
+                  viewport={{ once: true, amount: 0.25 }}
+                  transition={{ duration: 0.7, ease: "easeOut" }}
+                  className={reversed ? "lg:order-2" : ""}
+                >
+                  <div className="flex items-center gap-4">
+                    <span className={`grid h-14 w-14 place-items-center rounded-2xl bg-gradient-to-br ${product.accent} shadow-[0_18px_45px_rgba(0,0,0,0.3)]`}>
+                      <Icon size={28} />
+                    </span>
+                    <span className="text-sm font-bold uppercase tracking-[0.3em] text-cyan-200">Product 0{index + 1}</span>
+                  </div>
+                  <h2 className="mt-6 text-3xl font-extrabold md:text-5xl">{product.name}</h2>
+                  <p className="mt-3 text-xl font-semibold text-white/90">{product.tagline}</p>
+                  <p className="mt-5 text-lg leading-8 text-white/72">{product.description}</p>
 
-      <section className="relative overflow-hidden py-12 text-white [perspective:2000px] md:py-14">
-        <DataNetworkBackground variant="light" className="opacity-85" />
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_14%_18%,rgba(77,159,255,0.12),transparent_24%),radial-gradient(circle_at_86%_14%,rgba(11,94,215,0.14),transparent_28%),linear-gradient(180deg,rgba(255,255,255,0.12),rgba(3,18,48,0.08))]" />
+                  <ul className="mt-7 grid gap-3 sm:grid-cols-2">
+                    {product.features.map((feature) => (
+                      <li key={feature} className="flex items-start gap-2.5 leading-6 text-white/85">
+                        <CheckCircle2 size={20} className="mt-0.5 shrink-0 text-cyan-300" />
+                        {feature}
+                      </li>
+                    ))}
+                  </ul>
+
+                  <div className="mt-8 flex flex-wrap gap-4">
+                    <Link
+                      href="/contact"
+                      className="inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 font-bold text-[#0000FF] transition hover:-translate-y-0.5 hover:bg-cyan-100"
+                    >
+                      Enquire about {product.shortName} <ArrowRight size={18} />
+                    </Link>
+                  </div>
+                </motion.div>
+
+                <motion.div
+                  initial={{ opacity: 0, y: 50, rotateX: 12 }}
+                  whileInView={{ opacity: 1, y: 0, rotateX: 0 }}
+                  viewport={{ once: true, amount: 0.25 }}
+                  transition={{ duration: 0.8, ease: "easeOut" }}
+                  className={`relative [perspective:1600px] ${reversed ? "lg:order-1" : ""}`}
+                >
+                  <div className={`absolute -inset-6 -z-10 rounded-[3rem] bg-gradient-to-br ${product.accent} opacity-25 blur-3xl`} />
+                  <div className="ms-anim" style={{ animationName: "ms-float", animationDuration: "7s", animationDelay: `${index * -2}s` }}>
+                    <ProductMock kind={product.mock} />
+                  </div>
+                </motion.div>
+              </article>
+            );
+          })}
+        </div>
+      </section>
+
+      <div id="demo" className="scroll-mt-24">
+        <ProductVideoShowcase />
+      </div>
+
+      {/* Why PRIMUS */}
+      <section className="relative py-12 md:py-16">
         <div className="container relative z-10 mx-auto px-6">
-          <motion.div initial="hidden" whileInView="show" variants={fadeUp} viewport={{ once: true }} className="mx-auto max-w-3xl text-center">
-            <p className="font-semibold uppercase tracking-[0.28em] text-cyan-300">Product suite</p>
-            <h2 className="mt-5 text-3xl font-bold md:text-5xl">Tools that improve control, speed, and visibility.</h2>
-            <p className="mt-6 text-lg leading-8 text-white/72">
-              Each product is shaped to make daily work easier for teams that need cleaner transactions, stronger records, better compliance, and better operational decisions.
-            </p>
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6 }}
+            className="mx-auto max-w-3xl text-center"
+          >
+            <p className="font-semibold uppercase tracking-[0.28em] text-cyan-300">Why PRIMUS</p>
+            <h2 className="mt-5 text-3xl font-bold md:text-5xl">Software that fits the way you work.</h2>
           </motion.div>
 
-          <div className="mt-8 flex flex-wrap justify-center gap-3">
-            {productSignals.map((item, index) => {
-              const Icon = item.icon;
+          <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {reasons.map((reason, index) => {
+              const Icon = reason.icon;
               return (
                 <motion.div
-                  key={item.label}
-                  initial={{ opacity: 0, y: 20 }}
+                  key={reason.title}
+                  initial={{ opacity: 0, y: 30 }}
                   whileInView={{ opacity: 1, y: 0 }}
-                  whileHover={{ y: -6, scale: 1.02 }}
-                  viewport={{ once: true, amount: 0.2 }}
-                  transition={{ duration: 0.5, delay: index * 0.06, ease: "easeOut" }}
-                  className="inline-flex items-center gap-3 rounded-2xl border border-white/10 bg-white/8 px-4 py-4 backdrop-blur-md"
+                  viewport={{ once: true, amount: 0.3 }}
+                  transition={{ duration: 0.5, delay: index * 0.08 }}
+                  className="group relative overflow-hidden rounded-[1.8rem] border border-white/12 bg-white/8 p-6 transition duration-300 hover:-translate-y-2 hover:border-white/25 hover:bg-white/12"
                 >
-                  <Icon size={18} className="text-cyan-200" />
-                  <span className="font-medium text-white/86">{item.label}</span>
+                  <div className="absolute inset-x-8 top-0 h-px bg-gradient-to-r from-transparent via-cyan-300/70 to-transparent" />
+                  <span className="grid h-12 w-12 place-items-center rounded-2xl bg-gradient-to-br from-brand-blue to-button-blue shadow-lg transition duration-300 group-hover:scale-110">
+                    <Icon size={24} />
+                  </span>
+                  <h3 className="mt-5 text-xl font-bold">{reason.title}</h3>
+                  <p className="mt-3 leading-7 text-white/70">{reason.text}</p>
                 </motion.div>
               );
             })}
           </div>
-
-          <motion.div variants={stagger} initial="hidden" whileInView="show" viewport={{ once: true }} className="mt-12 grid gap-5 md:grid-cols-2 xl:grid-cols-4">
-            {visibleProducts.map((product, index) => {
-              const Icon = product.icon;
-
-              return (
-                <motion.article
-                  key={product.title}
-                  variants={fadeUp}
-                  whileHover={{ y: -18, rotateX: 8, rotateY: index % 2 === 0 ? 8 : -8, scale: 1.03 }}
-                  className="group relative overflow-hidden rounded-[1.8rem] border border-white/12 bg-white/8 p-6 shadow-[0_26px_76px_rgba(0,0,0,0.24)] backdrop-blur-xl [transform-style:preserve-3d]"
-                >
-                  <div className="absolute right-0 top-0 h-28 w-28 bg-button-blue/12 blur-2xl transition duration-500 group-hover:scale-150" />
-                  <div className="absolute inset-0 bg-[linear-gradient(135deg,rgba(77,159,255,0.12),transparent_42%,rgba(255,255,255,0.05),rgba(77,159,255,0.08))]" />
-                  <div className="absolute inset-x-8 top-0 h-px bg-gradient-to-r from-transparent via-hover-blue/70 to-transparent" />
-                  <motion.div
-                    animate={{ rotateY: [0, 13, 0, -13, 0], y: [0, -4, 0, 4, 0] }}
-                    transition={{ duration: 5.5 + index * 0.16, repeat: Infinity, ease: "easeInOut" }}
-                    className="relative flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-brand-blue to-button-blue text-white shadow-[0_18px_45px_rgba(11,94,215,0.28)] [transform:translateZ(34px)]"
-                  >
-                    <Icon size={28} />
-                  </motion.div>
-                  <div className="relative mt-6 flex items-start justify-between gap-4 [transform:translateZ(26px)]">
-                    <h3 className="text-2xl font-bold">{product.title}</h3>
-                    <span className="rounded-full border border-white/10 bg-white/8 px-3 py-1 text-xs font-semibold uppercase tracking-[0.25em] text-cyan-200">Product</span>
-                  </div>
-                  <p className="relative mt-4 min-h-24 leading-7 text-white/72">{product.description}</p>
-                  <div className="relative mt-6 flex items-center justify-between gap-4 border-t border-white/10 pt-4">
-                    <span className="text-sm font-medium text-white/52">Business-ready solution</span>
-                    <a href="/contact" className="inline-flex items-center gap-2 font-bold text-cyan-200 transition hover:text-white">
-                      Enquire now
-                      <ArrowUpRight size={18} />
-                    </a>
-                  </div>
-                </motion.article>
-              );
-            })}
-          </motion.div>
         </div>
       </section>
 
-      <section className="relative overflow-hidden py-12 text-white [perspective:1800px] md:py-14">
-        <DataNetworkBackground variant="light" className="opacity-88" />
-        <div className="container mx-auto grid items-center gap-10 px-6 lg:grid-cols-[0.95fr_1.05fr] relative z-10">
-          <div>
-            <p className="font-semibold uppercase tracking-[0.28em] text-cyan-300">Implementation</p>
-            <h2 className="mt-5 text-3xl font-bold md:text-5xl">Products backed by practical setup, training, and support.</h2>
-          </div>
-          <motion.div
-            whileHover={{ rotateY: -5, rotateX: 3, scale: 1.015 }}
-            className="rounded-[2rem] border border-white/10 bg-white/8 p-8 text-xl leading-9 text-white/82 shadow-[0_32px_90px_rgba(0,0,0,0.22)] backdrop-blur-xl [transform-style:preserve-3d]"
-          >
-            Macro Solution helps teams choose, configure, and adopt the right product for their workflow, from first discovery through deployment and ongoing support.
-          </motion.div>
-        </div>
-      </section>
-
-      <section className="relative overflow-hidden py-12 text-white [perspective:1800px] md:py-14">
-        <DataNetworkBackground variant="light" className="opacity-85" />
+      {/* Delivery steps */}
+      <section className="relative py-12 md:py-16">
         <div className="container relative z-10 mx-auto px-6">
           <div className="mx-auto max-w-3xl text-center">
-            <p className="font-semibold uppercase tracking-[0.3em] text-cyan-300">Product Architecture</p>
-            <h2 className="mt-5 text-3xl font-bold md:text-5xl">A layered 3D view of business-ready product ecosystems.</h2>
+            <p className="font-semibold uppercase tracking-[0.28em] text-cyan-300">Implementation</p>
+            <h2 className="mt-5 text-3xl font-bold md:text-5xl">From first conversation to go-live, and beyond.</h2>
           </div>
-          <div className="mt-16 relative h-[34rem]">
-            {[
-              "Core Platform",
-              "User Workflows",
-              "Automation",
-              "Analytics",
-            ].map((layer, index) => (
-              <motion.div
-                key={layer}
-                initial={{ opacity: 0, y: 40 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                whileHover={{ y: -12, rotateX: 10, rotateY: index % 2 === 0 ? -8 : 8, scale: 1.02 }}
-                viewport={{ once: true, amount: 0.2 }}
-                transition={{ duration: 0.7, ease: "easeOut" }}
-                className="absolute left-1/2 w-[min(88vw,34rem)] -translate-x-1/2 rounded-[2rem] border border-white/12 bg-white/8 p-6 text-center shadow-[0_30px_100px_rgba(0,0,0,0.24)] backdrop-blur-xl"
-                style={{ top: `${index * 88}px`, zIndex: 10 - index }}
+
+          <ol className="relative mt-14 grid gap-8 md:grid-cols-4 md:gap-6">
+            <div aria-hidden="true" className="absolute left-[12.5%] right-[12.5%] top-7 hidden h-px bg-gradient-to-r from-cyan-300/0 via-cyan-300/60 to-cyan-300/0 md:block" />
+            {steps.map((step, index) => {
+              const Icon = step.icon;
+              return (
+                <motion.li
+                  key={step.title}
+                  initial={{ opacity: 0, y: 30 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.3 }}
+                  transition={{ duration: 0.5, delay: index * 0.12 }}
+                  className="relative text-center"
+                >
+                  <span className="relative mx-auto grid h-14 w-14 place-items-center rounded-full border border-cyan-300/40 bg-[#06174d] text-cyan-200 shadow-[0_0_30px_rgba(34,211,238,0.25)]">
+                    <Icon size={24} />
+                  </span>
+                  <p className="mt-4 text-xs font-bold uppercase tracking-[0.3em] text-cyan-300">Step 0{index + 1}</p>
+                  <h3 className="mt-2 text-xl font-bold">{step.title}</h3>
+                  <p className="mx-auto mt-2 max-w-xs leading-7 text-white/70">{step.text}</p>
+                </motion.li>
+              );
+            })}
+          </ol>
+        </div>
+      </section>
+
+      {/* CTA */}
+      <section className="relative pb-20 pt-8">
+        <div className="container relative z-10 mx-auto px-6">
+          <motion.div
+            initial={{ opacity: 0, y: 40 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.7 }}
+            className="relative mx-auto max-w-5xl overflow-hidden rounded-[2.2rem] border border-white/15 bg-gradient-to-br from-[#0b5ed7] via-[#0018a8] to-[#06174d] p-10 text-center shadow-[0_40px_120px_rgba(0,0,0,0.35)] md:p-14"
+          >
+            <div className="absolute -right-20 -top-20 h-64 w-64 rounded-full bg-cyan-300/20 blur-3xl" />
+            <div className="absolute -bottom-24 -left-16 h-64 w-64 rounded-full bg-white/10 blur-3xl" />
+            <h2 className="relative text-3xl font-extrabold md:text-5xl">See PRIMUS working for your business.</h2>
+            <p className="relative mx-auto mt-5 max-w-2xl text-lg leading-8 text-white/80">
+              Tell us about your team and your goals, and we will arrange a demo of the product that fits you best.
+            </p>
+            <div className="relative mt-8 flex flex-wrap justify-center gap-4">
+              <Link
+                href="/contact"
+                className="inline-flex items-center gap-2 rounded-full bg-white px-7 py-3.5 font-bold text-[#0000FF] transition hover:-translate-y-0.5 hover:bg-cyan-100"
               >
-                <h3 className="text-2xl font-bold">{layer}</h3>
-              </motion.div>
-            ))}
-          </div>
+                Request a demo <ArrowRight size={18} />
+              </Link>
+              <a href="tel:+23057680610" className="inline-flex items-center gap-2 rounded-full border border-white/30 px-7 py-3.5 font-bold transition hover:bg-white/10">
+                Call +230 57680 610
+              </a>
+            </div>
+          </motion.div>
         </div>
       </section>
 
@@ -168,6 +209,3 @@ export default function ProductsPage() {
     </main>
   );
 }
-
-
-

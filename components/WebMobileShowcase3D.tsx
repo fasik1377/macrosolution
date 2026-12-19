@@ -1,6 +1,6 @@
 "use client";
 
-import { animate as animateValue, motion, useMotionValue, useReducedMotion, useScroll, useTransform } from "framer-motion";
+import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import Image from "next/image";
 import {
   Code2,
@@ -18,7 +18,7 @@ import {
   LayoutGrid,
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
-import { useEffect, useRef } from "react";
+import { useRef } from "react";
 
 const featureCards = [
   {
@@ -126,8 +126,6 @@ const codeSnippets: Record<SnippetTitle, CodeSnippet[]> = {
 };
 
 export default function WebMobileShowcase3D() {
-  const marqueeX = useMotionValue("0%");
-  const marqueeAnimation = useRef<ReturnType<typeof animateValue> | null>(null);
   const sectionRef = useRef<HTMLElement>(null);
   const shouldReduceMotion = useReducedMotion();
   const { scrollYProgress } = useScroll({
@@ -144,17 +142,6 @@ export default function WebMobileShowcase3D() {
   const stackWrapY = useTransform(scrollYProgress, [0, 0.5, 1], [18, 0, -18]);
   const marqueeDuration = 160;
 
-  useEffect(() => {
-    if (shouldReduceMotion) return;
-
-    marqueeAnimation.current = animateValue(marqueeX, ["0%", "-50%"], {
-      duration: marqueeDuration,
-      repeat: Infinity,
-      ease: "linear",
-    });
-
-    return () => marqueeAnimation.current?.stop();
-  }, [marqueeX, shouldReduceMotion]);
 
   return (
     <section ref={sectionRef} className="relative overflow-hidden py-10 text-white md:py-14">
@@ -219,13 +206,13 @@ export default function WebMobileShowcase3D() {
               <div className="absolute -left-14 bottom-0 h-44 w-44 rounded-full bg-cyan-300/8 blur-3xl" />
 
               <div className="relative grid h-full grid-cols-[1.1fr_0.9fr] gap-4 [transform:translateZ(32px)]">
-                <motion.div animate={{ y: [0, -8, 0], rotateX: [0, 3, 0], rotateY: [0, -3, 0] }} transition={{ duration: 8.4, repeat: Infinity, ease: "easeInOut" }} className="overflow-hidden rounded-[1.6rem] border border-white/10 bg-[#061a3d]/34 p-4 backdrop-blur-md">
+                <motion.div animate={{ transform: ["translateY(0px) rotateX(0deg) rotateY(0deg)", "translateY(-8px) rotateX(3deg) rotateY(-3deg)", "translateY(0px) rotateX(0deg) rotateY(0deg)"] }} transition={{ duration: 8.4, repeat: Infinity, ease: "easeInOut" }} className="overflow-hidden rounded-[1.6rem] border border-white/10 bg-[#061a3d]/34 p-4 backdrop-blur-md">
                   <div className="flex items-center gap-2">
                     <span className="h-3 w-3 rounded-full bg-red-400" />
                     <span className="h-3 w-3 rounded-full bg-yellow-400" />
                     <span className="h-3 w-3 rounded-full bg-green-400" />
                   </div>
-                  <motion.div animate={{ y: [0, -5, 0], scale: [1, 1.015, 1] }} transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }} className="mt-4 overflow-hidden rounded-[1.2rem] bg-white/86 p-3">
+                  <motion.div animate={{ transform: ["translateY(0px) scale(1)", "translateY(-5px) scale(1.015)", "translateY(0px) scale(1)"] }} transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }} className="mt-4 overflow-hidden rounded-[1.2rem] bg-white/86 p-3">
                     <Image
                       src="/web-and-mobile.jpg"
                       alt="Website and mobile development preview"
@@ -236,7 +223,7 @@ export default function WebMobileShowcase3D() {
                   </motion.div>
                 </motion.div>
 
-                <motion.div animate={{ y: [0, 7, 0], rotateX: [0, -3, 0], rotateY: [0, 3, 0] }} transition={{ duration: 8.8, repeat: Infinity, ease: "easeInOut", delay: 0.12 }} className="flex flex-col gap-4">
+                <motion.div animate={{ transform: ["translateY(0px) rotateX(0deg) rotateY(0deg)", "translateY(7px) rotateX(-3deg) rotateY(3deg)", "translateY(0px) rotateX(0deg) rotateY(0deg)"] }} transition={{ duration: 8.8, repeat: Infinity, ease: "easeInOut", delay: 0.12 }} className="flex flex-col gap-4">
                   <motion.div
                     style={{ y: leftCardY }}
                     className="rounded-[1.6rem] border border-white/12 bg-[linear-gradient(180deg,rgba(255,255,255,0.1),rgba(255,255,255,0.03))] p-5 backdrop-blur-md"
@@ -339,37 +326,30 @@ export default function WebMobileShowcase3D() {
 
           <div
             className="relative overflow-x-auto overflow-y-hidden rounded-[1.4rem] border border-white/12 bg-[linear-gradient(180deg,rgba(255,255,255,0.12),rgba(255,255,255,0.04))] px-2 pb-5 pt-12 shadow-[0_24px_80px_rgba(0,0,0,0.22)] backdrop-blur-xl [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-            onMouseEnter={() => marqueeAnimation.current?.pause()}
-            onMouseLeave={() => marqueeAnimation.current?.play()}
           >
             <div className="pointer-events-none absolute inset-0 rounded-[1.4rem] bg-[radial-gradient(circle_at_top,rgba(255,255,255,0.14),transparent_30%),linear-gradient(135deg,rgba(255,255,255,0.06),transparent_48%,rgba(111,207,255,0.06))]" />
             <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-cyan-100/60 to-transparent" />
             <div className="pointer-events-none absolute inset-[1px] rounded-[1.35rem] border border-white/8" />
-            <motion.div
-              style={{ x: marqueeX }}
-              className="relative z-10 flex w-max items-center gap-4 px-3 py-4 pr-10 will-change-transform"
+            {/* CSS marquee (GPU-composited); pauses on hover and for reduced-motion users */}
+            <div
+              className="ms-marquee relative z-10 flex w-max items-center gap-4 px-3 py-4 pr-10"
+              style={{ animationDuration: `${marqueeDuration}s` }}
             >
               {[...techStacks, ...techStacks].map((stack, index) => {
                 const StackIcon = stack.icon;
                 const snippets = stack.title in codeSnippets ? codeSnippets[stack.title as SnippetTitle] : [];
 
                 return (
-                  <motion.article
+                  <article
                     key={stack.title + "-" + index}
-                    animate={
-                      shouldReduceMotion
-                        ? { opacity: 1 }
-                        : {
-                            y: index % 2 === 0 ? [0, -5, 0] : [0, 5, 0],
-                            opacity: [0.92, 1, 0.94],
-                          }
-                    }
-                    whileHover={{ y: -8, scale: 1.1 }}
-                    transition={{ duration: 9.8 + (index % 4) * 0.35, repeat: Infinity, ease: "easeInOut", delay: (index % techStacks.length) * 0.03 }}
                     style={{
                       clipPath: stackShape,
+                      animationName: "ms-bob",
+                      animationDuration: `${9.8 + (index % 4) * 0.35}s`,
+                      animationDelay: `${(index % techStacks.length) * -0.6}s`,
+                      ["--bob" as string]: index % 2 === 0 ? "-5px" : "5px",
                     }}
-                    className="group relative h-[10rem] w-[9.25rem] shrink-0 overflow-hidden border border-white/14 text-white shadow-[0_16px_42px_rgba(0,0,0,0.18)] will-change-transform md:h-[10.75rem] md:w-[10rem]"
+                    className="ms-anim group relative h-[10rem] w-[9.25rem] shrink-0 overflow-hidden border border-white/14 text-white shadow-[0_16px_42px_rgba(0,0,0,0.18)] transition-[translate,scale] duration-300 hover:-translate-y-2 hover:scale-110 md:h-[10.75rem] md:w-[10rem]"
                   >
                     <div aria-hidden="true" style={{ clipPath: stackShape }} className={"absolute inset-0 bg-gradient-to-br " + stack.glow} />
                     <div aria-hidden="true" style={{ clipPath: stackShape }} className="absolute inset-[1px] bg-[linear-gradient(180deg,rgba(4,17,39,0.02),rgba(4,17,39,0.36))]" />
@@ -379,7 +359,7 @@ export default function WebMobileShowcase3D() {
                       className="absolute -right-8 -top-8 h-24 w-24 rounded-full border border-white/14 bg-white/10 blur-[1px]"
                     />
                     <motion.div
-                      animate={shouldReduceMotion ? { opacity: 0.12 } : { x: ["-130%", "140%"] }}
+                      animate={shouldReduceMotion ? { opacity: 0.12 } : { transform: ["translateX(-130%)", "translateX(140%)"] }}
                       transition={{ duration: marqueeDuration / 2.4, repeat: Infinity, ease: "linear", delay: (index % techStacks.length) * 0.12 }}
                       className="absolute inset-y-3 w-12 skew-x-[-18deg] bg-[linear-gradient(90deg,transparent,rgba(255,255,255,0.16),transparent)] blur-md"
                     />
@@ -411,10 +391,10 @@ export default function WebMobileShowcase3D() {
                         </div>
                       </div>
                     </div>
-                  </motion.article>
+                  </article>
                 );
               })}
-            </motion.div>
+            </div>
           </div>
         </motion.div>
       </div>

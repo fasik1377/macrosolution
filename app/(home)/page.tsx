@@ -143,7 +143,7 @@ export default function Home() {
       <div className="absolute inset-y-5 left-4 w-px bg-[linear-gradient(180deg,transparent,rgba(196,233,255,0.7),transparent)]" />
       <div className="absolute inset-x-5 bottom-4 h-px bg-[linear-gradient(90deg,transparent,rgba(196,233,255,0.4),transparent)]" />
       <motion.div
-        animate={{ x: ["-115%", "125%"] }}
+        animate={{ transform: ["translateX(-115%)", "translateX(125%)"] }}
         transition={{ duration: 12.5, repeat: Infinity, ease: "linear", delay: index * 0.55 }}
         className="absolute inset-y-0 w-20 skew-x-[-20deg] bg-[linear-gradient(90deg,transparent,rgba(255,255,255,0.14),transparent)] blur-md"
       />
@@ -151,7 +151,7 @@ export default function Home() {
       <div className="relative z-10 [transform:translateZ(26px)]">
         <div className="flex items-start justify-between gap-3">
           <motion.div
-            animate={{ y: [0, -3, 0], rotate: index === 0 ? [0, 5, 0] : [0, 3, 0], scale: [1, 1.04, 1] }}
+            animate={{ transform: ["translateY(0px) scale(1) rotate(0deg)", `translateY(-3px) scale(1.04) rotate(${index === 0 ? 5 : 3}deg)`, "translateY(0px) scale(1) rotate(0deg)"] }}
             transition={{ duration: 9.4, repeat: Infinity, ease: "easeInOut", delay: index * 0.2 }}
             className={`relative flex h-14 w-14 items-center justify-center border border-white/24 bg-white/18 text-base font-black text-white shadow-[0_18px_34px_rgba(11,94,215,0.24)] backdrop-blur-md ${index === 0 ? "[clip-path:polygon(16%_0,100%_0,100%_82%,84%_100%,0_100%,0_18%)]" : "[clip-path:polygon(0_0,84%_0,100%_18%,100%_100%,16%_100%,0_82%)]"}`}
           >
@@ -194,13 +194,13 @@ export default function Home() {
         <HeroSoftwareBackground3D />
         <motion.div
           aria-hidden="true"
-          animate={{ rotate: [0, 360] }}
+          animate={{ transform: ["rotate(0deg)", "rotate(360deg)"] }}
           transition={{ duration: 52, repeat: Infinity, ease: "linear" }}
           className="absolute left-1/2 top-1/2 h-[58rem] w-[58rem] -translate-x-1/2 -translate-y-1/2 rounded-full border border-white/10"
         />
         <motion.div
           aria-hidden="true"
-          animate={{ rotate: [360, 0] }}
+          animate={{ transform: ["rotate(360deg)", "rotate(0deg)"] }}
           transition={{ duration: 46, repeat: Infinity, ease: "linear" }}
           className="absolute left-1/2 top-1/2 h-[38rem] w-[38rem] -translate-x-1/2 -translate-y-1/2 rounded-full border border-sky-300/20"
         />
@@ -264,7 +264,7 @@ export default function Home() {
       <section id="about" className="relative overflow-hidden pb-14 pt-8 text-white [perspective:2200px] md:pb-20 md:pt-12">
         <motion.div
           aria-hidden="true"
-          animate={{ rotate: [0, 180, 360], scale: [0.96, 1.04, 0.96] }}
+          animate={{ transform: ["scale(0.96) rotate(0deg)", "scale(1.04) rotate(180deg)", "scale(0.96) rotate(360deg)"] }}
           transition={{ duration: 34, repeat: Infinity, ease: "linear" }}
           className="absolute left-1/2 top-1/2 h-[24rem] w-[24rem] -translate-x-1/2 -translate-y-1/2 rounded-full border border-white/8 shadow-[0_0_80px_rgba(77,159,255,0.12)] md:h-[42rem] md:w-[42rem]"
         />
@@ -352,7 +352,7 @@ export default function Home() {
                   ].map((item, index) => (
                     <motion.div
                       key={item}
-                      animate={{ y: index % 2 === 0 ? [0, -5, 0] : [0, 5, 0] }}
+                      animate={{ transform: ["translateY(0px)", `translateY(${index % 2 === 0 ? -5 : 5}px)`, "translateY(0px)"] }}
                       transition={{ duration: 9.6 + index * 0.45, repeat: Infinity, ease: "easeInOut" }}
                       className="rounded-[1.2rem] border border-white/10 bg-white/8 px-4 py-4 text-sm font-semibold text-white/88 shadow-[0_16px_40px_rgba(0,0,0,0.12)]"
                     >
@@ -364,7 +364,7 @@ export default function Home() {
             </motion.div>
 
             <motion.div
-              animate={{ y: [0, -14, 0], rotate: [0, 4, 0, -4, 0] }}
+              animate={{ transform: ["translateY(0px) rotate(0deg)", "translateY(-7px) rotate(4deg)", "translateY(-14px) rotate(0deg)", "translateY(-7px) rotate(-4deg)", "translateY(0px) rotate(0deg)"] }}
               transition={{ duration: 7, repeat: Infinity, ease: "easeInOut" }}
               className="mobile-card-stable absolute bottom-0 left-0 w-[48%] rounded-[1.4rem] border border-white/12 bg-[linear-gradient(135deg,rgba(11,94,215,0.88),rgba(77,159,255,0.78))] p-4 shadow-[0_26px_80px_rgba(11,94,215,0.28)] sm:bottom-auto sm:left-2 sm:top-14 sm:w-auto sm:rounded-[1.6rem] sm:p-5 md:left-6"
             >
@@ -373,7 +373,7 @@ export default function Home() {
             </motion.div>
 
             <motion.div
-              animate={{ y: [0, 12, 0], rotate: [0, -3, 0, 3, 0] }}
+              animate={{ transform: ["translateY(0px) rotate(0deg)", "translateY(6px) rotate(-3deg)", "translateY(12px) rotate(0deg)", "translateY(6px) rotate(3deg)", "translateY(0px) rotate(0deg)"] }}
               transition={{ duration: 6.2, repeat: Infinity, ease: "easeInOut" }}
               className="mobile-card-stable absolute bottom-0 right-0 w-[48%] rounded-[1.4rem] border border-white/12 bg-[linear-gradient(135deg,rgba(125,211,252,0.9),rgba(0,150,255,0.82),rgba(6,67,140,0.78))] p-4 shadow-[0_26px_80px_rgba(8,59,138,0.28)] sm:bottom-12 sm:w-auto sm:rounded-[1.6rem] sm:p-5 md:right-4"
             >
@@ -382,7 +382,7 @@ export default function Home() {
             </motion.div>
 
             <motion.div
-              animate={{ y: [0, -10, 0], x: [0, 8, 0] }}
+              animate={{ transform: ["translateX(0px) translateY(0px)", "translateX(8px) translateY(-10px)", "translateX(0px) translateY(0px)"] }}
               transition={{ duration: 5.8, repeat: Infinity, ease: "easeInOut" }}
               className="absolute right-12 top-8 hidden rounded-[1.4rem] border border-cyan-300/18 bg-white/10 px-5 py-4 text-sm font-semibold text-cyan-200 shadow-[0_18px_60px_rgba(77,159,255,0.16)] backdrop-blur-md md:block"
             >
@@ -399,17 +399,17 @@ export default function Home() {
             <div className="absolute inset-x-0 top-0 h-px bg-[linear-gradient(90deg,transparent,rgba(196,233,255,0.85),transparent)]" />
 
             <motion.div
-              animate={{ rotate: [0, 360] }}
+              animate={{ transform: ["rotate(0deg)", "rotate(360deg)"] }}
               transition={{ duration: 24, repeat: Infinity, ease: "linear" }}
               className="absolute left-[18%] top-[20%] h-52 w-52 rounded-full border border-cyan-100/18"
             />
             <motion.div
-              animate={{ rotate: [360, 0] }}
+              animate={{ transform: ["rotate(360deg)", "rotate(0deg)"] }}
               transition={{ duration: 18, repeat: Infinity, ease: "linear" }}
               className="absolute left-[18%] top-[20%] h-72 w-72 rounded-full border border-cyan-100/10"
             />
             <motion.div
-              animate={{ y: [0, -10, 0], rotateY: [0, 8, 0] }}
+              animate={{ transform: ["translateY(0px) rotateY(0deg)", "translateY(-10px) rotateY(8deg)", "translateY(0px) rotateY(0deg)"] }}
               transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
               className="absolute left-[13%] top-[16%] h-24 w-24 rounded-full bg-[radial-gradient(circle,rgba(96,165,250,0.7),rgba(11,59,138,0.18)_55%,transparent_70%)] shadow-[0_0_80px_rgba(34,211,238,0.2)]"
             >
@@ -419,7 +419,7 @@ export default function Home() {
             </motion.div>
 
             <motion.div
-              animate={{ y: [0, -12, 0], rotate: [0, 3, 0] }}
+              animate={{ transform: ["translateY(0px) rotate(0deg)", "translateY(-12px) rotate(3deg)", "translateY(0px) rotate(0deg)"] }}
               transition={{ duration: 7.2, repeat: Infinity, ease: "easeInOut" }}
               className="absolute left-[11%] top-[52%] w-40 rounded-[1.5rem] border border-cyan-100/12 bg-[#061731]/70 p-4 shadow-[0_26px_70px_rgba(0,0,0,0.26)] backdrop-blur-md [transform:rotate(-8deg)]"
             >
@@ -427,7 +427,7 @@ export default function Home() {
             </motion.div>
 
             <motion.div
-              animate={{ y: [0, 12, 0], rotate: [0, -4, 0] }}
+              animate={{ transform: ["translateY(0px) rotate(0deg)", "translateY(12px) rotate(-4deg)", "translateY(0px) rotate(0deg)"] }}
               transition={{ duration: 6.8, repeat: Infinity, ease: "easeInOut" }}
               className="absolute right-[12%] top-[50%] w-24 rounded-[1.6rem] border border-cyan-100/12 bg-[#061731]/70 p-3 shadow-[0_24px_64px_rgba(0,0,0,0.26)] backdrop-blur-md"
             >
@@ -435,7 +435,7 @@ export default function Home() {
             </motion.div>
 
             <motion.div
-              animate={{ y: [0, -8, 0], x: [0, 6, 0] }}
+              animate={{ transform: ["translateX(0px) translateY(0px)", "translateX(6px) translateY(-8px)", "translateX(0px) translateY(0px)"] }}
               transition={{ duration: 6.2, repeat: Infinity, ease: "easeInOut" }}
               className="absolute right-[15%] top-[18%] rounded-[1.8rem] border border-cyan-100/12 bg-[#061731]/72 p-5 shadow-[0_24px_70px_rgba(0,0,0,0.26)] backdrop-blur-md"
             >
@@ -450,7 +450,7 @@ export default function Home() {
             </motion.div>
 
             <motion.div
-              animate={{ y: [0, -6, 0], opacity: [0.7, 1, 0.7] }}
+              animate={{ opacity: [0.7, 1, 0.7], transform: ["translateY(0px)", "translateY(-6px)", "translateY(0px)"] }}
               transition={{ duration: 5.5, repeat: Infinity, ease: "easeInOut" }}
               className="absolute left-1/2 top-1/2 z-20 w-full max-w-3xl -translate-x-1/2 -translate-y-1/2 px-6"
             >
@@ -511,17 +511,17 @@ export default function Home() {
             ].map((trail, index) => (
               <motion.div
                 key={index}
-                animate={{ opacity: [0.25, 0.7, 0.25], scaleX: [0.9, 1.05, 0.9] }}
+                animate={{ opacity: [0.25, 0.7, 0.25], transform: [`rotate(${trail.rotate}) scaleX(0.9)`, `rotate(${trail.rotate}) scaleX(1.05)`, `rotate(${trail.rotate}) scaleX(0.9)`] }}
                 transition={{ duration: 10.2, repeat: Infinity, ease: 'easeInOut', delay: trail.delay }}
                 className="absolute h-px bg-[linear-gradient(90deg,rgba(34,211,238,0.0),rgba(34,211,238,0.95),rgba(96,165,250,0.0))]"
-                style={{ left: trail.left, top: trail.top, width: trail.width, transform: `rotate(${trail.rotate})` }}
+                style={{ left: trail.left, top: trail.top, width: trail.width }}
               />
             ))}
 
             {Array.from({ length: 16 }).map((_, index) => (
               <motion.span
                 key={index}
-                animate={{ y: [0, -18, 0], opacity: [0.18, 0.65, 0.18], scale: [0.8, 1, 0.8] }}
+                animate={{ opacity: [0.18, 0.65, 0.18], transform: ["translateY(0px) scale(0.8)", "translateY(-18px) scale(1)", "translateY(0px) scale(0.8)"] }}
                 transition={{ duration: 4 + (index % 5) * 0.45, repeat: Infinity, ease: 'easeInOut', delay: index * 0.16 }}
                 className="absolute h-1.5 w-1.5 rounded-full bg-cyan-100/70"
                 style={{ left: `${8 + (index * 5.2) % 82}%`, top: `${14 + (index * 4.8) % 68}%` }}
@@ -562,42 +562,42 @@ export default function Home() {
 
               <div className="pointer-events-none relative mx-auto flex h-24 w-44 items-center justify-center lg:h-full lg:w-full">
                 <motion.div
-                  animate={{ opacity: [0.18, 0.48, 0.18], scaleX: [0.92, 1.06, 0.92] }}
+                  animate={{ opacity: [0.18, 0.48, 0.18], transform: ["scaleX(0.92)", "scaleX(1.06)", "scaleX(0.92)"] }}
                   transition={{ duration: 9.4, repeat: Infinity, ease: "easeInOut" }}
                   className="absolute left-1/2 top-1/2 h-14 w-full -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(125,211,252,0.18),transparent_68%)] blur-xl"
                 />
                 <div className="absolute left-0 right-0 top-1/2 h-px -translate-y-1/2 bg-[linear-gradient(90deg,rgba(125,211,252,0.08),rgba(125,211,252,0.85),rgba(125,211,252,0.08))]" />
                 <motion.div
-                  animate={{ x: ["-42%", "42%", "-42%"] }}
+                  animate={{ transform: ["translateX(-42%)", "translateX(42%)", "translateX(-42%)"] }}
                   transition={{ duration: 10.2, repeat: Infinity, ease: "easeInOut" }}
                   className="absolute left-1/2 top-1/2 h-3.5 w-3.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-cyan-200 shadow-[0_0_22px_rgba(125,211,252,0.8)]"
                 />
                 <motion.div
-                  animate={{ x: ["42%", "-42%", "42%"] }}
+                  animate={{ transform: ["translateX(42%)", "translateX(-42%)", "translateX(42%)"] }}
                   transition={{ duration: 10.2, repeat: Infinity, ease: "easeInOut", delay: 0.38 }}
                   className="absolute left-1/2 top-1/2 h-2.5 w-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-white shadow-[0_0_20px_rgba(255,255,255,0.82)]"
                 />
                 <motion.div
-                  animate={{ x: [-64, 64], opacity: [0, 1, 0] }}
+                  animate={{ opacity: [0, 1, 0], transform: ["translateX(-64px)", "translateX(64px)"] }}
                   transition={{ duration: 8.8, repeat: Infinity, ease: "linear" }}
                   className="absolute left-1/2 top-[calc(50%-1rem)] -translate-x-1/2 text-[10px] font-bold tracking-[0.32em] text-cyan-200/82"
                 >
                   0101
                 </motion.div>
                 <motion.div
-                  animate={{ x: [64, -64], opacity: [0, 1, 0] }}
+                  animate={{ opacity: [0, 1, 0], transform: ["translateX(64px)", "translateX(-64px)"] }}
                   transition={{ duration: 9, repeat: Infinity, ease: "linear", delay: 0.24 }}
                   className="absolute left-1/2 top-[calc(50%+0.55rem)] -translate-x-1/2 text-[10px] font-bold tracking-[0.32em] text-cyan-100/72"
                 >
                   DATA
                 </motion.div>
                 <motion.div
-                  animate={{ opacity: [0.24, 1, 0.24], scale: [0.88, 1.12, 0.88] }}
+                  animate={{ opacity: [0.24, 1, 0.24], transform: ["scale(0.88)", "scale(1.12)", "scale(0.88)"] }}
                   transition={{ duration: 2.7, repeat: Infinity, ease: "easeInOut" }}
                   className="absolute left-1/2 top-1/2 h-9 w-9 -translate-x-1/2 -translate-y-1/2 rounded-full border border-cyan-100/18"
                 />
                 <motion.div
-                  animate={{ rotate: [0, 180, 360] }}
+                  animate={{ transform: ["rotate(0deg)", "rotate(180deg)", "rotate(360deg)"] }}
                   transition={{ duration: 7.5, repeat: Infinity, ease: "linear" }}
                   className="absolute left-1/2 top-1/2 h-16 w-16 -translate-x-1/2 -translate-y-1/2 rounded-full border border-dashed border-cyan-100/16"
                 />

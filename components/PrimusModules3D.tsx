@@ -58,7 +58,7 @@ export default function PrimusModules3D() {
     <section id="services" className="relative overflow-hidden py-16 text-white md:py-24">
       <motion.div
         aria-hidden="true"
-        animate={{ rotate: [0, 360] }}
+        animate={{ transform: ["rotate(0deg)", "rotate(360deg)"] }}
         transition={{ duration: 44, repeat: Infinity, ease: "linear" }}
         className="absolute left-1/2 top-1/2 h-[42rem] w-[42rem] -translate-x-1/2 -translate-y-1/2 rounded-full border border-white/10"
       />

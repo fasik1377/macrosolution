@@ -146,3 +146,87 @@ canvas {
   animation-iteration-count: infinite;
   box-shadow: 0 0 6px rgba(255, 255, 255, 0.8);
 }
+
+/* ---------------------------------------------------------------------------
+   Performance: decorative background loops run as CSS animations on
+   transform/opacity only, so the browser composites them on the GPU instead
+   of running JavaScript every frame. Containers marked [data-paused] (set by
+   an IntersectionObserver when off-screen) stop their loops entirely.
+--------------------------------------------------------------------------- */
+[data-paused="true"] *,
+[data-paused="true"] {
+  animation-play-state: paused !important;
+}
+
+@keyframes ms-grid-drift {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(90px, 90px, 0); }
+}
+@keyframes ms-pulse {
+  0%, 100% { opacity: 0.12; transform: scale(0.86); }
+  50% { opacity: 0.34; transform: scale(1.14); }
+}
+@keyframes ms-line {
+  0%, 100% { opacity: 0.12; transform: scaleX(0.92); }
+  50% { opacity: 0.45; transform: scaleX(1.06); }
+}
+@keyframes ms-stream {
+  0% { opacity: 0; transform: translateX(-18%); }
+  50% { opacity: 1; }
+  100% { opacity: 0; transform: translateX(118%); }
+}
+@keyframes ms-packet {
+  0%, 100% { opacity: 0.2; transform: translateY(0) scale(0.92); }
+  50% { opacity: 0.95; transform: translateY(var(--drift, 40px)) scale(1.08); }
+}
+@keyframes ms-node {
+  0%, 100% { opacity: 0.35; transform: translateY(0) scale(1); }
+  50% { opacity: 1; transform: translateY(-8px) scale(1.18); }
+}
+@keyframes ms-spin {
+  to { transform: rotate(360deg); }
+}
+@keyframes ms-spin-reverse {
+  to { transform: rotate(-360deg); }
+}
+@keyframes ms-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+@keyframes ms-shine {
+  0% { transform: translateX(-120%) skewX(-18deg); }
+  60%, 100% { transform: translateX(260%) skewX(-18deg); }
+}
+@keyframes ms-glow {
+  0%, 100% { opacity: 0.35; transform: scale(0.96); }
+  50% { opacity: 0.75; transform: scale(1.06); }
+}
+
+.ms-anim { animation-timing-function: ease-in-out; animation-iteration-count: infinite; }
+
+@media (max-width: 767px) {
+  .ms-desktop-only { animation: none !important; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ms-anim, .ms-desktop-only { animation: none !important; }
+}
+@keyframes ms-marquee {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-50%, 0, 0); }
+}
+.ms-marquee { animation: ms-marquee 32s linear infinite; }
+.ms-marquee:hover { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) {
+  .ms-marquee { animation: none !important; }
+}
+@keyframes ms-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(var(--bob, -6px)); }
+}
+@keyframes ms-client-float {
+  0%, 100% { transform: translateY(0) rotateX(0deg) rotateY(0deg) rotateZ(0deg) scale(0.98); }
+  24% { transform: translateY(-12px) rotateX(5deg) rotateY(var(--tilt, -6deg)) rotateZ(1deg) scale(1.02); }
+  50% { transform: translateY(0) rotateX(-3deg) rotateY(calc(var(--tilt, -6deg) * -0.66)) rotateZ(0deg) scale(0.99); }
+  76% { transform: translateY(-7px) rotateX(0deg) rotateY(0deg) rotateZ(-1deg) scale(1.01); }
+}

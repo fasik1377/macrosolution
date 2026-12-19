@@ -3,7 +3,7 @@ import { JsonLd, SITE_URL, pageMetadata, productsSchema } from "@/components/seo
 export const metadata = pageMetadata({
   title: "Products | Macro Solution Mauritius",
   description:
-    "Explore POS, Optical POS, Payroll & HR Management, ERP, Document Management, and Biometric Time & Attendance solutions in Mauritius.",
+    "Explore Primus HRMS, Primus POS, and Primus Stock & Inventory: business software built for companies in Mauritius.",
   url: `${SITE_URL}/products`,
   imageAlt: "Macro Solution Business Software Products",
 });

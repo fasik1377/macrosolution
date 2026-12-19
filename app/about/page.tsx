@@ -119,7 +119,7 @@ export default function AboutPage() {
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_12%_22%,rgba(11,94,215,0.12),transparent_24%),radial-gradient(circle_at_88%_12%,rgba(77,159,255,0.14),transparent_26%)]" />
         <motion.div
           aria-hidden="true"
-          animate={{ rotate: [0, 180, 360] }}
+          animate={{ transform: ["rotate(0deg)", "rotate(180deg)", "rotate(360deg)"] }}
           transition={{ duration: 28, repeat: Infinity, ease: "linear" }}
           className="absolute left-1/2 top-1/2 h-[24rem] w-[24rem] -translate-x-1/2 -translate-y-1/2 rounded-full border border-white/8 shadow-[0_0_90px_rgba(77,159,255,0.12)] md:h-[40rem] md:w-[40rem]"
         />
@@ -143,13 +143,13 @@ export default function AboutPage() {
           >
             <motion.div
               aria-hidden="true"
-              animate={{ scale: [1, 1.14, 1], opacity: [0.3, 0.5, 0.3] }}
+              animate={{ opacity: [0.3, 0.5, 0.3], transform: ["scale(1)", "scale(1.14)", "scale(1)"] }}
               transition={{ duration: 6.4, repeat: Infinity, ease: "easeInOut" }}
               className="absolute -right-12 -top-12 h-44 w-44 rounded-full bg-sky-300/40 blur-3xl transition duration-500 group-hover:scale-125"
             />
             <motion.div
               aria-hidden="true"
-              animate={{ x: ["-20%", "115%"], opacity: [0, 1, 0] }}
+              animate={{ opacity: [0, 1, 0], transform: ["translateX(-20%)", "translateX(115%)"] }}
               transition={{ duration: 4.2, repeat: Infinity, ease: "easeInOut" }}
               className="absolute inset-y-10 left-[-30%] w-1/2 bg-[linear-gradient(90deg,transparent,rgba(255,255,255,0.55),transparent)] skew-x-[-18deg]"
             />

@@ -115,7 +115,7 @@ function FlyingSanta() {
     <div aria-hidden="true" className="pointer-events-none fixed inset-x-0 top-[22%] z-40 overflow-hidden">
       <motion.div
         initial={{ x: "-40vw" }}
-        animate={{ x: "120vw" }}
+        animate={{ transform: ["translateX(120vw)"] }}
         transition={{ duration: 14, ease: "linear", repeat: Infinity, repeatDelay: 16, delay: 3 }}
         className="w-[220px] md:w-[340px]"
       >
@@ -261,7 +261,7 @@ function ChristmasPopup({ onClose }: { onClose: () => void }) {
 
         <motion.div
           className="mx-auto mt-6 w-40"
-          animate={{ y: [0, -8, 0] }}
+          animate={{ transform: ["translateY(0px)", "translateY(-8px)", "translateY(0px)"] }}
           transition={{ duration: 2.4, ease: "easeInOut", repeat: Infinity }}
         >
           <svg viewBox="0 0 120 130" aria-hidden="true" className="h-auto w-full">

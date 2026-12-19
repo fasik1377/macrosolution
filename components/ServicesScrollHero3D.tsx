@@ -31,7 +31,7 @@ export default function ServicesScrollHero3D() {
         />
         <motion.div
           aria-hidden="true"
-          animate={{ opacity: [0.16, 0.36, 0.16], scale: [0.94, 1.04, 0.94] }}
+          animate={{ opacity: [0.16, 0.36, 0.16], transform: ["scale(0.94)", "scale(1.04)", "scale(0.94)"] }}
           transition={{ duration: 7, repeat: Infinity, ease: "easeInOut" }}
           className="absolute left-1/2 top-1/2 h-[24rem] w-[24rem] -translate-x-1/2 -translate-y-1/2 rounded-full border border-white/14 bg-white/8 blur-3xl"
         />
@@ -52,7 +52,7 @@ export default function ServicesScrollHero3D() {
             <div className="mt-8 flex flex-wrap gap-4">
               <motion.div
                 aria-hidden="true"
-                animate={{ x: ["-18%", "118%"], opacity: [0, 1, 0] }}
+                animate={{ opacity: [0, 1, 0], transform: ["translateX(-18%)", "translateX(118%)"] }}
                 transition={{ duration: 4.2, repeat: Infinity, ease: "easeInOut" }}
                 className="pointer-events-none absolute left-0 top-[22%] h-px w-48 bg-[linear-gradient(90deg,transparent,rgba(255,255,255,0.78),rgba(186,230,253,0.42),transparent)] blur-[1px]"
               />
@@ -142,7 +142,7 @@ export default function ServicesScrollHero3D() {
             ))}
 
             <motion.div
-              animate={{ x: [0, 14, 0] }}
+              animate={{ transform: ["translateX(0px)", "translateX(14px)", "translateX(0px)"] }}
               transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
               className="absolute right-0 top-0 hidden items-center gap-2 rounded-full border border-cyan-300/18 bg-white/10 px-5 py-3 text-sm font-semibold text-cyan-200 shadow-[0_18px_60px_rgba(77,159,255,0.16)] backdrop-blur-md xl:inline-flex"
             >

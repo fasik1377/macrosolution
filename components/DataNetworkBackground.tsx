@@ -1,7 +1,8 @@
 ﻿"use client";
 
-import { motion } from "framer-motion";
-import { useEffect, useState } from "react";
+import { useRef, type CSSProperties } from "react";
+
+import { usePauseWhenOffscreen } from "@/components/usePauseWhenOffscreen";
 
 type DataNetworkBackgroundProps = {
   className?: string;
@@ -67,17 +68,8 @@ const infoPackets = [
 ];
 
 export default function DataNetworkBackground({ className = "", variant = "dark" }: DataNetworkBackgroundProps) {
-  const [isMobile, setIsMobile] = useState(true);
-
-  useEffect(() => {
-    const mobileQuery = window.matchMedia("(max-width: 767px)");
-    const updateIsMobile = () => setIsMobile(mobileQuery.matches);
-
-    updateIsMobile();
-    mobileQuery.addEventListener("change", updateIsMobile);
-
-    return () => mobileQuery.removeEventListener("change", updateIsMobile);
-  }, []);
+  const rootRef = useRef<HTMLDivElement>(null);
+  usePauseWhenOffscreen(rootRef);
 
   const overlayClass =
     variant === "dark"
@@ -114,61 +106,57 @@ export default function DataNetworkBackground({ className = "", variant = "dark"
       ? "border-white/15 bg-[linear-gradient(135deg,rgba(255,255,255,0.2),rgba(103,232,249,0.3))]"
       : "border-sky-200/50 bg-[linear-gradient(135deg,rgba(255,255,255,0.72),rgba(0,150,255,0.28))]";
 
+  // All loops are CSS keyframes (globals.css) animating transform/opacity only, so they run on the GPU.
+  // Pulses, streams and packets are hidden on mobile; lines and nodes stay but stop animating there.
   return (
-    <div aria-hidden="true" className={`pointer-events-none absolute inset-0 overflow-hidden ${className}`}>
+    <div ref={rootRef} aria-hidden="true" className={`pointer-events-none absolute inset-0 overflow-hidden ${className}`}>
       <div className={`absolute inset-0 ${overlayClass}`} />
-      <motion.div
-        animate={isMobile ? undefined : { backgroundPosition: ["0px 0px", "120px 120px"] }}
-        transition={isMobile ? undefined : { duration: 9, repeat: Infinity, ease: "linear" }}
-        className={`absolute inset-0 bg-[size:90px_90px] opacity-60 ${gridClass}`}
+      <div
+        className={`ms-desktop-only absolute -inset-[90px] bg-[size:90px_90px] opacity-60 ${gridClass}`}
+        style={{ animation: "ms-grid-drift 9s linear infinite" }}
       />
 
-      {!isMobile && pulses.map((pulse, index) => (
-        <motion.div
+      {pulses.map((pulse, index) => (
+        <div
           key={pulse}
-          animate={{ opacity: [0.12, 0.34, 0.12], scale: [0.86, 1.14, 0.86] }}
-          transition={{ duration: 3 + index * 0.35, repeat: Infinity, ease: "easeInOut" }}
-          className={`absolute rounded-full blur-3xl ${pulseClass} ${pulse}`}
+          className={`ms-anim absolute hidden rounded-full blur-3xl md:block ${pulseClass} ${pulse}`}
+          style={{ animationName: "ms-pulse", animationDuration: `${3 + index * 0.35}s` }}
         />
       ))}
 
       {lines.map((line, index) => (
-        <motion.span
+        <span
           key={line}
-          animate={isMobile ? undefined : { opacity: [0.12, 0.45, 0.12], scaleX: [0.92, 1.06, 0.92] }}
-          transition={isMobile ? undefined : { duration: 2.8 + index * 0.2, repeat: Infinity, ease: "easeInOut" }}
-          className={`absolute h-px origin-left ${lineClass} ${line}`}
+          className={`ms-anim ms-desktop-only absolute h-px origin-left opacity-30 ${lineClass} ${line}`}
+          style={{ animationName: "ms-line", animationDuration: `${2.8 + index * 0.2}s` }}
         />
       ))}
 
-      {!isMobile && dataStreams.map((stream) => (
-        <motion.span
+      {dataStreams.map((stream) => (
+        <span
           key={stream.className}
-          animate={{ x: ["-18%", "118%"], opacity: [0, 1, 0] }}
-          transition={{ duration: 1.8, repeat: Infinity, ease: "easeInOut", delay: stream.delay * 0.5 }}
-          className={`absolute w-24 blur-[1px] ${streamClass} ${stream.className}`}
+          className={`ms-anim absolute hidden w-24 blur-[1px] md:block ${streamClass} ${stream.className}`}
+          style={{ animationName: "ms-stream", animationDuration: "1.8s", animationDelay: `${stream.delay * 0.5}s`, opacity: 0 }}
         />
       ))}
 
-      {!isMobile && infoPackets.map((packet) => (
-        <motion.div
+      {infoPackets.map((packet) => (
+        <div
           key={packet.className}
-          animate={{ y: packet.drift, opacity: [0.2, 0.95, 0.2], scale: [0.92, 1.08, 0.92] }}
-          transition={{ duration: 2.2, repeat: Infinity, ease: "easeInOut", delay: packet.delay * 0.5 }}
-          className={`absolute flex h-7 w-16 items-center gap-1.5 rounded-full border px-2 shadow-[0_0_28px_rgba(0,150,255,0.18)] backdrop-blur-md ${packetClass} ${packet.className}`}
+          className={`ms-anim absolute hidden h-7 w-16 items-center gap-1.5 rounded-full border px-2 shadow-[0_0_28px_rgba(0,150,255,0.18)] md:flex ${packetClass} ${packet.className}`}
+          style={{ animationName: "ms-packet", animationDuration: "2.2s", animationDelay: `${packet.delay * 0.5}s`, "--drift": `${packet.drift[1]}px` } as CSSProperties}
         >
           <span className="h-1.5 w-1.5 rounded-full bg-sky-300" />
           <span className="h-px flex-1 bg-gradient-to-r from-sky-200/20 via-sky-300/90 to-transparent" />
           <span className="h-2 w-2 rounded-[0.35rem] border border-white/35 bg-sky-200/70" />
-        </motion.div>
+        </div>
       ))}
 
       {nodes.map((node, index) => (
-        <motion.span
+        <span
           key={node.className}
-          animate={isMobile ? undefined : { y: [0, -8, 0], opacity: [0.35, 1, 0.35], scale: [1, 1.18, 1] }}
-          transition={isMobile ? undefined : { duration: 1.8 + index * 0.12, repeat: Infinity, ease: "easeInOut" }}
-          className={`absolute rounded-full ${nodeClass} ${node.className}`}
+          className={`ms-anim ms-desktop-only absolute rounded-full ${nodeClass} ${node.className}`}
+          style={{ animationName: "ms-node", animationDuration: `${1.8 + index * 0.12}s` }}
         />
       ))}
     </div>

@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import ChristmasEffects from "@/components/ChristmasEffects";
+import OffscreenAnimationPauser from "@/components/OffscreenAnimationPauser";
 import { SITE_URL } from "@/components/seo";
 import "./globals.css";
 
@@ -10,9 +11,9 @@ export const metadata: Metadata = {
   description:
     "End-to-end IT solutions in Mauritius across ERP, POS, PRIMUS HR & payroll, document management, cloud, security, and custom software.",
   icons: {
-    icon: "/logo.png",
-    shortcut: "/logo.png",
-    apple: "/logo.png",
+    icon: "/logo-mark.png",
+    shortcut: "/logo-mark.png",
+    apple: "/logo-mark.png",
   },
 };
 
@@ -31,6 +32,7 @@ export default function RootLayout({
       <body className="min-h-full flex flex-col">
         {children}
         <ChristmasEffects />
+        <OffscreenAnimationPauser />
       </body>
     </html>
   );

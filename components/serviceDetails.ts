@@ -44,7 +44,7 @@ export const serviceDetails: Record<string, ServiceDetail> = {
     headline: "Easy-to-use, highly customizable point-of-sale software for retail.",
     overview: [
       "Our POS software is built for small and medium-sized businesses, from a single outlet to multi-store retail operations. It is simple for cashiers to learn and powerful enough for managers who need control over sales and stock.",
-      "We adapt the system to your products, pricing, and store setup, and we also offer specialized versions such as Optical POS for optical retail stores.",
+      "We adapt the system to your products, pricing, and store setup, so it fits the way your business sells.",
     ],
     features: [
       { title: "Fast Checkout", text: "A clean, intuitive sales screen that keeps queues moving." },
@@ -60,7 +60,7 @@ export const serviceDetails: Record<string, ServiceDetail> = {
       "Clear visibility across one or many stores",
       "Customizable to your retail format",
     ],
-    idealFor: ["Single-store retailers", "Multi-store retail chains", "Optical stores", "Shops, boutiques, and outlets"],
+    idealFor: ["Single-store retailers", "Multi-store retail chains", "Small and medium-sized businesses", "Shops, boutiques, and outlets"],
     seoDescription:
       "Customizable POS software in Mauritius for single and multi-store retailers: fast checkout, inventory, customers, invoicing, and sales reports.",
   },

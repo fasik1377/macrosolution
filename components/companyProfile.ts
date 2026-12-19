@@ -1,14 +1,10 @@
 import {
-  BadgeCheck,
-  Clock,
+  Boxes,
   Cloud,
   Code2,
   Database,
-  FileText,
-  Fuel,
   Globe,
   MonitorSmartphone,
-  ScanFace,
   Shield,
   ShoppingCart,
   Smartphone,
@@ -97,52 +93,22 @@ export const services = [
 
 export const products = [
   {
-    title: "POS",
+    title: "Primus HRMS Mauritius",
     description:
-      "A simple, highly customizable POS system for small and medium-sized businesses, from single outlets to multi-store retail.",
-    icon: ShoppingCart,
-  },
-  {
-    title: "Payroll & HR Management",
-    description:
-      "Automates PAYE, CSG, NSF, payslips, reports, leave, time, attendance, and employee management.",
+      "Complete HR and payroll management: PAYE, CSG, NSF, customized payslips, reports, leave, time and attendance, and employee records.",
     icon: Users,
   },
   {
-    title: "Optical POS",
+    title: "Primus POS Mauritius",
     description:
-      "POS, CRM, inventory, stock keeping, and invoicing software built for optical retail stores.",
-    icon: BadgeCheck,
+      "A simple, highly customizable point-of-sale system for small and medium-sized businesses, from single outlets to multi-store retail.",
+    icon: ShoppingCart,
   },
   {
-    title: "Enterprise Resource Planning",
+    title: "Primus Stock & Inventory",
     description:
-      "End-to-end ERP applications that connect finance, inventory, purchasing, sales, and operational visibility.",
-    icon: Database,
-  },
-  {
-    title: "Car Rental Management",
-    description:
-      "Cloud-based software designed to automate vehicle rental bookings, records, and daily business management.",
-    icon: Clock,
-  },
-  {
-    title: "PETROSOFT",
-    description:
-      "Cloud-based petrol bunk management software covering core workflows for fuel industry operations.",
-    icon: Fuel,
-  },
-  {
-    title: "Document Management System",
-    description:
-      "Affordable licensing, implementation, and support packages for small, medium, and large organizations.",
-    icon: FileText,
-  },
-  {
-    title: "Biometric Time & Attendance",
-    description:
-      "Fingerprint-based attendance systems using recognized biometric devices and reliable attendance control.",
-    icon: ScanFace,
+      "Track stock levels, movements, purchases, and valuations in real time so you always know what you have and where it is.",
+    icon: Boxes,
   },
 ];
 

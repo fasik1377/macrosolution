@@ -51,7 +51,7 @@ export default function HeroSoftwareBackground3D() {
       {orbitRings.map((ring, index) => (
         <motion.div
           key={ring}
-          animate={{ rotate: index % 2 === 0 ? [0, 360] : [360, 0], scale: [0.97, 1.03, 0.97] }}
+          animate={{ transform: index % 2 === 0 ? ["scale(0.97) rotate(0deg)", "scale(1.03) rotate(180deg)", "scale(0.97) rotate(360deg)"] : ["scale(0.97) rotate(360deg)", "scale(1.03) rotate(180deg)", "scale(0.97) rotate(0deg)"] }}
           transition={{ duration: 24 + index * 8, repeat: Infinity, ease: "linear" }}
           className={`absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full border border-cyan-100/12 shadow-[0_0_90px_rgba(125,211,252,0.08)] ${ring}`}
         >
@@ -62,12 +62,12 @@ export default function HeroSoftwareBackground3D() {
       {beams.map((beam, index) => (
         <motion.div
           key={beam}
-          animate={{ opacity: [0.2, 0.85, 0.2], scaleX: [0.84, 1.05, 0.84] }}
+          animate={{ opacity: [0.2, 0.85, 0.2], transform: ["scaleX(0.84)", "scaleX(1.05)", "scaleX(0.84)"] }}
           transition={{ duration: 3.4 + index * 0.4, repeat: Infinity, ease: "easeInOut", delay: index * 0.2 }}
           className={`absolute h-px bg-[linear-gradient(90deg,transparent,rgba(125,211,252,0.9),transparent)] ${beam}`}
         >
           <motion.div
-            animate={{ x: ["-10%", "110%"] }}
+            animate={{ transform: ["translateX(-10%)", "translateX(110%)"] }}
             transition={{ duration: 2.8 + index * 0.35, repeat: Infinity, ease: "linear", delay: index * 0.25 }}
             className="absolute top-1/2 h-2 w-10 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(255,255,255,0.95),rgba(125,211,252,0.55),transparent_72%)] blur-[1px]"
           />
@@ -77,7 +77,7 @@ export default function HeroSoftwareBackground3D() {
       {floatingNodes.map((node, index) => (
         <motion.div
           key={`${node.className}-${index}`}
-          animate={{ y: [0, -18, 0], scale: [1, 1.18, 1], opacity: [0.45, 1, 0.45] }}
+          animate={{ opacity: [0.45, 1, 0.45], transform: ["translateY(0px) scale(1)", "translateY(-18px) scale(1.18)", "translateY(0px) scale(1)"] }}
           transition={{ duration: 4.2 + index * 0.35, repeat: Infinity, ease: "easeInOut", delay: node.delay }}
           className={`absolute rounded-full border border-cyan-100/20 bg-cyan-200/70 shadow-[0_0_26px_rgba(125,211,252,0.8)] ${node.className} ${node.size}`}
         >
@@ -89,7 +89,7 @@ export default function HeroSoftwareBackground3D() {
         <motion.div
           key={window.className}
           initial={{ opacity: 0, y: 20, rotateX: 18, rotateY: -12 }}
-          animate={{ opacity: [0.3, 0.8, 0.3], y: [0, -12, 0], rotateY: [-10, 0, -10] }}
+          animate={{ opacity: [0.3, 0.8, 0.3], transform: ["translateY(0px) rotateY(-10deg)", "translateY(-12px) rotateY(0deg)", "translateY(0px) rotateY(-10deg)"] }}
           transition={{ duration: 8, repeat: Infinity, ease: "easeInOut", delay: window.delay }}
           className={`absolute hidden rounded-[1.5rem] border border-white/12 bg-[linear-gradient(180deg,rgba(4,26,64,0.56),rgba(4,26,64,0.24))] p-4 shadow-[0_24px_80px_rgba(0,0,0,0.22)] backdrop-blur-xl lg:block ${window.className}`}
         >
@@ -102,7 +102,7 @@ export default function HeroSoftwareBackground3D() {
             {window.lines.map((line, index) => (
               <motion.div
                 key={line}
-                animate={{ opacity: [0.35, 1, 0.35], x: [0, 4, 0] }}
+                animate={{ opacity: [0.35, 1, 0.35], transform: ["translateX(0px)", "translateX(4px)", "translateX(0px)"] }}
                 transition={{ duration: 2.4, repeat: Infinity, ease: "easeInOut", delay: window.delay + index * 0.18 }}
                 className="flex items-center gap-2"
               >
@@ -115,7 +115,7 @@ export default function HeroSoftwareBackground3D() {
       ))}
 
       <motion.div
-        animate={{ rotateY: [0, 14, 0, -14, 0], rotateX: [0, 6, 0, -6, 0], y: [0, -12, 0] }}
+        animate={{ transform: ["translateY(0px) rotateX(0deg) rotateY(0deg)", "translateY(-6px) rotateX(6deg) rotateY(14deg)", "translateY(-12px) rotateX(0deg) rotateY(0deg)", "translateY(-6px) rotateX(-6deg) rotateY(-14deg)", "translateY(0px) rotateX(0deg) rotateY(0deg)"] }}
         transition={{ duration: 10, repeat: Infinity, ease: "easeInOut" }}
         className="absolute left-1/2 top-1/2 hidden h-64 w-64 -translate-x-1/2 -translate-y-1/2 rounded-[2rem] border border-white/14 bg-[linear-gradient(145deg,rgba(255,255,255,0.18),rgba(255,255,255,0.05))] shadow-[0_40px_120px_rgba(0,0,0,0.24)] backdrop-blur-2xl [transform-style:preserve-3d] md:block"
       >

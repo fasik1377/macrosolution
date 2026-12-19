@@ -51,7 +51,7 @@ export default function ProductVideoShowcase() {
           {/* Animated glowing border */}
           <div className="absolute -inset-[3px] overflow-hidden rounded-[2.2rem]" aria-hidden="true">
             <motion.div
-              animate={reduceMotion ? undefined : { rotate: 360 }}
+              animate={reduceMotion ? undefined : { transform: ["rotate(360deg)"] }}
               transition={{ duration: 6, repeat: Infinity, ease: "linear" }}
               className="absolute left-1/2 top-1/2 aspect-square w-[160%] -translate-x-1/2 -translate-y-1/2 bg-[conic-gradient(from_0deg,transparent_0deg,#22d3ee_60deg,#ffffff_90deg,#4d9fff_130deg,transparent_180deg,transparent_360deg)]"
             />
@@ -101,7 +101,7 @@ export default function ProductVideoShowcase() {
                           key={delay}
                           aria-hidden="true"
                           className="absolute inset-0 rounded-full border-2 border-white/70"
-                          animate={{ scale: [1, 1.9], opacity: [0.8, 0] }}
+                          animate={{ opacity: [0.8, 0], transform: ["scale(1)", "scale(1.9)"] }}
                           transition={{ duration: 1.8, repeat: Infinity, delay, ease: "easeOut" }}
                         />
                       ))}

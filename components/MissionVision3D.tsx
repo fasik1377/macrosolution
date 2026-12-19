@@ -90,7 +90,7 @@ export default function MissionVision3D() {
           />
           <motion.div
             aria-hidden="true"
-            animate={{ rotate: 360 }}
+            animate={{ transform: ["rotate(360deg)"] }}
             transition={{ duration: 28, repeat: Infinity, ease: "linear" }}
             className="absolute left-1/2 top-1/2 hidden h-[19rem] w-[19rem] -translate-x-1/2 -translate-y-1/2 rounded-full border border-dashed border-white/12 md:block"
           />
@@ -155,12 +155,12 @@ export default function MissionVision3D() {
               className="relative order-first mx-auto flex h-44 w-44 items-center justify-center rounded-full border border-cyan-100/18 bg-white/8 shadow-[0_30px_90px_rgba(3,15,37,0.28)] backdrop-blur-xl [transform-style:preserve-3d] lg:order-none lg:col-start-2 lg:row-start-1"
             >
               <motion.div
-                animate={{ rotate: 360 }}
+                animate={{ transform: ["rotate(360deg)"] }}
                 transition={{ duration: 18, repeat: Infinity, ease: "linear" }}
                 className="absolute inset-4 rounded-full border border-dashed border-cyan-100/24"
               />
               <motion.div
-                animate={{ scale: [1, 1.08, 1], opacity: [0.82, 1, 0.82] }}
+                animate={{ opacity: [0.82, 1, 0.82], transform: ["scale(1)", "scale(1.08)", "scale(1)"] }}
                 transition={{ duration: 3.6, repeat: Infinity, ease: "easeInOut" }}
                 className="absolute inset-11 rounded-full bg-[radial-gradient(circle,rgba(196,233,255,0.42),rgba(77,159,255,0.2),transparent_70%)]"
               />
@@ -168,7 +168,7 @@ export default function MissionVision3D() {
               {principles.map((item, index) => (
                 <motion.span
                   key={item}
-                  animate={{ y: [0, -7, 0], opacity: [0.62, 1, 0.62] }}
+                  animate={{ opacity: [0.62, 1, 0.62], transform: ["translateY(0px)", "translateY(-7px)", "translateY(0px)"] }}
                   transition={{ duration: 3.6, repeat: Infinity, ease: "easeInOut", delay: index * 0.25 }}
                   className="absolute rounded-full border border-cyan-100/14 bg-[#04142f]/72 px-3 py-1.5 text-[9px] font-bold uppercase tracking-[0.22em] text-cyan-50 shadow-[0_14px_36px_rgba(0,0,0,0.18)]"
                   style={{

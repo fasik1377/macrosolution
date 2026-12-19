@@ -62,13 +62,13 @@ export default function ProfessionalServices3D() {
     <section className="relative overflow-hidden py-16 text-white md:py-24">
       <motion.div
         aria-hidden="true"
-        animate={{ rotate: [0, 360] }}
+        animate={{ transform: ["rotate(0deg)", "rotate(360deg)"] }}
         transition={{ duration: 36, repeat: Infinity, ease: "linear" }}
         className="absolute left-1/2 top-1/2 h-[52rem] w-[52rem] -translate-x-1/2 -translate-y-1/2 rounded-full border border-white/6"
       />
       <motion.div
         aria-hidden="true"
-        animate={{ rotate: [360, 0] }}
+        animate={{ transform: ["rotate(360deg)", "rotate(0deg)"] }}
         transition={{ duration: 24, repeat: Infinity, ease: "linear" }}
         className="absolute left-1/2 top-1/2 h-[34rem] w-[34rem] -translate-x-1/2 -translate-y-1/2 rounded-full border border-cyan-300/12"
       />
@@ -88,7 +88,7 @@ export default function ProfessionalServices3D() {
 
         <div className="relative mt-10 [perspective:2200px] md:mt-16">
           <motion.div
-            animate={{ rotateX: [0, 6, 0], rotateY: [0, -5, 0] }}
+            animate={{ transform: ["rotateX(0deg) rotateY(0deg)", "rotateX(6deg) rotateY(-5deg)", "rotateX(0deg) rotateY(0deg)"] }}
             transition={{ duration: 12, repeat: Infinity, ease: "easeInOut" }}
             className="relative grid gap-6 [transform-style:preserve-3d] md:grid-cols-2"
           >
@@ -98,14 +98,14 @@ export default function ProfessionalServices3D() {
             {connectors.map((connector, index) => (
               <motion.span
                 key={connector}
-                animate={{ opacity: [0.18, 0.44, 0.18], scaleX: [0.94, 1.04, 0.94] }}
+                animate={{ opacity: [0.18, 0.44, 0.18], transform: ["scaleX(0.94)", "scaleX(1.04)", "scaleX(0.94)"] }}
                 transition={{ duration: 4.6 + index * 0.4, repeat: Infinity, ease: "easeInOut" }}
                 className={`absolute hidden origin-left bg-[linear-gradient(90deg,transparent,rgba(125,211,252,0.7),transparent)] md:block ${connector} ${connector.includes("w-px") ? "h-[22%]" : "h-px"}`}
               />
             ))}
 
             <motion.div
-              animate={{ y: [0, -10, 0], scale: [0.98, 1.02, 0.98] }}
+              animate={{ transform: ["translateY(0px) scale(0.98)", "translateY(-10px) scale(1.02)", "translateY(0px) scale(0.98)"] }}
               transition={{ duration: 5.8, repeat: Infinity, ease: "easeInOut" }}
               className="relative mx-auto hidden h-[8rem] w-full max-w-[18rem] border border-cyan-300/18 bg-[linear-gradient(145deg,rgba(255,255,255,0.14),rgba(77,159,255,0.1))] shadow-[0_26px_100px_rgba(0,0,0,0.22)] backdrop-blur-xl [clip-path:polygon(18%_0,82%_0,100%_18%,100%_82%,82%_100%,18%_100%,0_82%,0_18%)]"
             >
@@ -131,7 +131,7 @@ export default function ProfessionalServices3D() {
                   <div className="absolute inset-x-0 top-0 h-px bg-[linear-gradient(90deg,transparent,rgba(255,255,255,0.72),transparent)]" />
                   <motion.div
                     aria-hidden="true"
-                    animate={{ opacity: [0.14, 0.3, 0.14], scale: [0.94, 1.06, 0.94] }}
+                    animate={{ opacity: [0.14, 0.3, 0.14], transform: ["scale(0.94)", "scale(1.06)", "scale(0.94)"] }}
                     transition={{ duration: 4.8 + index * 0.35, repeat: Infinity, ease: "easeInOut" }}
                     className={`absolute -right-6 top-6 h-24 w-24 rounded-full blur-2xl ${service.glow}`}
                   />
