@@ -4,8 +4,8 @@ import { useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { CalendarCheck, Clock3, FileSpreadsheet, Play, Users, Video } from "lucide-react";
 
-const VIDEO_ID = "v-bK2PEKAyY";
-const VIDEO_TITLE = "PRIMUS HRMS & Payroll Software Mauritius";
+const VIDEO_ID = "-QlOucHgUFA";
+const VIDEO_TITLE = "PRIMUS HRMS Promo Video";
 
 const highlights = [
   { icon: FileSpreadsheet, label: "Automated payroll", text: "PAYE, CSG & NSF handled for you" },
@@ -113,7 +113,7 @@ export default function ProductVideoShowcase() {
                   <span className="absolute bottom-5 left-5 right-5 flex items-end justify-between gap-4 text-left md:bottom-7 md:left-7 md:right-7">
                     <span>
                       <span className="block text-xs font-semibold uppercase tracking-[0.3em] text-cyan-200">Watch the demo</span>
-                      <span className="mt-1 block text-lg font-bold md:text-2xl">PRIMUS HRMS &amp; Payroll</span>
+                      <span className="mt-1 block text-lg font-bold md:text-2xl">PRIMUS HRMS Promo</span>
                     </span>
                     <span className="hidden rounded-full bg-black/40 px-3 py-1 text-sm font-semibold backdrop-blur sm:inline-block">Click to play</span>
                   </span>

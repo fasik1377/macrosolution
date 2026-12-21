@@ -86,7 +86,7 @@ export default function ContactScrollHero3D() {
           <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8 }}>
             <p className="font-semibold uppercase tracking-[0.28em] text-cyan-100">Contact Macro Solution</p>
             <h1 className="mt-6 text-3xl font-bold leading-[1.08] md:text-5xl lg:text-6xl">
-              A contact flow built for discovery, alignment, and action.
+              Let&apos;s talk about your next project.
             </h1>
             <p className="mt-7 max-w-2xl border border-white/14 bg-white/10 p-5 text-base font-medium leading-8 text-white/88 shadow-[0_18px_45px_rgba(0,0,0,0.16)] backdrop-blur md:text-lg [clip-path:polygon(0_0,100%_0,96%_100%,0_100%,4%_50%)]">
               Tell us what you need to improve, automate, connect, or secure. Macro Solution helps businesses in Mauritius turn operational challenges into practical software and IT solutions.

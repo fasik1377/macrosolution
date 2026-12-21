@@ -169,7 +169,7 @@ export default function WebMobileShowcase3D() {
               transition={{ duration: 0.45, ease: "easeOut" }}
               className="mt-6 text-4xl font-bold leading-tight md:text-6xl"
             >
-              We develop websites and mobile apps with immersive digital experiences.
+              We build fast, reliable websites and mobile apps for your business.
             </motion.h2>
 
             <div className="mt-10 grid gap-4 sm:grid-cols-2">
@@ -320,7 +320,7 @@ export default function WebMobileShowcase3D() {
               transition={{ duration: 0.42, ease: "easeOut", delay: 0.06 }}
               className="max-w-md text-sm leading-6 text-white/70 md:text-right"
             >
-              A moving showcase of the frameworks, languages, and platforms behind our web and mobile experiences.
+              The frameworks, languages and platforms we use to build web and mobile applications.
             </motion.p>
           </div>
 

@@ -313,8 +313,8 @@ export default function ContactPage() {
         <DataNetworkBackground variant="light" className="opacity-85" />
         <div className="container relative z-10 mx-auto px-6">
           <div className="mx-auto max-w-3xl text-center">
-            <p className="font-semibold uppercase tracking-[0.3em] text-cyan-300">Connection Points</p>
-            <h2 className="mt-5 text-3xl font-bold md:text-5xl">A dynamic communication grid for starting your next project.</h2>
+            <p className="font-semibold uppercase tracking-[0.3em] text-cyan-300">Get in Touch</p>
+            <h2 className="mt-5 text-3xl font-bold md:text-5xl">Reach our team by email, phone, or in person.</h2>
           </div>
           <div className="mt-10 grid gap-8 md:mt-12 lg:grid-cols-3">
             {[

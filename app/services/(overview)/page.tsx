@@ -105,7 +105,7 @@ export default function ServicesPage() {
             <p className="font-semibold uppercase tracking-[0.28em] text-cyan-300">How we work</p>
             <h2 className="mt-5 text-3xl font-bold md:text-5xl">Delivery with clarity, control, and room to scale.</h2>
             <p className="mt-6 text-lg leading-8 text-white/72">
-              We do not just ship features. We shape delivery into a reliable, transparent journey that helps teams understand progress and trust outcomes.
+              We keep you informed at every step, from the first discovery session to training and support after go-live, so you always know where your project stands.
             </p>
           </motion.div>
 
@@ -148,7 +148,7 @@ export default function ServicesPage() {
               viewport={{ once: true, amount: 0.2 }}
               className="font-semibold uppercase tracking-[0.3em] text-cyan-300"
             >
-              Delivery Journey
+              Our Process
             </motion.p>
             <motion.h2
               initial={{ opacity: 0, y: 26 }}
@@ -157,7 +157,7 @@ export default function ServicesPage() {
               transition={{ duration: 0.8, ease: "easeOut" }}
               className="mt-5 text-3xl font-bold md:text-5xl"
             >
-              A new 3D process system with layered motion and guided flow.
+              Four steps from first idea to a system your team uses every day.
             </motion.h2>
           </div>
 

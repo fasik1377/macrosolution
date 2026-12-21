@@ -9,18 +9,18 @@ const principles = ["Innovate", "Scale", "Deliver", "Transform"];
 const cards = [
   {
     eyebrow: "M I S S I O N",
-    title: "Empower every operation",
+    title: "World-class business software",
     copy:
-      "To empower businesses with innovative, reliable and scalable technology solutions that streamline operations, enhance productivity, and deliver measurable value across Mauritius and the Indian Ocean region.",
+      "To design, create, and implement world class IT management software that improves productivity, competitiveness, and innovation.",
     Icon: Target,
     accent: "from-cyan-300 via-sky-400 to-[#0b5ed7]",
     glow: "bg-cyan-300/24",
   },
   {
     eyebrow: "V I S I O N",
-    title: "Lead digital transformation",
+    title: "A leading IT partner in the region",
     copy:
-      "To be the most trusted technology partner in the Indian Ocean region, driving digital transformation across industries through cutting-edge software and IT services.",
+      "To become one of the leading software and IT solutions companies in the region.",
     Icon: Eye,
     accent: "from-[#8b5cf6] via-[#4d9fff] to-cyan-300",
     glow: "bg-violet-300/22",
@@ -78,7 +78,7 @@ export default function MissionVision3D() {
             Our Purpose &amp; Direction
           </h2>
           <p className="mx-auto mt-6 max-w-2xl text-lg leading-8 text-white/74">
-            A clear technology compass for building trusted, measurable and future-ready digital solutions.
+            What drives Macro Solution, and where we are heading.
           </p>
         </motion.div>
 

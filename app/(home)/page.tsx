@@ -254,7 +254,7 @@ export default function Home() {
               <p className="text-[7px] font-semibold uppercase tracking-[0.16em] text-cyan-100 sm:text-sm sm:tracking-[0.35em]">Payroll Processing Engine</p>
               <h2 className="mt-2 text-lg font-bold sm:mt-4 sm:text-3xl md:text-4xl">PRIMUS PAY</h2>
               <p className="mt-2 text-[9px] leading-4 text-white/78 sm:mt-5 sm:text-base sm:leading-6">
-                Advanced payroll automation with compliance, reports, employee access, and seamless payroll operations in one intelligent system.
+                Payroll automation with statutory compliance, reports and employee self-service, all in one system.
               </p>
             </div>
           </div>
@@ -336,7 +336,7 @@ export default function Home() {
 
               <div className="relative flex h-full flex-col justify-between [transform:translateZ(36px)]">
                 <div>
-                  <p className="text-sm font-semibold uppercase tracking-[0.35em] text-cyan-200">Technology Ecosystem</p>
+                  <p className="text-sm font-semibold uppercase tracking-[0.35em] text-cyan-200">One Technology Partner</p>
                   <h3 className="mt-4 text-2xl font-bold sm:text-4xl">Complete Business Technology Stack</h3>
                   <p className="mt-5 text-white/72">
                     ERP, POS, Payroll, HRMS, mobile apps, web platforms, DMS, cloud, IT security, hardware, networks, and fuel industry systems under one technology partner.
@@ -482,13 +482,13 @@ export default function Home() {
 
                 <div className="relative z-10 flex flex-col items-center text-center [transform:translateZ(36px)]">
                   <span className="inline-flex rounded-full border border-cyan-100/14 bg-white/8 px-5 py-2 text-sm font-semibold uppercase tracking-[0.34em] text-cyan-200 backdrop-blur-md">
-                    Intelligent Digital Ecosystem
+                    Web, Mobile &amp; Cloud
                   </span>
                   <h2 className="mt-6 text-3xl font-bold leading-tight text-white md:text-5xl">
-                    Connected software experiences built for modern business.
+                    Software that fits the way your business works.
                   </h2>
                   <p className="mt-5 max-w-2xl text-base leading-8 text-white/76 md:text-lg">
-                    Web, mobile, cloud, AI-assisted workflows and secure infrastructure connected in one elegant digital architecture.
+                    Web platforms, mobile apps, cloud services and secure infrastructure, designed to work together and supported by our team in Mauritius.
                   </p>
                   <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
                     <button className="rounded-full bg-[linear-gradient(135deg,#0ea5e9,#2563eb)] px-7 py-4 font-semibold text-white shadow-[0_20px_50px_rgba(37,99,235,0.32)] transition hover:scale-[1.02]">

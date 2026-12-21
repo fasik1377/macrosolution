@@ -59,7 +59,7 @@ export default function ProductPortfolio3D() {
           <p className="text-sm font-semibold uppercase tracking-[0.34em] text-cyan-300">Product Portfolio</p>
           <h2 className="mt-4 text-4xl font-bold leading-tight md:text-5xl">Software Solutions Built for Business Performance</h2>
           <p className="mx-auto mt-5 max-w-2xl text-lg leading-8 text-white/74">
-            Explore Macro Solution products designed to optimize workflows, improve control and support digital transformation across critical operations.
+            HR and payroll, point of sale, and stock management software from the PRIMUS family, built for businesses in Mauritius.
           </p>
         </div>
       </div>

@@ -39,7 +39,7 @@ export default function Footer({ background = true }: FooterProps) {
         <div className="flex flex-col gap-7 border-b border-white/14 pb-8 lg:flex-row lg:items-end lg:justify-between">
           <div>
             <p className="text-xs font-semibold uppercase tracking-[0.28em] text-cyan-100">
-              Let&apos;s Build the Future Together
+              User Friendly Applications at Affordable Prices
             </p>
             <h2 className="mt-3 text-3xl font-bold uppercase leading-none text-white md:text-5xl">
               Macro Solution Ltd

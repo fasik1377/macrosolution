@@ -82,7 +82,7 @@ export default function ProfessionalServices3D() {
             End-to-End IT Support for Your Business
           </h2>
           <p className="mx-auto mt-6 max-w-2xl text-lg leading-8 text-white/74">
-            A new orbit-based 3D service system that presents software, security, infrastructure and managed support as one connected business technology ecosystem.
+            Software, security, infrastructure and managed support from one team, so your systems work together and you have a single point of contact.
           </p>
         </div>
 

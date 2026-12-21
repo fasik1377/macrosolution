@@ -230,3 +230,32 @@ canvas {
   50% { transform: translateY(0) rotateX(-3deg) rotateY(calc(var(--tilt, -6deg) * -0.66)) rotateZ(0deg) scale(0.99); }
   76% { transform: translateY(-7px) rotateX(0deg) rotateY(0deg) rotateZ(-1deg) scale(1.01); }
 }
+
+/* Holiday popup */
+@keyframes xmas-swing {
+  0%, 100% { transform: rotate(-7deg); }
+  50% { transform: rotate(7deg); }
+}
+@keyframes xmas-card-snow {
+  from { transform: translate3d(0, -20px, 0); }
+  to { transform: translate3d(var(--snow-drift, 0px), 640px, 0); }
+}
+@keyframes xmas-shimmer {
+  from { background-position: 200% 50%; }
+  to { background-position: -200% 50%; }
+}
+@keyframes xmas-twinkle {
+  0%, 100% { opacity: 0.25; transform: scale(0.7) rotate(0deg); }
+  50% { opacity: 1; transform: scale(1.15) rotate(45deg); }
+}
+.xmas-gold-text {
+  background-image: linear-gradient(100deg, #f6c343 20%, #fff7d6 40%, #f6c343 60%, #e6a817 80%);
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: xmas-shimmer 4s linear infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .xmas-gold-text { animation: none; }
+}

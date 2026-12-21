@@ -161,9 +161,9 @@ export default function AboutPage() {
             >
               <Users size={34} />
             </motion.div>
-            <h3 className="mt-8 text-3xl font-bold text-slate-900 [transform:translateZ(28px)]">Built around business flow</h3>
+            <h3 className="mt-8 text-3xl font-bold text-slate-900 [transform:translateZ(28px)]">Built around how you work</h3>
             <p className="mt-4 max-w-xl text-base leading-7 text-slate-600 [transform:translateZ(24px)]">
-              A light, modern workflow card with a floating motion language that feels active, smooth, and business-ready.
+              We study your workflows, users and goals first, then shape the software around them, not the other way round.
             </p>
             <div className="mt-8 space-y-4">
               {highlights.map((item, index) => (
@@ -243,7 +243,7 @@ export default function AboutPage() {
               transition={{ duration: 0.8, ease: "easeOut" }}
               className="mt-5 text-3xl font-bold md:text-5xl"
             >
-              A partnership model built on clarity, quality, and long-term value.
+              Long-term partnerships built on clear communication, quality work, and dependable support.
             </motion.h2>
           </div>
           <motion.div style={{ y: trustSectionY, rotateY: trustSectionRotateY }} className="mt-10 grid gap-8 md:mt-12 lg:grid-cols-3 [transform-style:preserve-3d]">

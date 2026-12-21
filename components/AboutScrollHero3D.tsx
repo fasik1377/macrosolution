@@ -111,10 +111,10 @@ export default function AboutScrollHero3D() {
               />
               <div className="relative flex h-full flex-col justify-between [transform:translateZ(26px)]">
                 <div>
-                  <p className="text-xs font-semibold uppercase tracking-[0.32em] text-cyan-100/90">Identity Motion Layer</p>
+                  <p className="text-xs font-semibold uppercase tracking-[0.32em] text-cyan-100/90">About Macro Solution</p>
                   <h3 className="mt-5 text-3xl font-bold text-white">Partnership, Innovation, and Long-Term Growth</h3>
                   <p className="mt-4 max-w-xl text-sm leading-7 text-white/78 md:text-base">
-                    A scrollable 3D story that reflects Macro Solution&apos;s vision, reliability, and business-first delivery culture.
+                    A company registered in Mauritius, delivering user-friendly applications at affordable prices, customized to each client&apos;s business.
                   </p>
                 </div>
                 <div className="grid grid-cols-2 gap-4 md:grid-cols-4">

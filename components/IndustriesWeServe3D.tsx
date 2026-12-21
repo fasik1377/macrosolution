@@ -79,7 +79,7 @@ export default function IndustriesWeServe3D() {
             Trusted Across Multiple Sectors
           </h2>
           <p className="mx-auto mt-6 max-w-2xl text-lg leading-8 text-white/72">
-            Macro Solution powers sector-specific workflows with software platforms designed for operational precision, compliance, and growth.
+            Our software supports organisations in insurance, banking, retail, education and manufacturing, adapted to the rules and workflows of each sector.
           </p>
         </div>
 

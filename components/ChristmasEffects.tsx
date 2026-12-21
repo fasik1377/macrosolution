@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState, useSyncExternalStore } from "react";
+import Image from "next/image";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { Gift, Sparkles, X } from "lucide-react";
 
@@ -214,13 +215,55 @@ function SantaSleigh() {
   );
 }
 
+// Deterministic decoration data for the popup (keeps renders pure).
+const cardSnow = Array.from({ length: 18 }, (_, index) => ({
+  id: index,
+  left: seeded(index, 11) * 100,
+  size: 2 + seeded(index, 12) * 4,
+  duration: 6 + seeded(index, 13) * 6,
+  delay: -seeded(index, 14) * 12,
+  drift: (seeded(index, 15) - 0.5) * 60,
+  opacity: 0.35 + seeded(index, 16) * 0.5,
+}));
+
+const confettiColors = ["#f6c343", "#ffffff", "#22c55e", "#fde68a", "#fca5a5"];
+const confetti = Array.from({ length: 30 }, (_, index) => {
+  const angle = (index / 30) * Math.PI * 2 + seeded(index, 21) * 0.4;
+  const distance = 140 + seeded(index, 22) * 160;
+  return {
+    id: index,
+    x: Math.cos(angle) * distance,
+    y: Math.sin(angle) * distance - 60,
+    rotate: (seeded(index, 23) - 0.5) * 720,
+    color: confettiColors[index % confettiColors.length],
+    round: index % 3 === 0,
+    delay: 0.35 + seeded(index, 24) * 0.15,
+  };
+});
+
+const ornaments = [
+  { left: "12%", length: 34, color: "from-[#fde68a] to-[#d4a017]", size: 22, delay: 0 },
+  { left: "30%", length: 56, color: "from-white to-[#e5e7eb]", size: 16, delay: -0.8 },
+  { left: "72%", length: 44, color: "from-[#86efac] to-[#15803d]", size: 18, delay: -1.6 },
+  { left: "88%", length: 28, color: "from-[#fde68a] to-[#d4a017]", size: 20, delay: -2.4 },
+];
+
+const sparkles = [
+  { left: "8%", top: "38%", delay: 0 },
+  { left: "90%", top: "30%", delay: -0.7 },
+  { left: "16%", top: "72%", delay: -1.4 },
+  { left: "84%", top: "66%", delay: -2.1 },
+  { left: "50%", top: "8%", delay: -0.35 },
+];
+
 function ChristmasPopup({ onClose }: { onClose: () => void }) {
+  const reduceMotion = useReducedMotion();
   const today = new Date();
   const newYear = today.getMonth() === 11 ? today.getFullYear() + 1 : today.getFullYear();
 
   return (
     <motion.div
-      className="fixed inset-0 z-[100] flex items-center justify-center bg-[#020a4a]/70 p-4 backdrop-blur-sm"
+      className="fixed inset-0 z-[100] flex items-center justify-center bg-[radial-gradient(circle_at_50%_40%,rgba(127,10,18,0.55),rgba(8,4,24,0.88))] p-4 backdrop-blur-sm [perspective:1400px]"
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
@@ -230,89 +273,187 @@ function ChristmasPopup({ onClose }: { onClose: () => void }) {
         role="dialog"
         aria-modal="true"
         aria-labelledby="christmas-popup-title"
-        initial={{ opacity: 0, scale: 0.85, y: 40 }}
-        animate={{ opacity: 1, scale: 1, y: 0 }}
-        exit={{ opacity: 0, scale: 0.9, y: 20 }}
-        transition={{ type: "spring", stiffness: 220, damping: 20 }}
+        initial={reduceMotion ? { opacity: 0 } : { opacity: 0, scale: 0.6, rotateX: 28, y: 80 }}
+        animate={{ opacity: 1, scale: 1, rotateX: 0, y: 0 }}
+        exit={{ opacity: 0, scale: 0.9, y: 30 }}
+        transition={{ type: "spring", stiffness: 170, damping: 18 }}
         onClick={(event) => event.stopPropagation()}
-        className="relative w-full max-w-md overflow-hidden rounded-[2rem] border border-white/15 bg-gradient-to-br from-[#0b1fd1] via-[#0a1690] to-[#06104f] p-8 text-center text-white shadow-[0_30px_100px_rgba(0,0,0,0.45)]"
+        className="relative w-full max-w-lg"
       >
-        {/* Festive lights along the top */}
-        <div aria-hidden="true" className="absolute inset-x-0 top-0 flex justify-around px-4">
-          {["#ef4444", "#facc15", "#22c55e", "#38bdf8", "#ef4444", "#facc15", "#22c55e"].map((color, index) => (
-            <motion.span
-              key={index}
-              className="mt-3 h-3 w-3 rounded-full"
-              style={{ backgroundColor: color, boxShadow: `0 0 12px ${color}` }}
-              animate={{ opacity: [1, 0.35, 1] }}
-              transition={{ duration: 1.2, repeat: Infinity, delay: index * 0.18 }}
-            />
-          ))}
-        </div>
-
-        <button
-          type="button"
-          onClick={onClose}
-          aria-label="Close Christmas message"
-          className="absolute right-4 top-8 rounded-full bg-white/10 p-2 text-white/80 transition hover:bg-white/20 hover:text-white"
-        >
-          <X size={18} />
-        </button>
-
-        <motion.div
-          className="mx-auto mt-6 w-40"
-          animate={{ transform: ["translateY(0px)", "translateY(-8px)", "translateY(0px)"] }}
-          transition={{ duration: 2.4, ease: "easeInOut", repeat: Infinity }}
-        >
-          <svg viewBox="0 0 120 130" aria-hidden="true" className="h-auto w-full">
-            <motion.path
-              d="M60 4 L64 14 L75 14 L66 21 L69 32 L60 25 L51 32 L54 21 L45 14 L56 14 Z"
-              fill="#facc15"
-              animate={{ scale: [1, 1.15, 1] }}
-              style={{ originX: "60px", originY: "18px" }}
-              transition={{ duration: 1.6, repeat: Infinity }}
-            />
-            <path d="M60 28 L92 70 H76 L102 104 H18 L44 70 H28 Z" fill="#16a34a" />
-            <path d="M60 28 L92 70 H76 L102 104 H60 Z" fill="#15803d" />
-            <rect x="52" y="104" width="16" height="16" rx="2" fill="#7c4a1e" />
-            {[
-              [50, 58, "#ef4444"],
-              [70, 76, "#facc15"],
-              [44, 86, "#38bdf8"],
-              [78, 94, "#ef4444"],
-              [60, 96, "#f472b6"],
-            ].map(([cx, cy, color], index) => (
-              <motion.circle
-                key={index}
-                cx={cx}
-                cy={cy}
-                r="4.5"
-                fill={color as string}
-                animate={{ opacity: [1, 0.4, 1] }}
-                transition={{ duration: 1, repeat: Infinity, delay: index * 0.2 }}
+        {/* Confetti burst (plays once when the card opens) */}
+        {!reduceMotion && (
+          <div aria-hidden="true" className="pointer-events-none absolute left-1/2 top-1/2 z-30">
+            {confetti.map((piece) => (
+              <motion.span
+                key={piece.id}
+                className={`absolute block ${piece.round ? "h-2.5 w-2.5 rounded-full" : "h-3 w-1.5 rounded-sm"}`}
+                style={{ backgroundColor: piece.color }}
+                initial={{ x: 0, y: 0, opacity: 0, scale: 0.4, rotate: 0 }}
+                animate={{ x: piece.x, y: [0, piece.y, piece.y + 120], opacity: [0, 1, 1, 0], scale: 1, rotate: piece.rotate }}
+                transition={{ duration: 1.8, delay: piece.delay, ease: "easeOut", times: [0, 0.15, 0.7, 1] }}
               />
             ))}
-          </svg>
-        </motion.div>
+          </div>
+        )}
 
-        <p className="mt-4 flex items-center justify-center gap-2 text-sm font-semibold uppercase tracking-[0.3em] text-cyan-200">
-          <Sparkles size={16} /> Season&apos;s Greetings
-        </p>
-        <h2 id="christmas-popup-title" className="mt-3 text-3xl font-bold">
-          Merry Christmas &amp; Happy New Year {newYear}!
-        </h2>
-        <p className="mt-4 leading-7 text-white/80">
-          Thank you for trusting Macro Solution. We wish you, your family and your team a joyful festive season and a
-          prosperous new year.
-        </p>
+        {/* Rotating gold border (same idea as the logo ring in the header) */}
+        <div className="relative overflow-hidden rounded-[2.2rem] p-[2px] shadow-[0_40px_120px_rgba(120,0,10,0.6)]">
+          <span
+            aria-hidden="true"
+            className="ms-anim absolute left-1/2 top-1/2 aspect-square w-[160%] -translate-x-1/2 -translate-y-1/2 bg-[conic-gradient(from_0deg,#f6c343,rgba(246,195,67,0)_25%,#fff3c4_45%,rgba(246,195,67,0)_70%,#f6c343)]"
+            style={{ animationName: "ms-spin", animationDuration: "5s", animationTimingFunction: "linear" }}
+          />
 
-        <button
-          type="button"
-          onClick={onClose}
-          className="mt-7 inline-flex items-center gap-2 rounded-full bg-[#d42a32] px-7 py-3 font-bold text-white shadow-[0_10px_30px_rgba(212,42,50,0.45)] transition hover:bg-[#b91f27]"
-        >
-          <Gift size={18} /> Happy Holidays!
-        </button>
+          <div className="relative overflow-hidden rounded-[2.1rem] bg-[radial-gradient(circle_at_50%_0%,#e3303b_0%,#b3121b_42%,#6e0910_100%)] px-7 pb-8 pt-14 text-center text-white md:px-10">
+            {/* Slowly turning light rays */}
+            <span
+              aria-hidden="true"
+              className="ms-anim absolute left-1/2 top-[-60%] aspect-square w-[180%] -translate-x-1/2 bg-[repeating-conic-gradient(from_0deg,rgba(255,255,255,0.07)_0deg_8deg,transparent_8deg_18deg)] [mask-image:radial-gradient(circle,black_20%,transparent_62%)]"
+              style={{ animationName: "ms-spin", animationDuration: "60s", animationTimingFunction: "linear" }}
+            />
+
+            {/* Gentle snow inside the card */}
+            {!reduceMotion &&
+              cardSnow.map((flake) => (
+                <span
+                  key={flake.id}
+                  aria-hidden="true"
+                  className="absolute top-0 rounded-full bg-white"
+                  style={
+                    {
+                      left: `${flake.left}%`,
+                      width: flake.size,
+                      height: flake.size,
+                      opacity: flake.opacity,
+                      animation: `xmas-card-snow ${flake.duration}s linear ${flake.delay}s infinite`,
+                      "--snow-drift": `${flake.drift}px`,
+                    } as React.CSSProperties
+                  }
+                />
+              ))}
+
+            {/* Hanging ornaments */}
+            {ornaments.map((ornament) => (
+              <span
+                key={ornament.left}
+                aria-hidden="true"
+                className="absolute top-0 flex origin-top flex-col items-center"
+                style={{ left: ornament.left, animation: reduceMotion ? undefined : `xmas-swing 3.2s ease-in-out ${ornament.delay}s infinite` }}
+              >
+                <span className="w-px bg-[#f6c343]/70" style={{ height: ornament.length }} />
+                <span className="h-1.5 w-2 rounded-sm bg-[#f6c343]" />
+                <span
+                  className={`rounded-full bg-gradient-to-br ${ornament.color} shadow-[0_6px_16px_rgba(0,0,0,0.35),inset_-3px_-4px_6px_rgba(0,0,0,0.18)]`}
+                  style={{ width: ornament.size, height: ornament.size }}
+                >
+                  <span className="ml-[22%] mt-[18%] block h-[30%] w-[30%] rounded-full bg-white/70" />
+                </span>
+              </span>
+            ))}
+
+            {/* Twinkling sparkles */}
+            {sparkles.map((sparkle, index) => (
+              <Sparkles
+                key={index}
+                aria-hidden="true"
+                size={14}
+                className="absolute text-[#fde68a]"
+                style={{ left: sparkle.left, top: sparkle.top, animation: reduceMotion ? undefined : `xmas-twinkle 2.4s ease-in-out ${sparkle.delay}s infinite` }}
+              />
+            ))}
+
+            <button
+              type="button"
+              onClick={onClose}
+              aria-label="Close holiday message"
+              className="absolute right-4 top-4 z-20 rounded-full bg-black/20 p-2 text-white/85 transition hover:rotate-90 hover:bg-black/35 hover:text-white"
+            >
+              <X size={18} />
+            </button>
+
+            <div className="relative z-10">
+              {/* Company badge */}
+              <motion.div
+                initial={reduceMotion ? false : { scale: 0, rotate: -120 }}
+                animate={{ scale: 1, rotate: 0 }}
+                transition={{ type: "spring", stiffness: 200, damping: 14, delay: 0.25 }}
+                className="relative mx-auto grid h-20 w-20 place-items-center"
+              >
+                <span aria-hidden="true" className="absolute -inset-3 rounded-full bg-[radial-gradient(circle,rgba(246,195,67,0.55),transparent_70%)] blur-md" />
+                <span className="relative grid h-full w-full place-items-center rounded-full bg-white shadow-[0_0_0_3px_#f6c343,0_14px_30px_rgba(0,0,0,0.35)]">
+                  <Image src="/logo-mark.png" alt="Macro Solution" width={72} height={72} className="h-[90%] w-[90%] object-contain" />
+                </span>
+              </motion.div>
+
+              <motion.p
+                initial={{ opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.45 }}
+                className="mt-5 text-xs font-bold uppercase tracking-[0.35em] text-[#fde68a]"
+              >
+                Macro Solution wishes you
+              </motion.p>
+
+              <h2 id="christmas-popup-title" className="mt-3">
+                <motion.span
+                  initial={reduceMotion ? false : { opacity: 0, y: 24, scale: 0.9 }}
+                  animate={{ opacity: 1, y: 0, scale: 1 }}
+                  transition={{ type: "spring", stiffness: 180, damping: 14, delay: 0.55 }}
+                  className="xmas-gold-text block font-serif text-5xl font-bold italic leading-tight drop-shadow-[0_4px_12px_rgba(0,0,0,0.25)] md:text-6xl"
+                >
+                  Merry Christmas
+                </motion.span>
+                <motion.span
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  transition={{ delay: 0.8 }}
+                  className="mt-3 block text-lg font-semibold uppercase tracking-[0.25em] text-white/90"
+                >
+                  &amp; Happy New Year
+                </motion.span>
+                <span className="mt-3 flex justify-center gap-2 [perspective:600px]" aria-label={String(newYear)}>
+                  {String(newYear)
+                    .split("")
+                    .map((digit, index) => (
+                      <motion.span
+                        key={index}
+                        aria-hidden="true"
+                        initial={reduceMotion ? false : { rotateX: -90, opacity: 0 }}
+                        animate={{ rotateX: 0, opacity: 1 }}
+                        transition={{ type: "spring", stiffness: 160, damping: 12, delay: 0.95 + index * 0.12 }}
+                        className="grid h-14 w-11 place-items-center rounded-xl border border-[#f6c343]/50 bg-black/25 text-3xl font-extrabold text-[#fde68a] shadow-[inset_0_1px_0_rgba(255,255,255,0.15),0_8px_20px_rgba(0,0,0,0.25)]"
+                      >
+                        {digit}
+                      </motion.span>
+                    ))}
+                </span>
+              </h2>
+
+              <motion.p
+                initial={{ opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 1.4 }}
+                className="mx-auto mt-6 max-w-sm leading-7 text-white/85"
+              >
+                Thank you for trusting Macro Solution. We wish you, your family and your team a joyful festive season and a
+                prosperous new year.
+              </motion.p>
+
+              <motion.button
+                type="button"
+                onClick={onClose}
+                initial={{ opacity: 0, scale: 0.8 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{ type: "spring", stiffness: 220, damping: 15, delay: 1.6 }}
+                whileHover={{ scale: 1.05 }}
+                whileTap={{ scale: 0.97 }}
+                className="mt-7 inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#f6c343] to-[#fde68a] px-8 py-3.5 font-bold text-[#7a0a12] shadow-[0_12px_30px_rgba(0,0,0,0.3)]"
+              >
+                <Gift size={18} /> Happy Holidays!
+              </motion.button>
+            </div>
+          </div>
+        </div>
       </motion.div>
     </motion.div>
   );

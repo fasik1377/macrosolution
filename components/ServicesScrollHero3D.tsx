@@ -44,7 +44,7 @@ export default function ServicesScrollHero3D() {
           >
             <p className="font-semibold uppercase tracking-[0.28em] text-cyan-300">Services</p>
             <h1 className="mt-6 text-3xl font-bold leading-[1.08] md:text-5xl lg:text-6xl">
-              A service system built around strategy, execution, and business flow.
+              IT and software services that help your business run better.
             </h1>
             <p className="mt-7 max-w-2xl border border-white/12 bg-white/8 p-5 text-base font-medium leading-8 text-white/82 shadow-[0_18px_45px_rgba(0,0,0,0.18)] backdrop-blur md:text-lg [clip-path:polygon(0_0,100%_0,96%_100%,0_100%,4%_50%)]">
               Macro Solution delivers ERP, POS, payroll, HRMS, mobile, web, cloud, document management, security, hardware, networks, and custom development services shaped to improve daily operations.
@@ -85,10 +85,10 @@ export default function ServicesScrollHero3D() {
               <div className="absolute inset-x-0 top-0 h-px bg-[linear-gradient(90deg,transparent,rgba(255,255,255,0.72),transparent)]" />
               <div className="relative flex h-full flex-col justify-between [transform:translateZ(28px)]">
                 <div>
-                  <p className="text-xs font-semibold uppercase tracking-[0.32em] text-cyan-200/82">Service Motion Layer</p>
-                  <h3 className="mt-5 text-3xl font-bold">Connected Delivery Architecture</h3>
+                  <p className="text-xs font-semibold uppercase tracking-[0.32em] text-cyan-200/82">What we do</p>
+                  <h3 className="mt-5 text-3xl font-bold">Software, Cloud &amp; Infrastructure</h3>
                   <p className="mt-4 max-w-xl text-sm leading-7 text-white/74 md:text-base">
-                    A scrollable 3D services presentation that visualizes how consulting, design, implementation, and optimization work together.
+                    From business software and custom applications to cloud, security, hardware and networks: one partner for your technology needs.
                   </p>
                 </div>
                 <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
@@ -114,7 +114,7 @@ export default function ServicesScrollHero3D() {
             >
               <Workflow className="text-white" />
               <h3 className="mt-3 text-lg font-bold">Execution Flow</h3>
-              <p className="mt-2 text-sm leading-5 text-white/85">Design, build, deploy, and optimize through a guided service journey.</p>
+              <p className="mt-2 text-sm leading-5 text-white/85">We design, build, deploy and support your solution from start to finish.</p>
             </motion.div>
 
             {orbitSteps.map((item, index) => (
