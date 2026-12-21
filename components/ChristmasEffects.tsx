@@ -312,12 +312,15 @@ function ChristmasPopup({ onClose }: { onClose: () => void }) {
         onClick={(event) => event.stopPropagation()}
         className="relative w-full max-w-[min(32rem,100%)]"
       >
-        {/* Rotating gold border (same idea as the logo ring in the header).
+        {/* Gold border: a solid gold base, so the border is always complete. On larger screens a light
+            sweeps around it (same idea as the logo ring in the header). On phones the card is tall and
+            narrow, and a spinning square layer kept missing its top/bottom edges, which made the border
+            blink on and off, so phones keep the static gold border.
             translateZ(0) gives the rounded clip its own layer: stops corner flicker on mobile browsers. */}
-        <div className="relative overflow-hidden rounded-[1.8rem] p-[2px] shadow-[0_30px_80px_rgba(120,0,10,0.55)] [transform:translateZ(0)] sm:rounded-[2.2rem]">
+        <div className="relative overflow-hidden rounded-[1.8rem] bg-[linear-gradient(135deg,#f6c343,#fff3c4_35%,#e6a817_65%,#f6c343)] p-[2px] shadow-[0_30px_80px_rgba(120,0,10,0.55)] [transform:translateZ(0)] sm:rounded-[2.2rem]">
           <span
             aria-hidden="true"
-            className="ms-anim absolute left-1/2 top-1/2 aspect-square w-[160%] -translate-x-1/2 -translate-y-1/2 bg-[conic-gradient(from_0deg,#f6c343,rgba(246,195,67,0)_25%,#fff3c4_45%,rgba(246,195,67,0)_70%,#f6c343)] will-change-transform"
+            className="ms-anim absolute left-1/2 top-1/2 hidden aspect-square w-[190%] -translate-x-1/2 -translate-y-1/2 bg-[conic-gradient(from_0deg,#f6c343,rgba(246,195,67,0)_25%,#fff3c4_45%,rgba(246,195,67,0)_70%,#f6c343)] will-change-transform sm:block"
             style={{ animationName: "ms-spin", animationDuration: "5s", animationTimingFunction: "linear" }}
           />
 
@@ -374,7 +377,8 @@ function ChristmasPopup({ onClose }: { onClose: () => void }) {
                 key={index}
                 aria-hidden="true"
                 size={14}
-                className="absolute text-[#fde68a]"
+                // The two lower sparkles sit on the message text on narrow phones: show them from sm up.
+                className={`absolute text-[#fde68a] ${index === 2 || index === 3 ? "hidden sm:block" : ""}`}
                 style={{ left: sparkle.left, top: sparkle.top, animation: reduceMotion ? undefined : `xmas-twinkle 2.4s ease-in-out ${sparkle.delay}s infinite` }}
               />
             ))}
