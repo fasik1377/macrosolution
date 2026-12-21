@@ -97,6 +97,10 @@ export default function Footer({ background = true }: FooterProps) {
         </div>
 
         <p className="pt-6 text-center text-sm text-white/68">
+          <Link href="/custom-software-development-black-river" className="transition hover:text-cyan-100">
+            Custom software development in Black River
+          </Link>
+          <span aria-hidden="true" className="mx-2">&middot;</span>
           Copyright 2026 Macro Solution. All rights reserved.
         </p>
       </div>

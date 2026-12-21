@@ -73,7 +73,17 @@ export default function ChristmasEffects() {
       if (event.key === "Escape") closePopup();
     };
     window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
+
+    // Lock page scroll while the popup is open. On phones, scrolling the page behind it makes the
+    // browser bar show/hide, which resizes the viewport and made the popup jump and flicker.
+    const root = document.documentElement;
+    const previousOverflow = root.style.overflow;
+    root.style.overflow = "hidden";
+
+    return () => {
+      window.removeEventListener("keydown", onKeyDown);
+      root.style.overflow = previousOverflow;
+    };
   }, [showPopup]);
 
   if (!enabled) return null;
@@ -89,7 +99,7 @@ export default function ChristmasEffects() {
 
 function Snowfall() {
   return (
-    <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-[45] overflow-hidden">
+    <div aria-hidden="true" data-ms-always-run className="pointer-events-none fixed inset-0 z-[45] overflow-hidden">
       {snowflakes.map((flake) => (
         <span
           key={flake.id}
@@ -113,10 +123,10 @@ function Snowfall() {
 
 function FlyingSanta() {
   return (
-    <div aria-hidden="true" className="pointer-events-none fixed inset-x-0 top-[22%] z-40 overflow-hidden">
+    <div aria-hidden="true" data-ms-always-run className="pointer-events-none fixed inset-x-0 top-[22%] z-40 overflow-hidden">
       <motion.div
-        initial={{ x: "-40vw" }}
-        animate={{ transform: ["translateX(120vw)"] }}
+        initial={{ transform: "translateX(-40vw)" }}
+        animate={{ transform: ["translateX(-40vw)", "translateX(120vw)"] }}
         transition={{ duration: 14, ease: "linear", repeat: Infinity, repeatDelay: 16, delay: 3 }}
         className="w-[220px] md:w-[340px]"
       >
@@ -244,8 +254,8 @@ const confetti = Array.from({ length: 30 }, (_, index) => {
 const ornaments = [
   { left: "12%", length: 34, color: "from-[#fde68a] to-[#d4a017]", size: 22, delay: 0 },
   { left: "30%", length: 56, color: "from-white to-[#e5e7eb]", size: 16, delay: -0.8 },
-  { left: "72%", length: 44, color: "from-[#86efac] to-[#15803d]", size: 18, delay: -1.6 },
-  { left: "88%", length: 28, color: "from-[#fde68a] to-[#d4a017]", size: 20, delay: -2.4 },
+  { left: "64%", length: 44, color: "from-[#86efac] to-[#15803d]", size: 18, delay: -1.6 },
+  { left: "79%", length: 28, color: "from-[#fde68a] to-[#d4a017]", size: 20, delay: -2.4 },
 ];
 
 const sparkles = [
@@ -263,26 +273,17 @@ function ChristmasPopup({ onClose }: { onClose: () => void }) {
 
   return (
     <motion.div
-      className="fixed inset-0 z-[100] flex items-center justify-center bg-[radial-gradient(circle_at_50%_40%,rgba(127,10,18,0.55),rgba(8,4,24,0.88))] p-4 backdrop-blur-sm [perspective:1400px]"
+      data-ms-always-run
+      className="fixed inset-0 z-[100] overflow-hidden bg-[radial-gradient(circle_at_50%_40%,rgba(127,10,18,0.72),rgba(8,4,24,0.92))] md:bg-[radial-gradient(circle_at_50%_40%,rgba(127,10,18,0.55),rgba(8,4,24,0.88))] md:backdrop-blur-sm"
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
       onClick={onClose}
     >
-      <motion.div
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby="christmas-popup-title"
-        initial={reduceMotion ? { opacity: 0 } : { opacity: 0, scale: 0.6, rotateX: 28, y: 80 }}
-        animate={{ opacity: 1, scale: 1, rotateX: 0, y: 0 }}
-        exit={{ opacity: 0, scale: 0.9, y: 30 }}
-        transition={{ type: "spring", stiffness: 170, damping: 18 }}
-        onClick={(event) => event.stopPropagation()}
-        className="relative w-full max-w-lg"
-      >
-        {/* Confetti burst (plays once when the card opens) */}
-        {!reduceMotion && (
-          <div aria-hidden="true" className="pointer-events-none absolute left-1/2 top-1/2 z-30">
+      {/* Confetti burst (plays once). Its own clipped layer, so it never makes the page or popup scroll. */}
+      {!reduceMotion && (
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-[1] overflow-hidden">
+          <div className="absolute left-1/2 top-1/2">
             {confetti.map((piece) => (
               <motion.span
                 key={piece.id}
@@ -294,17 +295,33 @@ function ChristmasPopup({ onClose }: { onClose: () => void }) {
               />
             ))}
           </div>
-        )}
+        </div>
+      )}
 
-        {/* Rotating gold border (same idea as the logo ring in the header) */}
-        <div className="relative overflow-hidden rounded-[2.2rem] p-[2px] shadow-[0_40px_120px_rgba(120,0,10,0.6)]">
+      {/* Scrolls on very short screens (small phones, landscape) instead of cutting off the card. */}
+      <div className="absolute inset-0 overflow-y-auto overscroll-contain">
+        <div className="flex min-h-full items-center justify-center px-3 py-6 sm:p-6">
+      <motion.div
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="christmas-popup-title"
+        initial={reduceMotion ? { opacity: 0 } : { opacity: 0, scale: 0.7, y: 60 }}
+        animate={{ opacity: 1, scale: 1, y: 0 }}
+        exit={{ opacity: 0, scale: 0.92, y: 24 }}
+        transition={{ type: "spring", stiffness: 170, damping: 18 }}
+        onClick={(event) => event.stopPropagation()}
+        className="relative w-full max-w-[min(32rem,100%)]"
+      >
+        {/* Rotating gold border (same idea as the logo ring in the header).
+            translateZ(0) gives the rounded clip its own layer: stops corner flicker on mobile browsers. */}
+        <div className="relative overflow-hidden rounded-[1.8rem] p-[2px] shadow-[0_30px_80px_rgba(120,0,10,0.55)] [transform:translateZ(0)] sm:rounded-[2.2rem]">
           <span
             aria-hidden="true"
-            className="ms-anim absolute left-1/2 top-1/2 aspect-square w-[160%] -translate-x-1/2 -translate-y-1/2 bg-[conic-gradient(from_0deg,#f6c343,rgba(246,195,67,0)_25%,#fff3c4_45%,rgba(246,195,67,0)_70%,#f6c343)]"
+            className="ms-anim absolute left-1/2 top-1/2 aspect-square w-[160%] -translate-x-1/2 -translate-y-1/2 bg-[conic-gradient(from_0deg,#f6c343,rgba(246,195,67,0)_25%,#fff3c4_45%,rgba(246,195,67,0)_70%,#f6c343)] will-change-transform"
             style={{ animationName: "ms-spin", animationDuration: "5s", animationTimingFunction: "linear" }}
           />
 
-          <div className="relative overflow-hidden rounded-[2.1rem] bg-[radial-gradient(circle_at_50%_0%,#e3303b_0%,#b3121b_42%,#6e0910_100%)] px-7 pb-8 pt-14 text-center text-white md:px-10">
+          <div className="relative overflow-hidden rounded-[1.7rem] bg-[radial-gradient(circle_at_50%_0%,#e3303b_0%,#b3121b_42%,#6e0910_100%)] px-5 pb-7 pt-12 text-center text-white [transform:translateZ(0)] sm:rounded-[2.1rem] sm:px-7 sm:pb-8 sm:pt-14 md:px-10">
             {/* Slowly turning light rays */}
             <span
               aria-hidden="true"
@@ -366,7 +383,7 @@ function ChristmasPopup({ onClose }: { onClose: () => void }) {
               type="button"
               onClick={onClose}
               aria-label="Close holiday message"
-              className="absolute right-4 top-4 z-20 rounded-full bg-black/20 p-2 text-white/85 transition hover:rotate-90 hover:bg-black/35 hover:text-white"
+              className="absolute right-3 top-3 z-20 rounded-full sm:right-4 sm:top-4 bg-black/20 p-2 text-white/85 transition hover:rotate-90 hover:bg-black/35 hover:text-white"
             >
               <X size={18} />
             </button>
@@ -377,7 +394,7 @@ function ChristmasPopup({ onClose }: { onClose: () => void }) {
                 initial={reduceMotion ? false : { scale: 0, rotate: -120 }}
                 animate={{ scale: 1, rotate: 0 }}
                 transition={{ type: "spring", stiffness: 200, damping: 14, delay: 0.25 }}
-                className="relative mx-auto grid h-20 w-20 place-items-center"
+                className="relative mx-auto grid h-16 w-16 place-items-center sm:h-20 sm:w-20"
               >
                 <span aria-hidden="true" className="absolute -inset-3 rounded-full bg-[radial-gradient(circle,rgba(246,195,67,0.55),transparent_70%)] blur-md" />
                 <span className="relative grid h-full w-full place-items-center rounded-full bg-white shadow-[0_0_0_3px_#f6c343,0_14px_30px_rgba(0,0,0,0.35)]">
@@ -389,7 +406,7 @@ function ChristmasPopup({ onClose }: { onClose: () => void }) {
                 initial={{ opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.45 }}
-                className="mt-5 text-xs font-bold uppercase tracking-[0.35em] text-[#fde68a]"
+                className="mt-4 text-[11px] font-bold uppercase tracking-[0.25em] text-[#fde68a] sm:mt-5 sm:text-xs sm:tracking-[0.35em]"
               >
                 Macro Solution wishes you
               </motion.p>
@@ -399,7 +416,7 @@ function ChristmasPopup({ onClose }: { onClose: () => void }) {
                   initial={reduceMotion ? false : { opacity: 0, y: 24, scale: 0.9 }}
                   animate={{ opacity: 1, y: 0, scale: 1 }}
                   transition={{ type: "spring", stiffness: 180, damping: 14, delay: 0.55 }}
-                  className="xmas-gold-text block font-serif text-5xl font-bold italic leading-tight drop-shadow-[0_4px_12px_rgba(0,0,0,0.25)] md:text-6xl"
+                  className="xmas-gold-text block font-serif text-[2.6rem] font-bold italic leading-[1.1] drop-shadow-[0_4px_12px_rgba(0,0,0,0.25)] min-[400px]:text-5xl md:text-6xl"
                 >
                   Merry Christmas
                 </motion.span>
@@ -407,11 +424,11 @@ function ChristmasPopup({ onClose }: { onClose: () => void }) {
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
                   transition={{ delay: 0.8 }}
-                  className="mt-3 block text-lg font-semibold uppercase tracking-[0.25em] text-white/90"
+                  className="mt-3 block text-base font-semibold uppercase tracking-[0.18em] text-white/90 sm:text-lg sm:tracking-[0.25em]"
                 >
                   &amp; Happy New Year
                 </motion.span>
-                <span className="mt-3 flex justify-center gap-2 [perspective:600px]" aria-label={String(newYear)}>
+                <span className="mt-3 flex justify-center gap-1.5 [perspective:600px] sm:gap-2" aria-label={String(newYear)}>
                   {String(newYear)
                     .split("")
                     .map((digit, index) => (
@@ -421,7 +438,7 @@ function ChristmasPopup({ onClose }: { onClose: () => void }) {
                         initial={reduceMotion ? false : { rotateX: -90, opacity: 0 }}
                         animate={{ rotateX: 0, opacity: 1 }}
                         transition={{ type: "spring", stiffness: 160, damping: 12, delay: 0.95 + index * 0.12 }}
-                        className="grid h-14 w-11 place-items-center rounded-xl border border-[#f6c343]/50 bg-black/25 text-3xl font-extrabold text-[#fde68a] shadow-[inset_0_1px_0_rgba(255,255,255,0.15),0_8px_20px_rgba(0,0,0,0.25)]"
+                        className="grid h-12 w-9 place-items-center rounded-lg border border-[#f6c343]/50 bg-black/25 text-2xl font-extrabold sm:h-14 sm:w-11 sm:rounded-xl sm:text-3xl text-[#fde68a] shadow-[inset_0_1px_0_rgba(255,255,255,0.15),0_8px_20px_rgba(0,0,0,0.25)]"
                       >
                         {digit}
                       </motion.span>
@@ -433,7 +450,7 @@ function ChristmasPopup({ onClose }: { onClose: () => void }) {
                 initial={{ opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 1.4 }}
-                className="mx-auto mt-6 max-w-sm leading-7 text-white/85"
+                className="mx-auto mt-5 max-w-sm text-sm leading-6 text-white/85 sm:mt-6 sm:text-base sm:leading-7"
               >
                 Thank you for trusting Macro Solution. We wish you, your family and your team a joyful festive season and a
                 prosperous new year.
@@ -447,7 +464,7 @@ function ChristmasPopup({ onClose }: { onClose: () => void }) {
                 transition={{ type: "spring", stiffness: 220, damping: 15, delay: 1.6 }}
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.97 }}
-                className="mt-7 inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#f6c343] to-[#fde68a] px-8 py-3.5 font-bold text-[#7a0a12] shadow-[0_12px_30px_rgba(0,0,0,0.3)]"
+                className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#f6c343] to-[#fde68a] px-8 py-3.5 font-bold sm:mt-7 sm:w-auto text-[#7a0a12] shadow-[0_12px_30px_rgba(0,0,0,0.3)]"
               >
                 <Gift size={18} /> Happy Holidays!
               </motion.button>
@@ -455,6 +472,8 @@ function ChristmasPopup({ onClose }: { onClose: () => void }) {
           </div>
         </div>
       </motion.div>
+        </div>
+      </div>
     </motion.div>
   );
 }

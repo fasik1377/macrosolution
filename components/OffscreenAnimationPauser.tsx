@@ -42,6 +42,10 @@ function applyVisibility(group: Group) {
   }
 }
 
+// Fixed overlays (holiday popup, snow, Santa) are always on screen: never pause them, otherwise
+// IntersectionObserver on their moving/clipped children toggles them on and off (visible flicker).
+const ALWAYS_RUN = "[data-ms-always-run]";
+
 function getGroup(target: Element): Group {
   const container = target.closest("section, header, footer") ?? target;
   let group = groups.get(container);
@@ -72,7 +76,7 @@ if (typeof window !== "undefined" && typeof IntersectionObserver !== "undefined"
   Element.prototype.animate = function patchedAnimate(this: Element, ...args: Parameters<Element["animate"]>) {
     const animation = originalAnimate.apply(this, args);
     const options = args[1];
-    if (typeof options === "object" && options?.iterations === Infinity) {
+    if (typeof options === "object" && options?.iterations === Infinity && !this.closest(ALWAYS_RUN)) {
       const group = getGroup(this);
       group.loops.add(animation);
       if (!group.visible) animation.pause();
@@ -84,7 +88,7 @@ if (typeof window !== "undefined" && typeof IntersectionObserver !== "undefined"
     "animationstart",
     (event) => {
       const target = event.target;
-      if (!(target instanceof Element)) return;
+      if (!(target instanceof Element) || target.closest(ALWAYS_RUN)) return;
       if (getComputedStyle(target).animationIterationCount.split(",").every((count) => count.trim() !== "infinite")) return;
       if (!(target instanceof HTMLElement)) return;
       const group = getGroup(target);

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { BLACK_RIVER_PATH, blackRiverFaqs, blackRiverSeo } from "@/components/blackRiverLanding";
 
 export const SITE_URL = "https://www.macrosolution.mu";
 
@@ -283,6 +284,57 @@ export const contactSchema = {
           availableLanguage: "English",
         },
       ],
+    },
+  ],
+};
+
+const blackRiverUrl = `${SITE_URL}${BLACK_RIVER_PATH}`;
+
+export const blackRiverSchema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": `${blackRiverUrl}#webpage`,
+      url: blackRiverUrl,
+      name: blackRiverSeo.title,
+      description: blackRiverSeo.description,
+      isPartOf: { "@id": WEBSITE_ID },
+      about: { "@id": `${blackRiverUrl}#service` },
+      inLanguage: "en-MU",
+      breadcrumb: {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: `${SITE_URL}/` },
+          { "@type": "ListItem", position: 2, name: "Custom Software Development in Black River", item: blackRiverUrl },
+        ],
+      },
+    },
+    {
+      "@type": "Service",
+      "@id": `${blackRiverUrl}#service`,
+      name: "Custom Software Development in Black River",
+      serviceType: "Custom Software Development",
+      description: blackRiverSeo.serviceDescription,
+      url: blackRiverUrl,
+      provider: {
+        "@type": "Organization",
+        "@id": ORGANIZATION_ID,
+        name: "Macro Solution Ltd",
+        url: `${SITE_URL}/`,
+        email: "info@macrosolution.mu",
+        telephone: "+23057680610",
+      },
+      areaServed: [{ "@type": "Place", name: "Black River, Mauritius" }, mauritius],
+    },
+    {
+      "@type": "FAQPage",
+      "@id": `${blackRiverUrl}#faq`,
+      mainEntity: blackRiverFaqs.map(({ question, answer }) => ({
+        "@type": "Question",
+        name: question,
+        acceptedAnswer: { "@type": "Answer", text: answer },
+      })),
     },
   ],
 };

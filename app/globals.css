@@ -259,3 +259,9 @@ canvas {
 @media (prefers-reduced-motion: reduce) {
   .xmas-gold-text { animation: none; }
 }
+
+/* Phones: keep the popup title gold but static. An animated background-clip:text gradient
+   repaints the text every frame, which flickers on mobile GPUs. */
+@media (max-width: 767px) {
+  .xmas-gold-text { animation: none; background-position: 50% 50%; }
+}
