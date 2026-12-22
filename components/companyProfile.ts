@@ -15,6 +15,8 @@ export const company = {
   name: "Macro Solution",
   tagline: "User friendly applications at affordable prices",
   location: "Mauritius",
+  address: "9th Floor, Astor Court, Block B, Lislet Geoffrey St, Port Louis, Mauritius",
+  mapUrl: "https://www.google.com/maps/search/?api=1&query=Astor+Court%2C+Port+Louis%2C+Mauritius",
   email: "info@macrosolution.mu",
   phone: "+230 57680 610 / +230 5763 2872",
   intro:

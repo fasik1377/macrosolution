@@ -30,8 +30,8 @@ const contactCards = [
   },
   {
     icon: MapPin,
-    label: "Location",
-    value: company.location,
+    label: "Address",
+    value: company.address,
   },
 ];
 

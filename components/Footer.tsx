@@ -3,8 +3,9 @@
 import Link from "next/link";
 import Image from "next/image";
 import { motion } from "framer-motion";
-import { Globe2, Mail, Phone } from "lucide-react";
+import { Globe2, Mail, MapPin, Phone } from "lucide-react";
 import HomeTechBackground from "@/components/HomeTechBackground";
+import { company } from "@/components/companyProfile";
 
 const navLinks = [
   { label: "Home", href: "/" },
@@ -18,6 +19,7 @@ const contactItems = [
   { icon: Mail, label: "info@macrosolution.mu", href: "mailto:info@macrosolution.mu" },
   { icon: Phone, label: "+230 57680 610 / +230 5763 2872", href: "tel:+23057680610" },
   { icon: Globe2, label: "www.macrosolution.mu", href: "https://www.macrosolution.mu" },
+  { icon: MapPin, label: company.address, href: company.mapUrl },
 ];
 
 type FooterProps = {
@@ -61,7 +63,7 @@ export default function Footer({ background = true }: FooterProps) {
         </div>
 
         <div className="flex flex-col gap-7 border-b border-white/14 py-8 xl:flex-row xl:items-center xl:justify-between xl:gap-10">
-          <div className="grid gap-x-7 gap-y-4 sm:grid-cols-2 lg:grid-cols-4 xl:flex xl:flex-nowrap xl:items-center">
+          <div className="grid gap-x-7 gap-y-4 sm:grid-cols-2 lg:grid-cols-4 xl:flex xl:flex-wrap xl:items-center">
             {contactItems.map((item) => {
               const Icon = item.icon;
               return (
@@ -72,7 +74,7 @@ export default function Footer({ background = true }: FooterProps) {
                   rel={item.href.startsWith("http") ? "noreferrer" : undefined}
                   whileHover={{ y: -3, scale: 1.01 }}
                   whileTap={{ scale: 0.98 }}
-                  className="group flex items-center gap-2.5 whitespace-nowrap text-sm text-white/88 transition hover:text-white"
+                  className={`group flex items-center gap-2.5 text-sm text-white/88 transition hover:text-white ${item.icon === MapPin ? "" : "whitespace-nowrap"}`}
                 >
                   <span className="flex h-8 w-8 shrink-0 items-center justify-center border border-white/14 bg-white/8 transition group-hover:border-cyan-200/50 group-hover:bg-white/12">
                     <Icon size={15} className="text-cyan-200" />

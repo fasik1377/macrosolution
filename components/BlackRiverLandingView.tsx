@@ -417,9 +417,14 @@ export default function BlackRiverLandingView() {
                 <a href="tel:+23057632872" className="flex items-center gap-3 font-semibold text-white transition hover:text-cyan-200">
                   <Phone size={20} className="shrink-0 text-cyan-300" /> +230 5763 2872
                 </a>
-                <p className="flex items-start gap-3 text-white/85">
-                  <MapPin size={20} className="mt-0.5 shrink-0 text-cyan-300" /> Quatre Bornes &ndash; Port Louis, Mauritius
-                </p>
+                <a
+                  href={company.mapUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="flex items-start gap-3 text-white/85 transition hover:text-cyan-200"
+                >
+                  <MapPin size={20} className="mt-0.5 shrink-0 text-cyan-300" /> {company.address}
+                </a>
               </div>
               <p className="mt-6 text-sm leading-6 text-white/60">
                 We support businesses in Black River and across Mauritius.

@@ -40,6 +40,7 @@ Macro Solution provides practical and integrated IT solutions for businesses in 
 
 - Website: https://www.macrosolution.mu
 - Company: Macro Solution Ltd
+- Address: 9th Floor, Astor Court, Block B, Lislet Geoffrey St, Port Louis, Mauritius
 - Country: Mauritius
 - Primary Focus: Business IT Solutions and Software
 - Main Language: English

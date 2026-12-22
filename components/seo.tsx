@@ -52,7 +52,12 @@ export function JsonLd({ data }: { data: Record<string, unknown> }) {
 }
 
 const telephones = ["+230 57680 610", "+230 5763 2872"];
-const address = { "@type": "PostalAddress", addressLocality: "Quatre Bornes", addressCountry: "MU" };
+const address = {
+  "@type": "PostalAddress",
+  streetAddress: "9th Floor, Astor Court, Block B, Lislet Geoffrey St",
+  addressLocality: "Port Louis",
+  addressCountry: "MU",
+};
 const mauritius = { "@type": "Country", name: "Mauritius" };
 
 export const homeSchema = {
@@ -324,6 +329,7 @@ export const blackRiverSchema = {
         url: `${SITE_URL}/`,
         email: "info@macrosolution.mu",
         telephone: "+23057680610",
+        address,
       },
       areaServed: [{ "@type": "Place", name: "Black River, Mauritius" }, mauritius],
     },

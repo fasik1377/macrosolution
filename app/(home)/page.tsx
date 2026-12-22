@@ -301,7 +301,7 @@ export default function Home() {
               <div className="mt-10 space-y-4">
                 {[
                   "Our flagship product PRIMUS serves leading organisations including SBI Mauritius, New India Assurance, and various sectors.",
-                  "Location: Quatre Bornes - Port Louis, Mauritius.",
+                  "Address: 9th Floor, Astor Court, Block B, Lislet Geoffrey St, Port Louis, Mauritius.",
                 ].map((item, index) => (
                   <motion.div
                     key={item}
