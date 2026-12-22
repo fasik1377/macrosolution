@@ -4,10 +4,51 @@ import { motion, useScroll, useTransform } from "framer-motion";
 import { ArrowRight, Radar, Settings2, Workflow } from "lucide-react";
 import { useRef } from "react";
 import DataNetworkBackground from "@/components/DataNetworkBackground";
+import { useLang } from "@/components/useLang";
 
-const orbitSteps = ["Discover", "Design", "Build", "Optimize"];
+const badgeIcons = [Radar, Workflow, Settings2];
+
+const copy = {
+  en: {
+    eyebrow: "Services",
+    title: "IT and software services that help your business run better.",
+    intro:
+      "Macro Solution delivers ERP, POS, payroll, HRMS, mobile, web, cloud, document management, security, hardware, networks, and custom development services shaped to improve daily operations.",
+    badges: ["Business Discovery", "Delivery Workflow", "Operational Execution"],
+    panelEyebrow: "What we do",
+    panelTitle: "Software, Cloud & Infrastructure",
+    panelText:
+      "From business software and custom applications to cloud, security, hardware and networks: one partner for your technology needs.",
+    orbitSteps: ["Discover", "Design", "Build", "Optimize"],
+    discoveryTitle: "Discovery",
+    discoveryText: "Business mapping, need analysis, and practical service alignment.",
+    executionTitle: "Execution Flow",
+    executionText: "We design, build, deploy and support your solution from start to finish.",
+    scroll: "Scroll to explore",
+  },
+  fr: {
+    eyebrow: "Services",
+    title: "Des services informatiques et logiciels pour mieux faire tourner votre entreprise.",
+    intro:
+      "Macro Solution propose des services ERP, POS, paie, SIRH, mobile, web, cloud, gestion documentaire, sécurité, matériel, réseaux et développement sur mesure, pensés pour améliorer vos opérations au quotidien.",
+    badges: ["Analyse des besoins", "Méthode de livraison", "Mise en œuvre"],
+    panelEyebrow: "Ce que nous faisons",
+    panelTitle: "Logiciels, cloud et infrastructure",
+    panelText:
+      "Des logiciels de gestion et applications sur mesure au cloud, à la sécurité, au matériel et aux réseaux : un seul partenaire pour vos besoins technologiques.",
+    orbitSteps: ["Découvrir", "Concevoir", "Développer", "Optimiser"],
+    discoveryTitle: "Découverte",
+    discoveryText: "Cartographie de votre activité, analyse des besoins et choix de services adaptés.",
+    executionTitle: "Réalisation",
+    executionText: "Nous concevons, développons, déployons et assurons le support de votre solution de bout en bout.",
+    scroll: "Faites défiler",
+  },
+};
 
 export default function ServicesScrollHero3D() {
+  const lang = useLang();
+  const t = copy[lang];
+  const orbitSteps = t.orbitSteps;
   const sectionRef = useRef<HTMLElement>(null);
   const { scrollYProgress } = useScroll({
     target: sectionRef,
@@ -42,12 +83,12 @@ export default function ServicesScrollHero3D() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8 }}
           >
-            <p className="font-semibold uppercase tracking-[0.28em] text-cyan-300">Services</p>
+            <p className="font-semibold uppercase tracking-[0.28em] text-cyan-300">{t.eyebrow}</p>
             <h1 className="mt-6 text-3xl font-bold leading-[1.08] md:text-5xl lg:text-6xl">
-              IT and software services that help your business run better.
+              {t.title}
             </h1>
             <p className="mt-7 max-w-2xl border border-white/12 bg-white/8 p-5 text-base font-medium leading-8 text-white/82 shadow-[0_18px_45px_rgba(0,0,0,0.18)] backdrop-blur md:text-lg [clip-path:polygon(0_0,100%_0,96%_100%,0_100%,4%_50%)]">
-              Macro Solution delivers ERP, POS, payroll, HRMS, mobile, web, cloud, document management, security, hardware, networks, and custom development services shaped to improve daily operations.
+              {t.intro}
             </p>
             <div className="mt-8 flex flex-wrap gap-4">
               <motion.div
@@ -56,11 +97,7 @@ export default function ServicesScrollHero3D() {
                 transition={{ duration: 4.2, repeat: Infinity, ease: "easeInOut" }}
                 className="pointer-events-none absolute left-0 top-[22%] h-px w-48 bg-[linear-gradient(90deg,transparent,rgba(255,255,255,0.78),rgba(186,230,253,0.42),transparent)] blur-[1px]"
               />
-              {[
-                { icon: Radar, label: "Business Discovery" },
-                { icon: Workflow, label: "Delivery Workflow" },
-                { icon: Settings2, label: "Operational Execution" },
-              ].map((item) => {
+              {t.badges.map((label, index) => ({ icon: badgeIcons[index], label })).map((item) => {
                 const Icon = item.icon;
                 return (
                   <motion.div
@@ -85,10 +122,10 @@ export default function ServicesScrollHero3D() {
               <div className="absolute inset-x-0 top-0 h-px bg-[linear-gradient(90deg,transparent,rgba(255,255,255,0.72),transparent)]" />
               <div className="relative flex h-full flex-col justify-between [transform:translateZ(28px)]">
                 <div>
-                  <p className="text-xs font-semibold uppercase tracking-[0.32em] text-cyan-200/82">What we do</p>
-                  <h3 className="mt-5 text-3xl font-bold">Software, Cloud &amp; Infrastructure</h3>
+                  <p className="text-xs font-semibold uppercase tracking-[0.32em] text-cyan-200/82">{t.panelEyebrow}</p>
+                  <h3 className="mt-5 text-3xl font-bold">{t.panelTitle}</h3>
                   <p className="mt-4 max-w-xl text-sm leading-7 text-white/74 md:text-base">
-                    From business software and custom applications to cloud, security, hardware and networks: one partner for your technology needs.
+                    {t.panelText}
                   </p>
                 </div>
                 <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
@@ -105,16 +142,16 @@ export default function ServicesScrollHero3D() {
               className="absolute bottom-0 left-0 w-[48%] rounded-[1.5rem] border border-white/12 bg-[linear-gradient(135deg,rgba(11,94,215,0.9),rgba(77,159,255,0.8))] p-4 shadow-[0_26px_80px_rgba(11,94,215,0.28)]"
             >
               <Radar className="text-white" />
-              <h3 className="mt-3 text-lg font-bold">Discovery</h3>
-              <p className="mt-2 text-sm leading-5 text-white/85">Business mapping, need analysis, and practical service alignment.</p>
+              <h3 className="mt-3 text-lg font-bold">{t.discoveryTitle}</h3>
+              <p className="mt-2 text-sm leading-5 text-white/85">{t.discoveryText}</p>
             </motion.div>
 
             <motion.div
               className="absolute bottom-0 right-0 w-[48%] rounded-[1.5rem] border border-white/12 bg-[linear-gradient(135deg,rgba(124,58,237,0.88),rgba(11,94,215,0.76))] p-4 shadow-[0_26px_80px_rgba(0,0,0,0.24)]"
             >
               <Workflow className="text-white" />
-              <h3 className="mt-3 text-lg font-bold">Execution Flow</h3>
-              <p className="mt-2 text-sm leading-5 text-white/85">We design, build, deploy and support your solution from start to finish.</p>
+              <h3 className="mt-3 text-lg font-bold">{t.executionTitle}</h3>
+              <p className="mt-2 text-sm leading-5 text-white/85">{t.executionText}</p>
             </motion.div>
 
             {orbitSteps.map((item, index) => (
@@ -146,7 +183,7 @@ export default function ServicesScrollHero3D() {
               transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
               className="absolute right-0 top-0 hidden items-center gap-2 rounded-full border border-cyan-300/18 bg-white/10 px-5 py-3 text-sm font-semibold text-cyan-200 shadow-[0_18px_60px_rgba(77,159,255,0.16)] backdrop-blur-md xl:inline-flex"
             >
-              Scroll to explore
+              {t.scroll}
               <ArrowRight size={16} />
             </motion.div>
           </div>

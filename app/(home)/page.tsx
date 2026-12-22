@@ -8,6 +8,144 @@ import { useRef, type CSSProperties } from "react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import HomeTechBackground from "@/components/HomeTechBackground";
+import { useLang } from "@/components/useLang";
+
+const copy = {
+  en: {
+    payrollFeatures: [
+      "Bank transfer statements",
+      "Tax calculating & filing (PAYE)",
+      "Multiple payroll period support",
+      "MNS / CNP compatibility",
+      "Customisable pay-slips",
+      "Employee Self-Service portal",
+      "Role-based user profiles",
+      "Management dashboards & reports",
+      "Payroll compliance & audit",
+      "Biometric device integration",
+    ],
+    payrollEyebrow: "Payroll Processing Engine",
+    payrollText: "Payroll automation with statutory compliance, reports and employee self-service, all in one system.",
+    aboutBadge: "About Macro Solution",
+    aboutHeading: "Mauritius-based IT solutions for smarter business growth.",
+    aboutP1:
+      "Macro Solution Ltd is a Mauritius-based IT company specialising in end-to-end technology solutions for businesses across multiple sectors.",
+    aboutP2:
+      "We design, develop and deploy robust software, PRIMUS - HR & Payroll systems, General Insurance, M-POS and IT Infrastructure, empowering organisations to operate smarter and grow faster.",
+    aboutPoints: [
+      "Our flagship product PRIMUS serves leading organisations including SBI Mauritius, New India Assurance, and various sectors.",
+      "Address: 9th Floor, Astor Court, Block B, Lislet Geoffrey St, Port Louis, Mauritius.",
+    ],
+    stackEyebrow: "One Technology Partner",
+    stackHeading: "Complete Business Technology Stack",
+    stackText:
+      "ERP, POS, Payroll, HRMS, mobile apps, web platforms, DMS, cloud, IT security, hardware, networks, and fuel industry systems under one technology partner.",
+    stackItems: ["Custom Software", "Mobile Apps", "Cloud & Security", "Business Automation"],
+    yearsLabel: "18+ Years",
+    yearsValue: "Experience",
+    sectorLabel: "Multi-Sector",
+    sectorValue: "Business Impact",
+    innovation: "Innovation + Execution",
+    ecosystemBadge: "Web, Mobile & Cloud",
+    ecosystemHeading: "Software that fits the way your business works.",
+    ecosystemText:
+      "Web platforms, mobile apps, cloud services and secure infrastructure, designed to work together and supported by our team in Mauritius.",
+    exploreSolutions: "Explore Solutions",
+    viewPortfolio: "View Portfolio",
+    leadershipBadge: "Leadership Team",
+    leadershipHeading: "The People Behind Our Success",
+    leadershipText: "Meet the leadership shaping Macro Solution's growth, project excellence and trusted client partnerships.",
+    orgNode: "Org Node",
+    leadership: "Leadership",
+    active: "Active",
+    leaders: [
+      {
+        role: "Director",
+        description:
+          "Visionary leader driving Macro Solution's strategic growth and technology partnerships across Mauritius.",
+      },
+      {
+        role: "Project Manager",
+        description:
+          "Overseeing delivery of complex IT projects, ensuring quality, timelines and client satisfaction.",
+      },
+    ],
+  },
+  fr: {
+    payrollFeatures: [
+      "Relevés de virements bancaires",
+      "Calcul et déclaration fiscale (PAYE)",
+      "Plusieurs périodes de paie",
+      "Compatibilité MNS / CNP",
+      "Fiches de paie personnalisables",
+      "Portail libre-service employé",
+      "Profils utilisateurs par rôle",
+      "Tableaux de bord et rapports",
+      "Conformité et audit de la paie",
+      "Intégration biométrique",
+    ],
+    payrollEyebrow: "Moteur de traitement de la paie",
+    payrollText: "Automatisation de la paie avec conformité statutaire, rapports et libre-service employé, dans un seul système.",
+    aboutBadge: "À propos de Macro Solution",
+    aboutHeading: "Des solutions informatiques mauriciennes pour une croissance plus intelligente.",
+    aboutP1:
+      "Macro Solution Ltd est une société informatique basée à Maurice, spécialisée dans les solutions technologiques de bout en bout pour les entreprises de nombreux secteurs.",
+    aboutP2:
+      "Nous concevons, développons et déployons des logiciels robustes, PRIMUS - systèmes RH et paie, assurance générale, M-POS et infrastructure informatique, pour aider les organisations à travailler plus efficacement et à croître plus rapidement.",
+    aboutPoints: [
+      "Notre produit phare PRIMUS est utilisé par des organisations de premier plan, dont SBI Mauritius et New India Assurance, dans divers secteurs.",
+      "Adresse : 9e étage, Astor Court, Bloc B, Lislet Geoffrey St, Port-Louis, Maurice.",
+    ],
+    stackEyebrow: "Un seul partenaire technologique",
+    stackHeading: "Une offre technologique complète",
+    stackText:
+      "ERP, PDV, paie, SIRH, applications mobiles, plateformes web, GED, cloud, sécurité informatique, matériel, réseaux et systèmes pour le secteur pétrolier, avec un seul partenaire.",
+    stackItems: ["Logiciels sur mesure", "Applications mobiles", "Cloud et sécurité", "Automatisation"],
+    yearsLabel: "18+ ans",
+    yearsValue: "D'expérience",
+    sectorLabel: "Multisectoriel",
+    sectorValue: "Impact métier",
+    innovation: "Innovation + Exécution",
+    ecosystemBadge: "Web, mobile et cloud",
+    ecosystemHeading: "Des logiciels adaptés à votre façon de travailler.",
+    ecosystemText:
+      "Plateformes web, applications mobiles, services cloud et infrastructure sécurisée, conçus pour fonctionner ensemble et soutenus par notre équipe à Maurice.",
+    exploreSolutions: "Découvrir nos solutions",
+    viewPortfolio: "Voir nos réalisations",
+    leadershipBadge: "Équipe de direction",
+    leadershipHeading: "Les personnes derrière notre réussite",
+    leadershipText:
+      "Découvrez l'équipe de direction qui porte la croissance de Macro Solution, l'excellence de ses projets et des partenariats clients de confiance.",
+    orgNode: "Organigramme",
+    leadership: "Direction",
+    active: "Actif",
+    leaders: [
+      {
+        role: "Directeur",
+        description:
+          "Une vision stratégique au service de la croissance de Macro Solution et de ses partenariats technologiques à Maurice.",
+      },
+      {
+        role: "Chef de projet",
+        description:
+          "Supervise la livraison de projets informatiques complexes en garantissant la qualité, le respect des délais et la satisfaction des clients.",
+      },
+    ],
+  },
+};
+
+const payrollFeatureStyles = [
+  { icon: Banknote, color: "from-sky-100 via-sky-300 to-blue-500" },
+  { icon: BadgePercent, color: "from-cyan-200 via-sky-500 to-blue-700" },
+  { icon: CalendarRange, color: "from-blue-200 via-blue-500 to-indigo-800" },
+  { icon: ClipboardList, color: "from-sky-300 via-blue-600 to-[#063b8c]" },
+  { icon: CreditCard, color: "from-cyan-100 via-cyan-500 to-blue-800" },
+  { icon: UserRound, color: "from-blue-100 via-sky-500 to-[#082f7a]" },
+  { icon: ShieldCheck, color: "from-sky-200 via-blue-500 to-blue-950" },
+  { icon: ChartColumn, color: "from-cyan-200 via-sky-600 to-indigo-900" },
+  { icon: BadgeCheck, color: "from-blue-200 via-[#0096FF] to-[#06418f]" },
+  { icon: ScanLine, color: "from-sky-100 via-blue-400 to-[#0b3b8a]" },
+];
 
 function SectionLoader({ className = "min-h-[24rem]" }: { className?: string }) {
   return <div aria-hidden="true" className={className} />;
@@ -94,6 +232,8 @@ function EcosystemShard({
 }
 
 export default function Home() {
+  const lang = useLang();
+  const t = copy[lang];
   const ecosystemSectionRef = useRef<HTMLElement>(null);
   const { scrollYProgress: ecosystemScrollProgress } = useScroll({
     target: ecosystemSectionRef,
@@ -109,17 +249,13 @@ export default function Home() {
     {
       initials: "RK",
       name: "Ranjith Kumar",
-      role: "Director",
-      description:
-        "Visionary leader driving Macro Solution's strategic growth and technology partnerships across Mauritius.",
+      ...t.leaders[0],
       accent: "from-[#0b5ed7] via-[#083b8a] to-[#36c2ff]",
     },
     {
       initials: "AN",
       name: "Ashvin Nurkoo",
-      role: "Project Manager",
-      description:
-        "Overseeing delivery of complex IT projects, ensuring quality, timelines and client satisfaction.",
+      ...t.leaders[1],
       accent: "from-[#7c3aed] via-[#0b5ed7] to-[#4d9fff]",
     },
   ];
@@ -161,7 +297,7 @@ export default function Home() {
           <span
             className="rounded-full border border-white/24 bg-white/16 px-3 py-1 text-[8px] font-bold uppercase tracking-[0.24em] text-white"
           >
-            Org Node
+            {t.orgNode}
           </span>
         </div>
 
@@ -173,11 +309,11 @@ export default function Home() {
         <p className="mt-4 text-sm leading-6 text-white/90">{leader.description}</p>
 
         <div className="mt-5 flex items-center justify-between gap-3">
-          <span className="rounded-full border border-white/24 bg-white/16 px-3 py-1 text-[8px] font-bold uppercase tracking-[0.24em] text-white">Leadership</span>
+          <span className="rounded-full border border-white/24 bg-white/16 px-3 py-1 text-[8px] font-bold uppercase tracking-[0.24em] text-white">{t.leadership}</span>
           <span
             className="text-[8px] font-bold uppercase tracking-[0.28em] text-white/80"
           >
-            Active
+            {t.active}
           </span>
         </div>
       </div>
@@ -213,18 +349,7 @@ export default function Home() {
             <div
               className="payroll-orbit absolute left-1/2 top-1/2 h-[18rem] w-[18rem] sm:h-[34rem] sm:w-[34rem] md:h-[46rem] md:w-[46rem]"
             >
-              {[
-                { label: "Bank transfer statements", icon: Banknote, color: "from-sky-100 via-sky-300 to-blue-500" },
-                { label: "Tax calculating & filing (PAYE)", icon: BadgePercent, color: "from-cyan-200 via-sky-500 to-blue-700" },
-                { label: "Multiple payroll period support", icon: CalendarRange, color: "from-blue-200 via-blue-500 to-indigo-800" },
-                { label: "MNS / CNP compatibility", icon: ClipboardList, color: "from-sky-300 via-blue-600 to-[#063b8c]" },
-                { label: "Customisable pay-slips", icon: CreditCard, color: "from-cyan-100 via-cyan-500 to-blue-800" },
-                { label: "Employee Self-Service portal", icon: UserRound, color: "from-blue-100 via-sky-500 to-[#082f7a]" },
-                { label: "Role-based user profiles", icon: ShieldCheck, color: "from-sky-200 via-blue-500 to-blue-950" },
-                { label: "Management dashboards & reports", icon: ChartColumn, color: "from-cyan-200 via-sky-600 to-indigo-900" },
-                { label: "Payroll compliance & audit", icon: BadgeCheck, color: "from-blue-200 via-[#0096FF] to-[#06418f]" },
-                { label: "Biometric device integration", icon: ScanLine, color: "from-sky-100 via-blue-400 to-[#0b3b8a]" },
-              ].map((item, index) => {
+              {payrollFeatureStyles.map((style, index) => ({ ...style, label: t.payrollFeatures[index] })).map((item, index) => {
                 const Icon = item.icon;
                 return (
                   <div
@@ -251,10 +376,10 @@ export default function Home() {
             </div>
 
             <div className="absolute left-1/2 top-1/2 z-10 w-[9.5rem] -translate-x-1/2 -translate-y-1/2 rounded-[1rem] border border-white/16 bg-[linear-gradient(180deg,rgba(255,255,255,0.16),rgba(255,255,255,0.08))] p-3 text-center shadow-[0_30px_90px_rgba(0,0,0,0.22)] backdrop-blur-xl sm:w-[22rem] sm:rounded-[2rem] sm:p-7 md:w-[28rem] md:p-8">
-              <p className="text-[7px] font-semibold uppercase tracking-[0.16em] text-cyan-100 sm:text-sm sm:tracking-[0.35em]">Payroll Processing Engine</p>
+              <p className="text-[7px] font-semibold uppercase tracking-[0.16em] text-cyan-100 sm:text-sm sm:tracking-[0.35em]">{t.payrollEyebrow}</p>
               <h2 className="mt-2 text-lg font-bold sm:mt-4 sm:text-3xl md:text-4xl">PRIMUS PAY</h2>
               <p className="mt-2 text-[9px] leading-4 text-white/78 sm:mt-5 sm:text-base sm:leading-6">
-                Payroll automation with statutory compliance, reports and employee self-service, all in one system.
+                {t.payrollText}
               </p>
             </div>
           </div>
@@ -283,26 +408,23 @@ export default function Home() {
 
             <div className="relative [transform:translateZ(32px)]">
               <span className="inline-flex rounded-full border border-cyan-300/18 bg-cyan-300/8 px-5 py-2 text-sm font-semibold uppercase tracking-[0.35em] text-cyan-200">
-                About Macro Solution
+                {t.aboutBadge}
               </span>
 
               <h2 className="mt-6 text-2xl font-bold leading-tight sm:text-3xl md:text-5xl">
-                Mauritius-based IT solutions for smarter business growth.
+                {t.aboutHeading}
               </h2>
 
               <p className="mt-5 text-base leading-relaxed text-white/75 sm:mt-6 sm:text-lg">
-                Macro Solution Ltd is a Mauritius-based IT company specialising in end-to-end technology solutions for businesses across multiple sectors.
+                {t.aboutP1}
               </p>
 
               <p className="mt-5 text-base leading-relaxed text-white/75 sm:text-lg">
-                We design, develop and deploy robust software, PRIMUS - HR & Payroll systems, General Insurance, M-POS and IT Infrastructure, empowering organisations to operate smarter and grow faster.
+                {t.aboutP2}
               </p>
 
               <div className="mt-10 space-y-4">
-                {[
-                  "Our flagship product PRIMUS serves leading organisations including SBI Mauritius, New India Assurance, and various sectors.",
-                  "Address: 9th Floor, Astor Court, Block B, Lislet Geoffrey St, Port Louis, Mauritius.",
-                ].map((item, index) => (
+                {t.aboutPoints.map((item, index) => (
                   <motion.div
                     key={item}
                     initial={{ opacity: 0, x: -24 }}
@@ -336,20 +458,15 @@ export default function Home() {
 
               <div className="relative flex h-full flex-col justify-between [transform:translateZ(36px)]">
                 <div>
-                  <p className="text-sm font-semibold uppercase tracking-[0.35em] text-cyan-200">One Technology Partner</p>
-                  <h3 className="mt-4 text-2xl font-bold sm:text-4xl">Complete Business Technology Stack</h3>
+                  <p className="text-sm font-semibold uppercase tracking-[0.35em] text-cyan-200">{t.stackEyebrow}</p>
+                  <h3 className="mt-4 text-2xl font-bold sm:text-4xl">{t.stackHeading}</h3>
                   <p className="mt-5 text-white/72">
-                    ERP, POS, Payroll, HRMS, mobile apps, web platforms, DMS, cloud, IT security, hardware, networks, and fuel industry systems under one technology partner.
+                    {t.stackText}
                   </p>
                 </div>
 
                 <div className="grid grid-cols-2 gap-3">
-                  {[
-                    "Custom Software",
-                    "Mobile Apps",
-                    "Cloud & Security",
-                    "Business Automation",
-                  ].map((item, index) => (
+                  {t.stackItems.map((item, index) => (
                     <motion.div
                       key={item}
                       animate={{ transform: ["translateY(0px)", `translateY(${index % 2 === 0 ? -5 : 5}px)`, "translateY(0px)"] }}
@@ -368,8 +485,8 @@ export default function Home() {
               transition={{ duration: 7, repeat: Infinity, ease: "easeInOut" }}
               className="mobile-card-stable absolute bottom-0 left-0 w-[48%] rounded-[1.4rem] border border-white/12 bg-[linear-gradient(135deg,rgba(11,94,215,0.88),rgba(77,159,255,0.78))] p-4 shadow-[0_26px_80px_rgba(11,94,215,0.28)] sm:bottom-auto sm:left-2 sm:top-14 sm:w-auto sm:rounded-[1.6rem] sm:p-5 md:left-6"
             >
-              <p className="text-sm uppercase tracking-[0.35em] text-white/75">18+ Years</p>
-              <p className="mt-3 text-xl font-bold sm:text-3xl">Experience</p>
+              <p className="text-sm uppercase tracking-[0.35em] text-white/75">{t.yearsLabel}</p>
+              <p className="mt-3 text-xl font-bold sm:text-3xl">{t.yearsValue}</p>
             </motion.div>
 
             <motion.div
@@ -377,8 +494,8 @@ export default function Home() {
               transition={{ duration: 6.2, repeat: Infinity, ease: "easeInOut" }}
               className="mobile-card-stable absolute bottom-0 right-0 w-[48%] rounded-[1.4rem] border border-white/12 bg-[linear-gradient(135deg,rgba(125,211,252,0.9),rgba(0,150,255,0.82),rgba(6,67,140,0.78))] p-4 shadow-[0_26px_80px_rgba(8,59,138,0.28)] sm:bottom-12 sm:w-auto sm:rounded-[1.6rem] sm:p-5 md:right-4"
             >
-              <p className="text-sm uppercase tracking-[0.35em] text-white/75">Multi-Sector</p>
-              <p className="mt-3 text-xl font-bold sm:text-3xl">Business Impact</p>
+              <p className="text-sm uppercase tracking-[0.35em] text-white/75">{t.sectorLabel}</p>
+              <p className="mt-3 text-xl font-bold sm:text-3xl">{t.sectorValue}</p>
             </motion.div>
 
             <motion.div
@@ -386,7 +503,7 @@ export default function Home() {
               transition={{ duration: 5.8, repeat: Infinity, ease: "easeInOut" }}
               className="absolute right-12 top-8 hidden rounded-[1.4rem] border border-cyan-300/18 bg-white/10 px-5 py-4 text-sm font-semibold text-cyan-200 shadow-[0_18px_60px_rgba(77,159,255,0.16)] backdrop-blur-md md:block"
             >
-              Innovation + Execution
+              {t.innovation}
             </motion.div>
           </div>
         </div>
@@ -482,20 +599,20 @@ export default function Home() {
 
                 <div className="relative z-10 flex flex-col items-center text-center [transform:translateZ(36px)]">
                   <span className="inline-flex rounded-full border border-cyan-100/14 bg-white/8 px-5 py-2 text-sm font-semibold uppercase tracking-[0.34em] text-cyan-200 backdrop-blur-md">
-                    Web, Mobile &amp; Cloud
+                    {t.ecosystemBadge}
                   </span>
                   <h2 className="mt-6 text-3xl font-bold leading-tight text-white md:text-5xl">
-                    Software that fits the way your business works.
+                    {t.ecosystemHeading}
                   </h2>
                   <p className="mt-5 max-w-2xl text-base leading-8 text-white/76 md:text-lg">
-                    Web platforms, mobile apps, cloud services and secure infrastructure, designed to work together and supported by our team in Mauritius.
+                    {t.ecosystemText}
                   </p>
                   <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
                     <button className="rounded-full bg-[linear-gradient(135deg,#0ea5e9,#2563eb)] px-7 py-4 font-semibold text-white shadow-[0_20px_50px_rgba(37,99,235,0.32)] transition hover:scale-[1.02]">
-                      Explore Solutions
+                      {t.exploreSolutions}
                     </button>
                     <button className="rounded-full border border-cyan-100/16 bg-white/8 px-7 py-4 font-semibold text-cyan-100 backdrop-blur-md transition hover:bg-white/12">
-                      View Portfolio
+                      {t.viewPortfolio}
                     </button>
                   </div>
                 </div>
@@ -548,11 +665,11 @@ export default function Home() {
             className="mx-auto max-w-3xl text-center"
           >
             <span className="inline-flex rounded-full border border-white/15 bg-white/8 px-5 py-2 text-sm font-semibold uppercase tracking-[0.35em] text-cyan-200 backdrop-blur-md">
-              Leadership Team
+              {t.leadershipBadge}
             </span>
-            <h2 className="mt-6 text-4xl font-bold md:text-6xl">The People Behind Our Success</h2>
+            <h2 className="mt-6 text-4xl font-bold md:text-6xl">{t.leadershipHeading}</h2>
             <p className="mt-5 text-lg text-white/70 md:text-xl">
-              Meet the leadership shaping Macro Solution&apos;s growth, project excellence and trusted client partnerships.
+              {t.leadershipText}
             </p>
           </motion.div>
 

@@ -8,41 +8,84 @@ import Footer from "@/components/Footer";
 import Navbar from "@/components/Navbar";
 import DataNetworkBackground from "@/components/DataNetworkBackground";
 import TechPageBackground from "@/components/TechPageBackground";
-import { company, profileHighlights, services, valueCards } from "@/components/companyProfile";
+import { getCompanyProfile } from "@/components/companyProfile";
 import { fadeUp, stagger } from "@/components/motion";
+import { useLang } from "@/components/useLang";
 
 const AboutScrollHero3D = dynamic(() => import("@/components/AboutScrollHero3D"), {
   ssr: false,
   loading: () => <div aria-hidden="true" className="min-h-[34rem] md:min-h-[42rem]" />,
 });
 
-const values = [
-  {
-    title: valueCards[0].title,
-    text: valueCards[0].text,
-    icon: Lightbulb,
-  },
-  {
-    title: "Productivity Focus",
-    text: "Every solution is designed to improve productivity, competitiveness, visibility, and control.",
-    icon: Goal,
-  },
-  {
-    title: valueCards[2].title,
-    text: valueCards[2].text,
-    icon: ShieldCheck,
-  },
-];
+const motionStatIcons = [Sparkles, Target, Users];
 
-const highlights = [`Mission: ${company.mission}`, `Vision: ${company.vision}`, ...profileHighlights];
+const copy = {
+  en: {
+    productivityTitle: "Productivity Focus",
+    productivityText: "Every solution is designed to improve productivity, competitiveness, visibility, and control.",
+    missionLabel: "Mission",
+    visionLabel: "Vision",
+    motionStats: [
+      { label: "Years of Experience", value: "18+" },
+      { label: "Enterprise Mindset", value: "Product" },
+      { label: "Client Partnership", value: "Trusted" },
+    ],
+    eyebrow: "About Macro Solution",
+    whoWeAre: "Who we are",
+    whoTitle: "A technology partner for productive, competitive, and innovative businesses.",
+    builtTitle: "Built around how you work",
+    builtText: "We study your workflows, users and goals first, then shape the software around them, not the other way round.",
+    trustEyebrow: "Why Clients Trust Us",
+    trustTitle: "Long-term partnerships built on clear communication, quality work, and dependable support.",
+    trustCards: [
+      ["Business Understanding", "We translate business workflows into practical digital systems."],
+      ["Delivery Confidence", "Projects stay focused on usability, quality, and long-term maintainability."],
+      ["Support Mindset", "From launch to optimization, we stay engaged as a trusted partner."],
+    ],
+  },
+  fr: {
+    productivityTitle: "Priorité à la productivité",
+    productivityText: "Chaque solution est conçue pour améliorer la productivité, la compétitivité, la visibilité et le contrôle.",
+    missionLabel: "Mission",
+    visionLabel: "Vision",
+    motionStats: [
+      { label: "Années d'expérience", value: "18+" },
+      { label: "Approche entreprise", value: "Produit" },
+      { label: "Partenariat client", value: "Confiance" },
+    ],
+    eyebrow: "À propos de Macro Solution",
+    whoWeAre: "Qui sommes-nous",
+    whoTitle: "Un partenaire technologique pour des entreprises productives, compétitives et innovantes.",
+    builtTitle: "Pensé autour de votre façon de travailler",
+    builtText: "Nous étudions d'abord vos processus, vos utilisateurs et vos objectifs, puis nous adaptons le logiciel à votre réalité, et non l'inverse.",
+    trustEyebrow: "Pourquoi nos clients nous font confiance",
+    trustTitle: "Des partenariats durables fondés sur une communication claire, un travail de qualité et un support fiable.",
+    trustCards: [
+      ["Compréhension métier", "Nous traduisons vos processus métier en systèmes numériques concrets."],
+      ["Livraison maîtrisée", "Nos projets restent axés sur l'ergonomie, la qualité et la maintenabilité à long terme."],
+      ["Esprit de support", "Du lancement à l'optimisation, nous restons à vos côtés en partenaire de confiance."],
+    ],
+  },
+};
 
-const motionStats = [
-  { label: "Years of Experience", value: "18+", icon: Sparkles },
-  { label: "Enterprise Mindset", value: "Product", icon: Target },
-  { label: "Client Partnership", value: "Trusted", icon: Users },
-];
+function getServicesSentence(lang: "en" | "fr", serviceTitles: string[]) {
+  if (lang === "fr") {
+    return "Nous proposons des progiciels de gestion intégrés (ERP), des solutions de point de vente (POS), des logiciels de paie et RH, le développement d'applications mobiles et web, le développement de logiciels sur mesure, le cloud et la gestion documentaire, ainsi que la sécurité informatique, le matériel et les réseaux, avec une seule équipe de réalisation pragmatique.";
+  }
+  return `We deliver ${serviceTitles.join(", ").replace("Cloud & Document Management", "cloud and document management").replace("IT Security, Hardware & Networks", "IT security, hardware, and networks")} under one practical delivery team.`;
+}
 
 export default function AboutPage() {
+  const lang = useLang();
+  const t = copy[lang];
+  const { company, profileHighlights, services, valueCards } = getCompanyProfile(lang);
+  const values = [
+    { title: valueCards[0].title, text: valueCards[0].text, icon: Lightbulb },
+    { title: t.productivityTitle, text: t.productivityText, icon: Goal },
+    { title: valueCards[2].title, text: valueCards[2].text, icon: ShieldCheck },
+  ];
+  const highlights = [`${t.missionLabel}: ${company.mission}`, `${t.visionLabel}: ${company.vision}`, ...profileHighlights];
+  const motionStats = t.motionStats.map((stat, index) => ({ ...stat, icon: motionStatIcons[index] }));
   const { scrollYProgress } = useScroll();
   const statsSectionY = useTransform(scrollYProgress, [0.08, 0.2, 0.32], [42, 0, -28]);
   const statsSectionRotateX = useTransform(scrollYProgress, [0.08, 0.2, 0.32], [12, 0, -10]);
@@ -68,7 +111,7 @@ export default function AboutPage() {
             transition={{ duration: 0.7, ease: "easeOut" }}
             className="mx-auto max-w-4xl text-center"
           >
-            <p className="font-semibold uppercase tracking-[0.28em] text-cyan-100">About Macro Solution</p>
+            <p className="font-semibold uppercase tracking-[0.28em] text-cyan-100">{t.eyebrow}</p>
             <h1 className="mt-6 text-3xl font-bold leading-[1.08] text-white md:text-5xl lg:text-6xl">{company.tagline}.</h1>
             <p className="mx-auto mt-7 max-w-3xl border border-white/18 bg-white/10 p-6 text-base font-medium leading-8 text-white/88 shadow-[0_18px_45px_rgba(0,0,0,0.12)] backdrop-blur md:text-lg">
               {company.intro}
@@ -125,12 +168,12 @@ export default function AboutPage() {
         />
         <div className="container relative z-10 mx-auto grid items-center gap-14 px-6 lg:grid-cols-[0.95fr_1.05fr]">
           <motion.div initial="hidden" whileInView="show" viewport={{ once: true }} variants={fadeUp}>
-            <p className="font-semibold uppercase tracking-[0.28em] text-cyan-300">Who we are</p>
+            <p className="font-semibold uppercase tracking-[0.28em] text-cyan-300">{t.whoWeAre}</p>
             <h2 className="mt-5 text-3xl font-bold leading-tight md:text-4xl">
-              A technology partner for productive, competitive, and innovative businesses.
+              {t.whoTitle}
             </h2>
             <p className="mt-6 text-lg leading-8 text-white/72">
-              We deliver {services.map((service) => service.title).join(", ").replace("Cloud & Document Management", "cloud and document management").replace("IT Security, Hardware & Networks", "IT security, hardware, and networks")} under one practical delivery team.
+              {getServicesSentence(lang, services.map((service) => service.title))}
             </p>
           </motion.div>
 
@@ -161,9 +204,9 @@ export default function AboutPage() {
             >
               <Users size={34} />
             </motion.div>
-            <h3 className="mt-8 text-3xl font-bold text-slate-900 [transform:translateZ(28px)]">Built around how you work</h3>
+            <h3 className="mt-8 text-3xl font-bold text-slate-900 [transform:translateZ(28px)]">{t.builtTitle}</h3>
             <p className="mt-4 max-w-xl text-base leading-7 text-slate-600 [transform:translateZ(24px)]">
-              We study your workflows, users and goals first, then shape the software around them, not the other way round.
+              {t.builtText}
             </p>
             <div className="mt-8 space-y-4">
               {highlights.map((item, index) => (
@@ -234,7 +277,7 @@ export default function AboutPage() {
               viewport={{ once: true, amount: 0.2 }}
               className="font-semibold uppercase tracking-[0.3em] text-cyan-300"
             >
-              Why Clients Trust Us
+              {t.trustEyebrow}
             </motion.p>
             <motion.h2
               initial={{ opacity: 0, y: 28 }}
@@ -243,15 +286,11 @@ export default function AboutPage() {
               transition={{ duration: 0.8, ease: "easeOut" }}
               className="mt-5 text-3xl font-bold md:text-5xl"
             >
-              Long-term partnerships built on clear communication, quality work, and dependable support.
+              {t.trustTitle}
             </motion.h2>
           </div>
           <motion.div style={{ y: trustSectionY, rotateY: trustSectionRotateY }} className="mt-10 grid gap-8 md:mt-12 lg:grid-cols-3 [transform-style:preserve-3d]">
-            {[
-              ["Business Understanding", "We translate business workflows into practical digital systems."],
-              ["Delivery Confidence", "Projects stay focused on usability, quality, and long-term maintainability."],
-              ["Support Mindset", "From launch to optimization, we stay engaged as a trusted partner."],
-            ].map(([title, text], index) => (
+            {t.trustCards.map(([title, text], index) => (
               <motion.div
                 key={title}
                 initial={{ opacity: 0, y: 30, rotateX: 12 }}

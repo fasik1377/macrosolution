@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion";
 import { Factory, GraduationCap, Landmark, ShieldCheck, Store } from "lucide-react";
+import { useLang } from "@/components/useLang";
 
 const industries = [
   {
@@ -46,6 +47,31 @@ const industries = [
   },
 ];
 
+const copy = {
+  en: {
+    eyebrow: "Industries We Serve",
+    title: "Trusted Across Multiple Sectors",
+    intro:
+      "Our software supports organisations in insurance, banking, retail, education and manufacturing, adapted to the rules and workflows of each sector.",
+    chip: "Sector Solution",
+    industries: industries.map(({ title, subtitle }) => ({ title, subtitle })),
+  },
+  fr: {
+    eyebrow: "Secteurs d'activité",
+    title: "Une expertise reconnue dans plusieurs secteurs",
+    intro:
+      "Nos logiciels accompagnent les organisations des secteurs de l'assurance, de la banque, du commerce, de l'éducation et de l'industrie, en s'adaptant aux règles et aux processus propres à chacun.",
+    chip: "Solution sectorielle",
+    industries: [
+      { title: "Assurance", subtitle: "GIMS & portail expert" },
+      { title: "Banque", subtitle: "DMS" },
+      { title: "Commerce", subtitle: "M-POS & facturation électronique" },
+      { title: "Éducation", subtitle: "Gestion des présences" },
+      { title: "Industrie", subtitle: "PRIMUS Workforce Management" },
+    ],
+  },
+};
+
 const slotPositions = [
   "md:translate-y-0",
   "md:-translate-y-8",
@@ -55,6 +81,9 @@ const slotPositions = [
 ];
 
 export default function IndustriesWeServe3D() {
+  const lang = useLang();
+  const t = copy[lang];
+
   return (
     <section className="relative overflow-hidden py-16 text-white md:py-24">
       <motion.div
@@ -73,13 +102,13 @@ export default function IndustriesWeServe3D() {
       <div className="container relative z-10 mx-auto px-6">
         <div className="mx-auto max-w-3xl text-center">
           <p className="text-sm font-semibold uppercase tracking-[0.35em] text-cyan-300">
-            Industries We Serve
+            {t.eyebrow}
           </p>
           <h2 className="mt-5 text-4xl font-bold leading-tight md:text-5xl">
-            Trusted Across Multiple Sectors
+            {t.title}
           </h2>
           <p className="mx-auto mt-6 max-w-2xl text-lg leading-8 text-white/72">
-            Our software supports organisations in insurance, banking, retail, education and manufacturing, adapted to the rules and workflows of each sector.
+            {t.intro}
           </p>
         </div>
 
@@ -90,6 +119,7 @@ export default function IndustriesWeServe3D() {
             {industries.map((industry, index) => {
               const Icon = industry.icon;
               const delay = index * 0.45;
+              const text = t.industries[index];
 
               return (
                 <motion.article
@@ -161,10 +191,10 @@ export default function IndustriesWeServe3D() {
                       className="mt-4 [transform:translateZ(48px)]"
                     >
                       <h3 className="text-lg font-extrabold text-white drop-shadow-[0_10px_24px_rgba(15,23,42,0.28)] md:text-xl">
-                        {industry.title}
+                        {text.title}
                       </h3>
                       <p className="mt-2 text-xs leading-5 text-white/96 drop-shadow-[0_8px_18px_rgba(15,23,42,0.26)] md:text-sm">
-                        {industry.subtitle}
+                        {text.subtitle}
                       </p>
                     </motion.div>
 
@@ -174,7 +204,7 @@ export default function IndustriesWeServe3D() {
                       className="mt-4 [transform:translateZ(34px)]"
                     >
                       <span className={`rounded-full border px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.22em] ${industry.chipClass}`}>
-                        Sector Solution
+                        {t.chip}
                       </span>
                     </motion.div>
                   </div>

@@ -197,3 +197,189 @@ export const blackRiverFaqs = [
       "Use the enquiry form on this page or contact us by email or phone. A short description of your business, the features you need and your intended users is a helpful starting point.",
   },
 ];
+
+// ---------------------------------------------------------------------------
+// French content (served under /fr). Same shape and order as the English exports above;
+// icons and links of the services are taken from the English list.
+
+const heroPointsFr = ["Des solutions pensées pour votre activité", "Une planification par projet", "Une équipe basée à Maurice"];
+
+const trustItemsFr = [
+  { value: "18+ ans", label: "D'expérience à Maurice" },
+  { value: "Multisectoriel", label: "Solutions technologiques pour entreprises" },
+  { value: "ERP & POS", label: "Systèmes de gestion" },
+  { value: "HRMS & paie", label: "Solutions RH" },
+];
+
+const softwareBenefitsFr = [
+  "Centraliser les informations clés de votre entreprise dans un seul système.",
+  "Réduire les saisies manuelles répétitives.",
+  "Gérer clients, employés, réservations et stocks.",
+  "Gagner en visibilité grâce aux tableaux de bord et aux rapports.",
+  "Connecter certains outils et processus métier.",
+  "Disposer d'une plateforme qui évolue avec vos besoins.",
+];
+
+const landingServicesTextFr = [
+  {
+    title: "Logiciels de gestion sur mesure",
+    text: "Applications métier dédiées, portails de gestion, tableaux de bord, rôles utilisateurs, rapports et outils de workflow.",
+  },
+  {
+    title: "Développement d'applications web",
+    text: "Plateformes accessibles depuis le navigateur pour vos clients, employés et partenaires, avec des interfaces adaptatives et un accès sécurisé.",
+  },
+  {
+    title: "Développement d'applications mobiles",
+    text: "Applications Android et iOS pour le service client, les équipes terrain, les réservations, les notifications et les processus métier.",
+  },
+  {
+    title: "Développement ERP",
+    text: "Processus intégrés pour les stocks, les ventes, les achats, les données du personnel et le reporting de gestion.",
+  },
+  {
+    title: "Solutions de point de vente (POS)",
+    text: "Encaissement, fiches produits, suivi des stocks, tickets de caisse et rapports de transactions.",
+  },
+  {
+    title: "Systèmes de réservation",
+    text: "Formulaires de réservation, gestion des disponibilités, fichiers clients, confirmations de réservation et paiements.",
+  },
+  {
+    title: "Logiciels RH et de paie",
+    text: "Données des employés, présences et paie, y compris nos solutions RH et paie PRIMUS.",
+  },
+  {
+    title: "Développement e-commerce",
+    text: "Boutiques en ligne avec catalogue, panier, paiement, options de règlement, gestion des commandes et des stocks.",
+  },
+  {
+    title: "Intégration et automatisation",
+    text: "Connectez vos plateformes existantes et réduisez les doubles saisies entre vos systèmes.",
+  },
+  {
+    title: "Maintenance logicielle",
+    text: "Mises à jour, corrections de bugs, améliorations des performances, sauvegardes et évolutions de votre application.",
+  },
+  {
+    title: "Cloud et infrastructure",
+    text: "Planification technologique couvrant le cloud, les réseaux, l'infrastructure informatique et la sécurité.",
+  },
+  {
+    title: "Gestion documentaire",
+    text: "Organisez vos documents et informations avec des contrôles d'accès et des processus adaptés à votre organisation.",
+  },
+];
+
+const landingServicesFr: LandingService[] = landingServices.map((service, index) => ({
+  ...service,
+  ...landingServicesTextFr[index],
+}));
+
+const landingIndustriesFr = [
+  { title: "Hôtellerie et tourisme", text: "Réservations clients, excursions, fichiers clients et paiements." },
+  { title: "Commerce de détail et de gros", text: "POS, stocks, fiches produits, suivi des ventes et rapports." },
+  { title: "Construction", text: "Planning de chantier, devis, suivi des travaux, équipes et fichiers clients." },
+  { title: "Santé et cliniques", text: "Prise de rendez-vous et tâches administratives, dans le respect des exigences de confidentialité." },
+  { title: "Transport et logistique", text: "Planification des missions, données de flotte, livraisons et rapports d'exploitation." },
+  { title: "Services professionnels", text: "Portails clients, demandes de service, circuits documentaires et tableaux de bord." },
+];
+
+const partnerChecklistFr = [
+  "Des besoins et un périmètre de projet clairs.",
+  "Des étapes et des estimations de coûts transparentes.",
+  "Des contrôles de sécurité et d'accès adaptés.",
+  "Des tests avant la mise en production.",
+  "Des conditions de propriété et de transfert documentées.",
+  "Un support et une maintenance convenus à l'avance.",
+];
+
+const processStepsFr = [
+  { title: "Comprendre vos besoins", text: "Échanger sur votre activité, vos utilisateurs, vos outils actuels, vos difficultés et les résultats attendus." },
+  { title: "Définir le périmètre", text: "Préciser les fonctionnalités, les intégrations, les hypothèses, les étapes, le calendrier estimé et le devis." },
+  { title: "Concevoir l'expérience", text: "Prévoir les écrans et les parcours utilisateurs pour que le système soit pratique pour ses utilisateurs." },
+  { title: "Développer par étapes", text: "Réaliser les fonctionnalités convenues et suivre l'avancement par rapport au périmètre et aux étapes validés." },
+  { title: "Tester et valider", text: "Vérifier les processus clés, les droits d'accès, l'ergonomie et les exigences convenues avant le lancement." },
+  { title: "Déployer et accompagner", text: "Organiser la mise en production, le transfert, la prise en main et la maintenance ou les évolutions convenues." },
+];
+
+const blackRiverFaqsFr = [
+  {
+    question: "Quelle est la meilleure société de développement de logiciels sur mesure à Rivière Noire ?",
+    answer:
+      "Le bon partenaire dépend de vos besoins, de son expérience, de sa méthode de travail, de sa communication et de son support. Macro Solution est une société informatique basée à Maurice qui propose des solutions technologiques pour entreprises : logiciels, ERP, POS, HRMS, plateformes web et mobiles. Présentez-nous votre projet et nous verrons ensemble si nous sommes le bon choix.",
+  },
+  {
+    question: "Combien coûte le développement d'un logiciel sur mesure à Rivière Noire ?",
+    answer:
+      "Le prix dépend des fonctionnalités, de la complexité, du nombre d'utilisateurs, des intégrations, des exigences de sécurité et du périmètre. Envoyez-nous vos besoins et nous préparerons une analyse du projet et un devis.",
+  },
+  {
+    question: "Combien de temps prend le développement d'un logiciel sur mesure ?",
+    answer:
+      "Une petite application peut prendre quelques semaines, une plateforme plus importante plusieurs mois. Le délai dépend du périmètre, des intégrations, des cycles de validation et de vos priorités. Nous convenons avec vous d'un calendrier avant le début du développement.",
+  },
+  {
+    question: "Macro Solution développe-t-elle des applications mobiles ?",
+    answer:
+      "Oui. Les applications mobiles font partie de nos services. Contactez-nous pour parler de votre application Android ou iOS, de ses fonctionnalités et de son périmètre.",
+  },
+  {
+    question: "Macro Solution peut-elle vous accompagner sur des systèmes ERP et POS ?",
+    answer:
+      "Oui. Nous proposons des solutions ERP et POS, dont PRIMUS POS. Nous pouvons analyser vos processus et vous recommander le produit ou les personnalisations adaptés à vos besoins.",
+  },
+  {
+    question: "Pouvez-vous développer un système de réservation ?",
+    answer:
+      "Oui, pour l'hôtellerie, le tourisme et les activités sur rendez-vous. Selon le périmètre convenu, il peut inclure la gestion des disponibilités, les fichiers clients, les confirmations et les paiements.",
+  },
+  {
+    question: "Un nouveau logiciel peut-il se connecter à nos applications existantes ?",
+    answer:
+      "Nous étudions vos applications existantes et les systèmes tiers pour déterminer si une intégration est réalisable. Les possibilités dépendent des API disponibles, des formats de données, des droits d'accès et des contraintes techniques.",
+  },
+  {
+    question: "Macro Solution assure-t-elle la maintenance des logiciels ?",
+    answer:
+      "Oui. Les modalités de support, les délais de réponse, les mises à jour et les évolutions sont définis pour chaque projet et précisés dans le contrat.",
+  },
+  {
+    question: "Macro Solution travaille-t-elle avec des entreprises en dehors de Rivière Noire ?",
+    answer:
+      "Oui. Nous sommes basés à Maurice et accompagnons des entreprises de toute l'île, dans de nombreux secteurs. Contactez-nous pour confirmer nos disponibilités pour votre région et votre projet.",
+  },
+  {
+    question: "Comment demander un devis pour le développement d'un logiciel ?",
+    answer:
+      "Utilisez le formulaire de cette page ou contactez-nous par e-mail ou par téléphone. Une brève description de votre activité, des fonctionnalités souhaitées et des futurs utilisateurs est un bon point de départ.",
+  },
+];
+
+const blackRiverContent = {
+  en: {
+    heroPoints,
+    trustItems,
+    softwareBenefits,
+    landingServices,
+    landingIndustries,
+    partnerChecklist,
+    processSteps,
+    blackRiverFaqs,
+  },
+  fr: {
+    heroPoints: heroPointsFr,
+    trustItems: trustItemsFr,
+    softwareBenefits: softwareBenefitsFr,
+    landingServices: landingServicesFr,
+    landingIndustries: landingIndustriesFr,
+    partnerChecklist: partnerChecklistFr,
+    processSteps: processStepsFr,
+    blackRiverFaqs: blackRiverFaqsFr,
+  },
+};
+
+/** Black River landing page content in the given language (same keys as the English exports). */
+export function getBlackRiverContent(lang: "en" | "fr") {
+  return blackRiverContent[lang];
+}

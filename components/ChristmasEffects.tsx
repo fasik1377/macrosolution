@@ -4,6 +4,28 @@ import { useEffect, useState, useSyncExternalStore } from "react";
 import Image from "next/image";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { Gift, Sparkles, X } from "lucide-react";
+import { useLang } from "@/components/useLang";
+
+const popupCopy = {
+  en: {
+    close: "Close holiday message",
+    wishes: "Macro Solution wishes you",
+    merry: "Merry Christmas",
+    newYear: "& Happy New Year",
+    message:
+      "Thank you for trusting Macro Solution. We wish you, your family and your team a joyful festive season and a prosperous new year.",
+    button: "Happy Holidays!",
+  },
+  fr: {
+    close: "Fermer le message de fêtes",
+    wishes: "Macro Solution vous souhaite",
+    merry: "Joyeux Noël",
+    newYear: "& Bonne Année",
+    message:
+      "Merci de votre confiance envers Macro Solution. Nous vous souhaitons, à vous, à votre famille et à votre équipe, de joyeuses fêtes et une année prospère.",
+    button: "Joyeuses fêtes !",
+  },
+};
 
 // Seasonal decorations: a greeting popup, falling snow and Santa's sleigh flying across the screen.
 // Shown only from 1 December to 6 January, so nothing needs to be removed after the holidays.
@@ -268,6 +290,8 @@ const sparkles = [
 
 function ChristmasPopup({ onClose }: { onClose: () => void }) {
   const reduceMotion = useReducedMotion();
+  const lang = useLang();
+  const t = popupCopy[lang];
   const today = new Date();
   const newYear = today.getMonth() === 11 ? today.getFullYear() + 1 : today.getFullYear();
 
@@ -386,7 +410,7 @@ function ChristmasPopup({ onClose }: { onClose: () => void }) {
             <button
               type="button"
               onClick={onClose}
-              aria-label="Close holiday message"
+              aria-label={t.close}
               className="absolute right-3 top-3 z-20 rounded-full sm:right-4 sm:top-4 bg-black/20 p-2 text-white/85 transition hover:rotate-90 hover:bg-black/35 hover:text-white"
             >
               <X size={18} />
@@ -412,7 +436,7 @@ function ChristmasPopup({ onClose }: { onClose: () => void }) {
                 transition={{ delay: 0.45 }}
                 className="mt-4 text-[11px] font-bold uppercase tracking-[0.25em] text-[#fde68a] sm:mt-5 sm:text-xs sm:tracking-[0.35em]"
               >
-                Macro Solution wishes you
+                {t.wishes}
               </motion.p>
 
               <h2 id="christmas-popup-title" className="mt-3">
@@ -422,7 +446,7 @@ function ChristmasPopup({ onClose }: { onClose: () => void }) {
                   transition={{ type: "spring", stiffness: 180, damping: 14, delay: 0.55 }}
                   className="xmas-gold-text block font-serif text-[2.6rem] font-bold italic leading-[1.1] drop-shadow-[0_4px_12px_rgba(0,0,0,0.25)] min-[400px]:text-5xl md:text-6xl"
                 >
-                  Merry Christmas
+                  {t.merry}
                 </motion.span>
                 <motion.span
                   initial={{ opacity: 0 }}
@@ -430,7 +454,7 @@ function ChristmasPopup({ onClose }: { onClose: () => void }) {
                   transition={{ delay: 0.8 }}
                   className="mt-3 block text-base font-semibold uppercase tracking-[0.18em] text-white/90 sm:text-lg sm:tracking-[0.25em]"
                 >
-                  &amp; Happy New Year
+                  {t.newYear}
                 </motion.span>
                 <span className="mt-3 flex justify-center gap-1.5 [perspective:600px] sm:gap-2" aria-label={String(newYear)}>
                   {String(newYear)
@@ -456,8 +480,7 @@ function ChristmasPopup({ onClose }: { onClose: () => void }) {
                 transition={{ delay: 1.4 }}
                 className="mx-auto mt-5 max-w-sm text-sm leading-6 text-white/85 sm:mt-6 sm:text-base sm:leading-7"
               >
-                Thank you for trusting Macro Solution. We wish you, your family and your team a joyful festive season and a
-                prosperous new year.
+                {t.message}
               </motion.p>
 
               <motion.button
@@ -470,7 +493,7 @@ function ChristmasPopup({ onClose }: { onClose: () => void }) {
                 whileTap={{ scale: 0.97 }}
                 className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#f6c343] to-[#fde68a] px-8 py-3.5 font-bold sm:mt-7 sm:w-auto text-[#7a0a12] shadow-[0_12px_30px_rgba(0,0,0,0.3)]"
               >
-                <Gift size={18} /> Happy Holidays!
+                <Gift size={18} /> {t.button}
               </motion.button>
             </div>
           </div>

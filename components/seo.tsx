@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { langFromPath, localizePath } from "@/components/i18nPaths";
 import { BLACK_RIVER_PATH, blackRiverFaqs, blackRiverSeo } from "@/components/blackRiverLanding";
 
 export const SITE_URL = "https://www.macrosolution.mu";
@@ -16,17 +17,26 @@ type PageSeo = {
 };
 
 // Title, description, robots, canonical, Open Graph and Twitter tags for one page.
+// Also links the English and French versions of the page to each other (hreflang).
 export function pageMetadata({ title, description, url, imageAlt }: PageSeo): Metadata {
   const image = { ...OG_IMAGE, alt: imageAlt };
+  const path = url.startsWith(SITE_URL) ? url.slice(SITE_URL.length) || "/" : "/";
+  const lang = langFromPath(path);
+  const englishUrl = `${SITE_URL}${localizePath(path, "en")}`;
+  const frenchUrl = `${SITE_URL}${localizePath(path, "fr")}`;
 
   return {
     title,
     description,
     robots: { index: true, follow: true, "max-image-preview": "large" },
-    alternates: { canonical: url },
+    alternates: {
+      canonical: url,
+      languages: { "en-MU": englishUrl, "fr-MU": frenchUrl, "x-default": englishUrl },
+    },
     openGraph: {
       type: "website",
-      locale: "en_MU",
+      locale: lang === "fr" ? "fr_MU" : "en_MU",
+      alternateLocale: lang === "fr" ? ["en_MU"] : ["fr_MU"],
       siteName: "Macro Solution",
       title,
       description,

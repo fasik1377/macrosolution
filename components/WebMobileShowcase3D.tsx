@@ -19,6 +19,7 @@ import {
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import { useRef } from "react";
+import { useLang } from "@/components/useLang";
 
 const featureCards = [
   {
@@ -40,6 +41,52 @@ const featureCards = [
     className: "from-[#0f766e] via-[#0891b2] to-[#38bdf8]",
   },
 ];
+
+const copy = {
+  en: {
+    badge: "Web & Mobile",
+    title: "We build fast, reliable websites and mobile apps for your business.",
+    highlights: ["Fast launch cycles", "Cross-device experiences", "Modern UI interactions", "Business-focused platforms"],
+    imageAlt: "Website and mobile development preview",
+    buildEyebrow: "Digital Build",
+    buildTitle: "Web + App Solutions",
+    buildText: "Custom websites, mobile apps, portals, and scalable business platforms.",
+    performance: "Performance",
+    performanceItems: ["Responsive UI", "Smooth Motion", "Clean Architecture"],
+    features: featureCards.map(({ title, description }) => ({ title, description })),
+    stackEyebrow: "Tech Stack",
+    stackTitle: "Tools we use to craft fast, modern digital products.",
+    stackText: "The frameworks, languages and platforms we use to build web and mobile applications.",
+  },
+  fr: {
+    badge: "Web & mobile",
+    title: "Nous créons des sites web et des applications mobiles rapides et fiables pour votre entreprise.",
+    highlights: ["Mise en ligne rapide", "Expérience multi-appareils", "Interfaces modernes", "Plateformes orientées métier"],
+    imageAlt: "Aperçu de développement web et mobile",
+    buildEyebrow: "Création digitale",
+    buildTitle: "Solutions web + mobile",
+    buildText: "Sites web, applications mobiles, portails et plateformes métier évolutives sur mesure.",
+    performance: "Performance",
+    performanceItems: ["Interface adaptative", "Animations fluides", "Architecture propre"],
+    features: [
+      {
+        title: "Développement de sites web",
+        description: "Des sites web modernes et adaptatifs, conçus pour la crédibilité, la rapidité et la croissance de votre activité.",
+      },
+      {
+        title: "Développement d'applications mobiles",
+        description: "Des expériences mobiles fluides sur Android et iOS, pensées avant tout pour l'utilisateur.",
+      },
+      {
+        title: "Systèmes UI/UX",
+        description: "Des interfaces épurées, des systèmes de design évolutifs et des parcours numériques engageants.",
+      },
+    ],
+    stackEyebrow: "Technologies",
+    stackTitle: "Les outils que nous utilisons pour créer des produits numériques rapides et modernes.",
+    stackText: "Les frameworks, langages et plateformes que nous utilisons pour développer des applications web et mobiles.",
+  },
+};
 
 type CodeSnippet = { text: string; color: string };
 
@@ -141,6 +188,8 @@ export default function WebMobileShowcase3D() {
   const orbitRotate = useTransform(scrollYProgress, [0, 1], [0, 220]);
   const stackWrapY = useTransform(scrollYProgress, [0, 0.5, 1], [18, 0, -18]);
   const marqueeDuration = 160;
+  const lang = useLang();
+  const t = copy[lang];
 
 
   return (
@@ -160,7 +209,7 @@ export default function WebMobileShowcase3D() {
               viewport={{ once: true, amount: 0.4 }}
               className="inline-flex rounded-full border border-white/15 bg-white/8 px-5 py-2 text-sm font-semibold uppercase tracking-[0.35em] text-cyan-200 backdrop-blur-md"
             >
-              Web & Mobile
+              {t.badge}
             </motion.span>
             <motion.h2
               initial={{ opacity: 0, y: 24 }}
@@ -169,15 +218,15 @@ export default function WebMobileShowcase3D() {
               transition={{ duration: 0.45, ease: "easeOut" }}
               className="mt-6 text-4xl font-bold leading-tight md:text-6xl"
             >
-              We build fast, reliable websites and mobile apps for your business.
+              {t.title}
             </motion.h2>
 
             <div className="mt-10 grid gap-4 sm:grid-cols-2">
               {[
-                { icon: Rocket, label: "Fast launch cycles" },
-                { icon: MonitorSmartphone, label: "Cross-device experiences" },
-                { icon: Sparkles, label: "Modern UI interactions" },
-                { icon: Globe, label: "Business-focused platforms" },
+                { icon: Rocket, label: t.highlights[0] },
+                { icon: MonitorSmartphone, label: t.highlights[1] },
+                { icon: Sparkles, label: t.highlights[2] },
+                { icon: Globe, label: t.highlights[3] },
               ].map((item) => {
                 const Icon = item.icon;
                 return (
@@ -215,7 +264,7 @@ export default function WebMobileShowcase3D() {
                   <motion.div animate={{ transform: ["translateY(0px) scale(1)", "translateY(-5px) scale(1.015)", "translateY(0px) scale(1)"] }} transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }} className="mt-4 overflow-hidden rounded-[1.2rem] bg-white/86 p-3">
                     <Image
                       src="/web-and-mobile.jpg"
-                      alt="Website and mobile development preview"
+                      alt={t.imageAlt}
                       width={700}
                       height={520}
                       className="h-[17rem] w-full rounded-[1rem] object-cover"
@@ -229,10 +278,10 @@ export default function WebMobileShowcase3D() {
                     className="rounded-[1.6rem] border border-white/12 bg-[linear-gradient(180deg,rgba(255,255,255,0.1),rgba(255,255,255,0.03))] p-5 backdrop-blur-md"
                   >
                     <MonitorSmartphone className="text-cyan-200" />
-                    <p className="mt-6 text-sm uppercase tracking-[0.3em] text-cyan-200">Digital Build</p>
-                    <h3 className="mt-2 text-2xl font-bold">Web + App Solutions</h3>
+                    <p className="mt-6 text-sm uppercase tracking-[0.3em] text-cyan-200">{t.buildEyebrow}</p>
+                    <h3 className="mt-2 text-2xl font-bold">{t.buildTitle}</h3>
                     <p className="mt-3 text-sm leading-6 text-white/72">
-                      Custom websites, mobile apps, portals, and scalable business platforms.
+                      {t.buildText}
                     </p>
                   </motion.div>
 
@@ -241,11 +290,11 @@ export default function WebMobileShowcase3D() {
                     className="rounded-[1.6rem] border border-white/12 bg-white/[0.05] p-5 backdrop-blur-md"
                   >
                     <div className="flex items-center justify-between">
-                      <p className="text-sm uppercase tracking-[0.3em] text-cyan-200">Performance</p>
+                      <p className="text-sm uppercase tracking-[0.3em] text-cyan-200">{t.performance}</p>
                       <Sparkles size={18} className="text-cyan-200" />
                     </div>
                     <div className="mt-5 space-y-3">
-                      {["Responsive UI", "Smooth Motion", "Clean Architecture"].map((item) => (
+                      {t.performanceItems.map((item) => (
                         <div key={item} className="rounded-xl border border-white/10 bg-white/[0.06] px-4 py-3 text-sm font-medium text-white/85">
                           {item}
                         </div>
@@ -259,6 +308,7 @@ export default function WebMobileShowcase3D() {
             <div className="relative z-20 mt-6 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
               {featureCards.map((card, index) => {
                 const Icon = card.icon;
+                const text = t.features[index];
                 return (
                   <motion.div
                     key={card.title}
@@ -274,8 +324,8 @@ export default function WebMobileShowcase3D() {
                     }
                   >
                     <Icon className="text-white" />
-                    <h3 className="mt-4 text-lg font-bold text-white">{card.title}</h3>
-                    <p className="mt-2 text-sm leading-6 text-white/85">{card.description}</p>
+                    <h3 className="mt-4 text-lg font-bold text-white">{text.title}</h3>
+                    <p className="mt-2 text-sm leading-6 text-white/85">{text.description}</p>
                   </motion.div>
                 );
               })}
@@ -301,7 +351,7 @@ export default function WebMobileShowcase3D() {
                 viewport={{ once: true, amount: 0.4 }}
                 className="text-sm font-semibold uppercase tracking-[0.34em] text-cyan-200/80"
               >
-                Tech Stack
+                {t.stackEyebrow}
               </motion.p>
               <motion.h3
                 initial={{ opacity: 0, y: 22 }}
@@ -310,7 +360,7 @@ export default function WebMobileShowcase3D() {
                 transition={{ duration: 0.42, ease: "easeOut", delay: 0.03 }}
                 className="mt-3 text-3xl font-bold text-white md:text-4xl"
               >
-                Tools we use to craft fast, modern digital products.
+                {t.stackTitle}
               </motion.h3>
             </div>
             <motion.p
@@ -320,7 +370,7 @@ export default function WebMobileShowcase3D() {
               transition={{ duration: 0.42, ease: "easeOut", delay: 0.06 }}
               className="max-w-md text-sm leading-6 text-white/70 md:text-right"
             >
-              The frameworks, languages and platforms we use to build web and mobile applications.
+              {t.stackText}
             </motion.p>
           </div>
 

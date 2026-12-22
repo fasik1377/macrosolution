@@ -4,6 +4,7 @@ import { Boxes, BriefcaseBusiness, ShoppingCart } from "lucide-react";
 import { useRef } from "react";
 
 import { usePauseWhenOffscreen } from "@/components/usePauseWhenOffscreen";
+import { useLang } from "@/components/useLang";
 
 const portfolioItems = [
   {
@@ -41,6 +42,39 @@ const portfolioItems = [
   },
 ];
 
+const copy = {
+  en: {
+    eyebrow: "Product Portfolio",
+    title: "Software Solutions Built for Business Performance",
+    intro: "HR and payroll, point of sale, and stock management software from the PRIMUS family, built for businesses in Mauritius.",
+    items: Object.fromEntries(
+      portfolioItems.map(({ id, description, metrics }) => [id, { description, metrics }]),
+    ) as Record<string, { description: string; metrics: string[] }>,
+  },
+  fr: {
+    eyebrow: "Nos produits",
+    title: "Des solutions logicielles au service de la performance",
+    intro: "Logiciels RH et paie, de point de vente et de gestion des stocks de la gamme PRIMUS, conçus pour les entreprises à Maurice.",
+    items: {
+      "primus-hrms": {
+        description:
+          "RH, paie et gestion du personnel réunies pour simplifier la gestion des équipes et la conformité légale à Maurice.",
+        metrics: ["RH", "Paie", "Présences"],
+      },
+      "primus-pos": {
+        description:
+          "Logiciel de caisse rapide et personnalisable, pour un ou plusieurs magasins, avec suivi des ventes et des clients.",
+        metrics: ["Caisse", "Ventes", "Clients"],
+      },
+      "primus-stock": {
+        description:
+          "Suivi des stocks en temps réel : niveaux, mouvements, achats et valorisation sur tous vos sites.",
+        metrics: ["Stock", "Achats", "Valorisation"],
+      },
+    } as Record<string, { description: string; metrics: string[] }>,
+  },
+};
+
 // Four copies so the strip always fills wide screens; the marquee moves by half (two copies) for a seamless loop.
 const slidingItems = [...portfolioItems, ...portfolioItems, ...portfolioItems, ...portfolioItems];
 
@@ -51,15 +85,17 @@ const slidingItems = [...portfolioItems, ...portfolioItems, ...portfolioItems, .
 export default function ProductPortfolio3D() {
   const sectionRef = useRef<HTMLElement>(null);
   usePauseWhenOffscreen(sectionRef);
+  const lang = useLang();
+  const t = copy[lang];
 
   return (
     <section ref={sectionRef} className="relative overflow-hidden py-4 text-white">
       <div className="container relative z-10 mx-auto px-6">
         <div className="mx-auto max-w-3xl text-center">
-          <p className="text-sm font-semibold uppercase tracking-[0.34em] text-cyan-300">Product Portfolio</p>
-          <h2 className="mt-4 text-4xl font-bold leading-tight md:text-5xl">Software Solutions Built for Business Performance</h2>
+          <p className="text-sm font-semibold uppercase tracking-[0.34em] text-cyan-300">{t.eyebrow}</p>
+          <h2 className="mt-4 text-4xl font-bold leading-tight md:text-5xl">{t.title}</h2>
           <p className="mx-auto mt-5 max-w-2xl text-lg leading-8 text-white/74">
-            HR and payroll, point of sale, and stock management software from the PRIMUS family, built for businesses in Mauritius.
+            {t.intro}
           </p>
         </div>
       </div>
@@ -69,6 +105,7 @@ export default function ProductPortfolio3D() {
           {slidingItems.map((item, index) => {
             const Icon = item.icon;
             const delay = `${(index % portfolioItems.length) * -1.4}s`;
+            const text = t.items[item.id];
 
             return (
               <article
@@ -100,9 +137,9 @@ export default function ProductPortfolio3D() {
                       <Icon size={20} />
                     </div>
                     <h3 className="mt-3 text-lg font-extrabold text-white drop-shadow-[0_10px_24px_rgba(15,23,42,0.36)] md:text-xl">{item.title}</h3>
-                    <p className="mt-2 line-clamp-3 text-xs leading-5 text-white/94">{item.description}</p>
+                    <p className="mt-2 line-clamp-3 text-xs leading-5 text-white/94">{text.description}</p>
                     <div className="mt-3 flex flex-wrap items-center justify-center gap-1.5">
-                      {item.metrics.map((metric) => (
+                      {text.metrics.map((metric) => (
                         <span key={metric} className={`rounded-full border px-2 py-1 text-[9px] font-bold uppercase tracking-[0.18em] ${item.chipClass}`}>
                           {metric}
                         </span>

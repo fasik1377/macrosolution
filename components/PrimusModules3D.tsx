@@ -16,6 +16,7 @@ import {
   Star,
   UserCog,
 } from "lucide-react";
+import { useLang } from "@/components/useLang";
 
 const modules = [
   { title: "Dashboard & Monitoring", description: "Leave charts, org hierarchy, aging analysis, HR statistics.", icon: LineChart },
@@ -32,9 +33,44 @@ const modules = [
   { title: "v18 New: Grievance Module", description: "Newly added: raise, track and resolve grievances end-to-end.", icon: FileWarning },
 ];
 
-const slidingModules = [...modules, ...modules];
+const frModuleText = [
+  { title: "Tableau de bord et suivi", description: "Graphiques des congés, organigramme, analyse de l'ancienneté, statistiques RH." },
+  { title: "Processus RH et paie", description: "Registre des congés, compensations gouvernementales, transactions de paie." },
+  { title: "Performance et réclamations", description: "Évaluations mensuelles et annuelles, tableaux de bord KRA, suivi des réclamations." },
+  { title: "Libre-service employé", description: "Fiches de paie à télécharger, demandes de remboursement, heures supplémentaires, réclamations." },
+  { title: "Gestion des données de référence", description: "Banques, départements, postes, jours fériés, succursales, politiques de congés." },
+  { title: "Congés et remboursements", description: "Demandes de congé, remboursements mensuels, heures supplémentaires, calculs automatisés." },
+  { title: "Rapports statutaires", description: "Émoluments, PAYE, CSG, PRGF et déclarations statutaires annuelles." },
+  { title: "Configuration du système", description: "Profil de l'entreprise, exercice financier, paramètres système et thèmes personnalisés." },
+  { title: "Gestion des employés", description: "Profils, historique de carrière, stockage des documents, mutations et promotions." },
+  { title: "Circuit d'approbation", description: "Approbation à plusieurs niveaux des congés, remboursements et heures supplémentaires." },
+  { title: "Utilisateurs et sécurité", description: "Accès par rôle, gestion des mots de passe, journaux d'audit, suivi des activités." },
+  { title: "Nouveau v18 : module Réclamations", description: "Nouveauté : soumettez, suivez et résolvez les réclamations de bout en bout." },
+];
+
+const copy = {
+  en: {
+    eyebrow: "PRIMUS - Key Modules",
+    heading: "Comprehensive HRMS Functionality",
+    intro:
+      "A complete HRMS platform covering payroll, performance, employee self-service, compliance, approvals, security, grievance handling, and daily workforce operations.",
+    module: "Module",
+    modules,
+  },
+  fr: {
+    eyebrow: "PRIMUS - Modules clés",
+    heading: "Des fonctionnalités SIRH complètes",
+    intro:
+      "Une plateforme SIRH complète couvrant la paie, la performance, le libre-service employé, la conformité, les approbations, la sécurité, la gestion des réclamations et les opérations RH au quotidien.",
+    module: "Module",
+    modules: modules.map((module, index) => ({ ...module, ...frModuleText[index] })),
+  },
+};
 
 export default function PrimusModules3D() {
+  const lang = useLang();
+  const t = copy[lang];
+  const slidingModules = [...t.modules, ...t.modules];
   const sliderX = useMotionValue("0%");
   const sliderAnimation = useRef<ReturnType<typeof animateValue> | null>(null);
   const shouldReduceMotion = useReducedMotion();
@@ -65,10 +101,10 @@ export default function PrimusModules3D() {
 
       <div className="container relative z-10 mx-auto px-6">
         <div className="mx-auto max-w-3xl text-center">
-          <p className="text-sm font-semibold uppercase tracking-[0.3em] text-cyan-100">PRIMUS - Key Modules</p>
-          <h2 className="mt-5 text-3xl font-bold leading-tight md:text-5xl">Comprehensive HRMS Functionality</h2>
+          <p className="text-sm font-semibold uppercase tracking-[0.3em] text-cyan-100">{t.eyebrow}</p>
+          <h2 className="mt-5 text-3xl font-bold leading-tight md:text-5xl">{t.heading}</h2>
           <p className="mx-auto mt-6 max-w-2xl text-base leading-7 text-white/80 md:text-lg md:leading-8">
-            A complete HRMS platform covering payroll, performance, employee self-service, compliance, approvals, security, grievance handling, and daily workforce operations.
+            {t.intro}
           </p>
         </div>
 
@@ -96,7 +132,7 @@ export default function PrimusModules3D() {
                     <div className="flex h-14 w-14 items-center justify-center rounded-2xl border border-white/18 bg-white/16 text-cyan-100">
                       <Icon size={27} />
                     </div>
-                    <span className="text-xs font-bold uppercase tracking-[0.24em] text-blue-50/80">Module {String((index % modules.length) + 1).padStart(2, "0")}</span>
+                    <span className="text-xs font-bold uppercase tracking-[0.24em] text-blue-50/80">{t.module} {String((index % modules.length) + 1).padStart(2, "0")}</span>
                   </div>
                   <div className="relative">
                     <h3 className="text-2xl font-bold leading-tight">{module.title}</h3>

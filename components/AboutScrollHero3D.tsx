@@ -4,8 +4,31 @@ import { motion, useScroll, useTransform } from "framer-motion";
 import { Lightbulb, ShieldCheck, Sparkles, Users } from "lucide-react";
 import { useRef } from "react";
 import DataNetworkBackground from "@/components/DataNetworkBackground";
+import { useLang } from "@/components/useLang";
 
-const orbitLabels = ["Vision", "Trust", "Innovation", "Growth"];
+const copy = {
+  en: {
+    eyebrow: "About Macro Solution",
+    title: "Partnership, Innovation, and Long-Term Growth",
+    text: "A company registered in Mauritius, delivering user-friendly applications at affordable prices, customized to each client's business.",
+    orbitLabels: ["Vision", "Trust", "Innovation", "Growth"],
+    cards: ["Trusted Team", "Creative Thinking", "Reliable Delivery", "Growth Focus"],
+  },
+  fr: {
+    eyebrow: "À propos de Macro Solution",
+    title: "Partenariat, innovation et croissance durable",
+    text: "Une société enregistrée à Maurice, qui propose des applications conviviales à des prix abordables, adaptées à l'activité de chaque client.",
+    orbitLabels: ["Vision", "Confiance", "Innovation", "Croissance"],
+    cards: ["Équipe de confiance", "Esprit créatif", "Livraison fiable", "Cap sur la croissance"],
+  },
+};
+
+const featureCards = [
+  { icon: Users, className: "bottom-36 left-0 md:bottom-8", color: "from-[#0b5ed7] to-[#4d9fff]" },
+  { icon: Lightbulb, className: "bottom-36 right-0 md:bottom-8 md:right-[26%]", color: "from-[#7c3aed] to-[#0b5ed7]" },
+  { icon: ShieldCheck, className: "bottom-0 left-0 md:bottom-8 md:left-[26%]", color: "from-[#0891b2] to-[#38bdf8]" },
+  { icon: Sparkles, className: "bottom-0 right-0 md:bottom-8", color: "from-[#0f766e] to-[#22c55e]" },
+];
 const techStreams = [
   { className: "left-[8%] top-[22%] w-44 rotate-12", delay: 0 },
   { className: "right-[12%] top-[30%] w-56 -rotate-6", delay: 0.9 },
@@ -21,6 +44,8 @@ const floatingDots = [
 ];
 
 export default function AboutScrollHero3D() {
+  const lang = useLang();
+  const t = copy[lang];
   const sectionRef = useRef<HTMLElement>(null);
   const { scrollYProgress } = useScroll({
     target: sectionRef,
@@ -111,14 +136,14 @@ export default function AboutScrollHero3D() {
               />
               <div className="relative flex h-full flex-col justify-between [transform:translateZ(26px)]">
                 <div>
-                  <p className="text-xs font-semibold uppercase tracking-[0.32em] text-cyan-100/90">About Macro Solution</p>
-                  <h3 className="mt-5 text-3xl font-bold text-white">Partnership, Innovation, and Long-Term Growth</h3>
+                  <p className="text-xs font-semibold uppercase tracking-[0.32em] text-cyan-100/90">{t.eyebrow}</p>
+                  <h3 className="mt-5 text-3xl font-bold text-white">{t.title}</h3>
                   <p className="mt-4 max-w-xl text-sm leading-7 text-white/78 md:text-base">
-                    A company registered in Mauritius, delivering user-friendly applications at affordable prices, customized to each client&apos;s business.
+                    {t.text}
                   </p>
                 </div>
                 <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
-                  {orbitLabels.map((item, index) => (
+                  {t.orbitLabels.map((item, index) => (
                     <motion.div
                       key={item}
                       animate={{ y: [0, index % 2 === 0 ? -6 : 6, 0] }}
@@ -132,16 +157,12 @@ export default function AboutScrollHero3D() {
               </div>
             </motion.div>
 
-            {[
-              { icon: Users, title: "Trusted Team", className: "bottom-36 left-0 md:bottom-8", color: "from-[#0b5ed7] to-[#4d9fff]" },
-              { icon: Lightbulb, title: "Creative Thinking", className: "bottom-36 right-0 md:bottom-8 md:right-[26%]", color: "from-[#7c3aed] to-[#0b5ed7]" },
-              { icon: ShieldCheck, title: "Reliable Delivery", className: "bottom-0 left-0 md:bottom-8 md:left-[26%]", color: "from-[#0891b2] to-[#38bdf8]" },
-              { icon: Sparkles, title: "Growth Focus", className: "bottom-0 right-0 md:bottom-8", color: "from-[#0f766e] to-[#22c55e]" },
-            ].map((item, index) => {
+            {featureCards.map((card, index) => {
+              const item = { ...card, title: t.cards[index] };
               const Icon = item.icon;
               return (
                 <motion.div
-                  key={item.title}
+                  key={item.className}
                   initial={{ opacity: 0, scale: 0.7 }}
                   animate={{ opacity: 1, y: [0, index % 2 === 0 ? -14 : 14, 0], rotateY: [0, index % 2 === 0 ? -10 : 10, 0], rotateX: [0, 6, 0] }}
                   whileHover={{ y: -18, scale: 1.04, rotateY: index % 2 === 0 ? -12 : 12 }}

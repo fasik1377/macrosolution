@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion";
 import { Boxes, MonitorCog, ShieldCheck, Wrench } from "lucide-react";
+import { useLang } from "@/components/useLang";
 
 const services = [
   {
@@ -50,6 +51,46 @@ const services = [
   },
 ];
 
+const copy = {
+  en: {
+    eyebrow: "Professional Services",
+    title: "End-to-End IT Support for Your Business",
+    intro:
+      "Software, security, infrastructure and managed support from one team, so your systems work together and you have a single point of contact.",
+    core: "Service Core",
+    services: services.map(({ title, description }) => ({ title, description })),
+  },
+  fr: {
+    eyebrow: "Services professionnels",
+    title: "Un accompagnement informatique complet pour votre entreprise",
+    intro:
+      "Logiciels, sécurité, infrastructure et services gérés réunis au sein d'une même équipe : vos systèmes fonctionnent ensemble et vous avez un interlocuteur unique.",
+    core: "Cœur de services",
+    services: [
+      {
+        title: "Développement de logiciels sur mesure",
+        description:
+          "Nous concevons des solutions logicielles sur mesure qui répondent aux besoins spécifiques des entreprises de tous secteurs. Nos applications simplifient les opérations, améliorent l'efficacité et la productivité, et accompagnent la croissance de votre entreprise grâce à des technologies innovantes et évolutives.",
+      },
+      {
+        title: "Cybersécurité",
+        description:
+          "Évaluations des vulnérabilités, gestion des pare-feu et mise en œuvre de politiques de sécurité.",
+      },
+      {
+        title: "Infrastructure informatique",
+        description:
+          "Mise en place de réseaux, configuration de serveurs, migration vers le cloud, fourniture et support de matériel.",
+      },
+      {
+        title: "Services gérés",
+        description:
+          "Support informatique, supervision et maintenance continus pour une disponibilité et des performances maximales.",
+      },
+    ],
+  },
+};
+
 const connectors = [
   "left-[24%] top-[48%] w-[28%] rotate-[-18deg]",
   "left-[50%] top-[34%] h-[20%] w-px -translate-x-1/2",
@@ -58,6 +99,9 @@ const connectors = [
 ];
 
 export default function ProfessionalServices3D() {
+  const lang = useLang();
+  const t = copy[lang];
+
   return (
     <section className="relative overflow-hidden py-16 text-white md:py-24">
       <motion.div
@@ -76,13 +120,13 @@ export default function ProfessionalServices3D() {
       <div className="container relative z-10 mx-auto px-6">
         <div className="mx-auto max-w-3xl text-center">
           <p className="text-sm font-semibold uppercase tracking-[0.34em] text-cyan-300">
-            Professional Services
+            {t.eyebrow}
           </p>
           <h2 className="mt-5 text-4xl font-bold leading-tight md:text-5xl">
-            End-to-End IT Support for Your Business
+            {t.title}
           </h2>
           <p className="mx-auto mt-6 max-w-2xl text-lg leading-8 text-white/74">
-            Software, security, infrastructure and managed support from one team, so your systems work together and you have a single point of contact.
+            {t.intro}
           </p>
         </div>
 
@@ -110,12 +154,13 @@ export default function ProfessionalServices3D() {
               className="relative mx-auto hidden h-[8rem] w-full max-w-[18rem] border border-cyan-300/18 bg-[linear-gradient(145deg,rgba(255,255,255,0.14),rgba(77,159,255,0.1))] shadow-[0_26px_100px_rgba(0,0,0,0.22)] backdrop-blur-xl [clip-path:polygon(18%_0,82%_0,100%_18%,100%_82%,82%_100%,18%_100%,0_82%,0_18%)]"
             >
               <div className="flex h-full w-full items-center justify-center text-center text-sm font-semibold uppercase tracking-[0.3em] text-cyan-100">
-                Service Core
+                {t.core}
               </div>
             </motion.div>
 
             {services.map((service, index) => {
               const Icon = service.icon;
+              const text = t.services[index];
 
               return (
                 <motion.article
@@ -147,10 +192,10 @@ export default function ProfessionalServices3D() {
                     </div>
 
                     <h3 className="mt-7 text-2xl font-bold [transform:translateZ(30px)]">
-                      {service.title}
+                      {text.title}
                     </h3>
                     <p className="mt-4 text-base leading-7 text-white/76 [transform:translateZ(24px)]">
-                      {service.description}
+                      {text.description}
                     </p>
                   </div>
                 </motion.article>

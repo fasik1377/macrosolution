@@ -10,24 +10,74 @@ import ProductsHero from "@/components/ProductsHero";
 import ProductVideoShowcase from "@/components/ProductVideoShowcase";
 import TechPageBackground from "@/components/TechPageBackground";
 import { ProductMock } from "@/components/ProductMockups";
-import { productDetails } from "@/components/productDetails";
+import { localizePath } from "@/components/i18nPaths";
+import { getProductDetails } from "@/components/productDetails";
+import { useLang } from "@/components/useLang";
 
 // Based on the company profile: Mauritian compliance, customization, affordability, and support.
-const reasons = [
-  { icon: MapPin, title: "Built for Mauritius", text: "Local statutory requirements such as PAYE, CSG, NSF and PRGF are built in." },
-  { icon: SlidersHorizontal, title: "Customizable", text: "Configured around your workflows, users, and the way your business operates." },
-  { icon: Wallet, title: "Affordable", text: "User-friendly applications at prices that fit real business budgets." },
-  { icon: Headset, title: "Local support", text: "A team in Mauritius for implementation, training, and ongoing help." },
-];
+const reasonIcons = [MapPin, SlidersHorizontal, Wallet, Headset];
+const stepIcons = [Search, Settings2, GraduationCap, BadgeCheck];
 
-const steps = [
-  { icon: Search, title: "Discovery", text: "We learn how your business works and what you need from the product." },
-  { icon: Settings2, title: "Setup & configuration", text: "We install and configure the product around your processes and data." },
-  { icon: GraduationCap, title: "Training", text: "Your team learns the system with hands-on guidance." },
-  { icon: BadgeCheck, title: "Ongoing support", text: "We stay with you after go-live with updates and assistance." },
-];
+const copy = {
+  en: {
+    productLabel: "Product",
+    enquire: (name: string) => `Enquire about ${name}`,
+    whyEyebrow: "Why PRIMUS",
+    whyTitle: "Software that fits the way you work.",
+    reasons: [
+      { title: "Built for Mauritius", text: "Local statutory requirements such as PAYE, CSG, NSF and PRGF are built in." },
+      { title: "Customizable", text: "Configured around your workflows, users, and the way your business operates." },
+      { title: "Affordable", text: "User-friendly applications at prices that fit real business budgets." },
+      { title: "Local support", text: "A team in Mauritius for implementation, training, and ongoing help." },
+    ],
+    stepsEyebrow: "Implementation",
+    stepsTitle: "From first conversation to go-live, and beyond.",
+    stepLabel: "Step",
+    steps: [
+      { title: "Discovery", text: "We learn how your business works and what you need from the product." },
+      { title: "Setup & configuration", text: "We install and configure the product around your processes and data." },
+      { title: "Training", text: "Your team learns the system with hands-on guidance." },
+      { title: "Ongoing support", text: "We stay with you after go-live with updates and assistance." },
+    ],
+    ctaTitle: "See PRIMUS working for your business.",
+    ctaText: "Tell us about your team and your goals, and we will arrange a demo of the product that fits you best.",
+    demo: "Request a demo",
+    call: "Call +230 57680 610",
+  },
+  fr: {
+    productLabel: "Produit",
+    enquire: (name: string) => `En savoir plus sur ${name}`,
+    whyEyebrow: "Pourquoi PRIMUS",
+    whyTitle: "Des logiciels adaptés à votre façon de travailler.",
+    reasons: [
+      { title: "Conçu pour Maurice", text: "Les obligations légales locales comme la PAYE, la CSG, le NSF et le PRGF sont intégrées." },
+      { title: "Personnalisable", text: "Configuré selon vos processus, vos utilisateurs et le fonctionnement de votre entreprise." },
+      { title: "Abordable", text: "Des applications conviviales à des prix adaptés aux budgets réels des entreprises." },
+      { title: "Support local", text: "Une équipe à Maurice pour la mise en place, la formation et l'assistance au quotidien." },
+    ],
+    stepsEyebrow: "Mise en place",
+    stepsTitle: "Du premier échange à la mise en service, et au-delà.",
+    stepLabel: "Étape",
+    steps: [
+      { title: "Analyse des besoins", text: "Nous étudions le fonctionnement de votre entreprise et ce que vous attendez du produit." },
+      { title: "Installation et paramétrage", text: "Nous installons et configurons le produit selon vos processus et vos données." },
+      { title: "Formation", text: "Votre équipe prend en main le système avec un accompagnement pratique." },
+      { title: "Accompagnement continu", text: "Nous restons à vos côtés après la mise en service, avec mises à jour et assistance." },
+    ],
+    ctaTitle: "Voyez PRIMUS à l'œuvre dans votre entreprise.",
+    ctaText: "Parlez-nous de votre équipe et de vos objectifs : nous organiserons une démonstration du produit le mieux adapté à vos besoins.",
+    demo: "Demander une démo",
+    call: "Appeler le +230 57680 610",
+  },
+};
 
 export default function ProductsPage() {
+  const lang = useLang();
+  const t = copy[lang];
+  const productDetails = getProductDetails(lang);
+  const reasons = t.reasons.map((reason, index) => ({ ...reason, icon: reasonIcons[index] }));
+  const steps = t.steps.map((step, index) => ({ ...step, icon: stepIcons[index] }));
+
   return (
     <main className="relative isolate overflow-x-clip bg-[#0000FF] text-white">
       <TechPageBackground />
@@ -54,7 +104,7 @@ export default function ProductsPage() {
                     <span className={`grid h-14 w-14 place-items-center rounded-2xl bg-gradient-to-br ${product.accent} shadow-[0_18px_45px_rgba(0,0,0,0.3)]`}>
                       <Icon size={28} />
                     </span>
-                    <span className="text-sm font-bold uppercase tracking-[0.3em] text-cyan-200">Product 0{index + 1}</span>
+                    <span className="text-sm font-bold uppercase tracking-[0.3em] text-cyan-200">{t.productLabel} 0{index + 1}</span>
                   </div>
                   <h2 className="mt-6 text-3xl font-extrabold md:text-5xl">{product.name}</h2>
                   <p className="mt-3 text-xl font-semibold text-white/90">{product.tagline}</p>
@@ -71,10 +121,10 @@ export default function ProductsPage() {
 
                   <div className="mt-8 flex flex-wrap gap-4">
                     <Link
-                      href="/contact"
+                      href={localizePath("/contact", lang)}
                       className="inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 font-bold text-[#0000FF] transition hover:-translate-y-0.5 hover:bg-cyan-100"
                     >
-                      Enquire about {product.shortName} <ArrowRight size={18} />
+                      {t.enquire(product.shortName)} <ArrowRight size={18} />
                     </Link>
                   </div>
                 </motion.div>
@@ -88,7 +138,7 @@ export default function ProductsPage() {
                 >
                   <div className={`absolute -inset-6 -z-10 rounded-[3rem] bg-gradient-to-br ${product.accent} opacity-25 blur-3xl`} />
                   <div className="ms-anim" style={{ animationName: "ms-float", animationDuration: "7s", animationDelay: `${index * -2}s` }}>
-                    <ProductMock kind={product.mock} />
+                    <ProductMock kind={product.mock} lang={lang} />
                   </div>
                 </motion.div>
               </article>
@@ -111,8 +161,8 @@ export default function ProductsPage() {
             transition={{ duration: 0.6 }}
             className="mx-auto max-w-3xl text-center"
           >
-            <p className="font-semibold uppercase tracking-[0.28em] text-cyan-300">Why PRIMUS</p>
-            <h2 className="mt-5 text-3xl font-bold md:text-5xl">Software that fits the way you work.</h2>
+            <p className="font-semibold uppercase tracking-[0.28em] text-cyan-300">{t.whyEyebrow}</p>
+            <h2 className="mt-5 text-3xl font-bold md:text-5xl">{t.whyTitle}</h2>
           </motion.div>
 
           <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
@@ -144,8 +194,8 @@ export default function ProductsPage() {
       <section className="relative py-12 md:py-16">
         <div className="container relative z-10 mx-auto px-6">
           <div className="mx-auto max-w-3xl text-center">
-            <p className="font-semibold uppercase tracking-[0.28em] text-cyan-300">Implementation</p>
-            <h2 className="mt-5 text-3xl font-bold md:text-5xl">From first conversation to go-live, and beyond.</h2>
+            <p className="font-semibold uppercase tracking-[0.28em] text-cyan-300">{t.stepsEyebrow}</p>
+            <h2 className="mt-5 text-3xl font-bold md:text-5xl">{t.stepsTitle}</h2>
           </div>
 
           <ol className="relative mt-14 grid gap-8 md:grid-cols-4 md:gap-6">
@@ -164,7 +214,7 @@ export default function ProductsPage() {
                   <span className="relative mx-auto grid h-14 w-14 place-items-center rounded-full border border-cyan-300/40 bg-[#06174d] text-cyan-200 shadow-[0_0_30px_rgba(34,211,238,0.25)]">
                     <Icon size={24} />
                   </span>
-                  <p className="mt-4 text-xs font-bold uppercase tracking-[0.3em] text-cyan-300">Step 0{index + 1}</p>
+                  <p className="mt-4 text-xs font-bold uppercase tracking-[0.3em] text-cyan-300">{t.stepLabel} 0{index + 1}</p>
                   <h3 className="mt-2 text-xl font-bold">{step.title}</h3>
                   <p className="mx-auto mt-2 max-w-xs leading-7 text-white/70">{step.text}</p>
                 </motion.li>
@@ -186,19 +236,19 @@ export default function ProductsPage() {
           >
             <div className="absolute -right-20 -top-20 h-64 w-64 rounded-full bg-cyan-300/20 blur-3xl" />
             <div className="absolute -bottom-24 -left-16 h-64 w-64 rounded-full bg-white/10 blur-3xl" />
-            <h2 className="relative text-3xl font-extrabold md:text-5xl">See PRIMUS working for your business.</h2>
+            <h2 className="relative text-3xl font-extrabold md:text-5xl">{t.ctaTitle}</h2>
             <p className="relative mx-auto mt-5 max-w-2xl text-lg leading-8 text-white/80">
-              Tell us about your team and your goals, and we will arrange a demo of the product that fits you best.
+              {t.ctaText}
             </p>
             <div className="relative mt-8 flex flex-wrap justify-center gap-4">
               <Link
-                href="/contact"
+                href={localizePath("/contact", lang)}
                 className="inline-flex items-center gap-2 rounded-full bg-white px-7 py-3.5 font-bold text-[#0000FF] transition hover:-translate-y-0.5 hover:bg-cyan-100"
               >
-                Request a demo <ArrowRight size={18} />
+                {t.demo} <ArrowRight size={18} />
               </Link>
               <a href="tel:+23057680610" className="inline-flex items-center gap-2 rounded-full border border-white/30 px-7 py-3.5 font-bold transition hover:bg-white/10">
-                Call +230 57680 610
+                {t.call}
               </a>
             </div>
           </motion.div>

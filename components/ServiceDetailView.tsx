@@ -8,16 +8,54 @@ import Footer from "@/components/Footer";
 import Navbar from "@/components/Navbar";
 import DataNetworkBackground from "@/components/DataNetworkBackground";
 import TechPageBackground from "@/components/TechPageBackground";
-import { services } from "@/components/companyProfile";
+import { getCompanyProfile } from "@/components/companyProfile";
+import { localizePath } from "@/components/i18nPaths";
 import { fadeUp } from "@/components/motion";
 import { getService } from "@/components/serviceDetails";
+import { useLang } from "@/components/useLang";
+
+const copy = {
+  en: {
+    allServices: "All services",
+    eyebrow: "Our services",
+    request: "Request this service",
+    exploreFeatures: "Explore features",
+    overview: "Overview",
+    included: "What's included",
+    keyFeatures: "Key features",
+    benefits: "Benefits for your business",
+    idealFor: "Ideal for",
+    interested: (title: string) => `Interested in ${title}?`,
+    ctaText: "Tell us about your business and goals. Our team will get back to you with a solution tailored to your needs and budget.",
+    contact: "Contact us",
+    otherServices: "Explore other services",
+  },
+  fr: {
+    allServices: "Tous les services",
+    eyebrow: "Nos services",
+    request: "Demander ce service",
+    exploreFeatures: "Voir les fonctionnalités",
+    overview: "Présentation",
+    included: "Ce qui est inclus",
+    keyFeatures: "Fonctionnalités clés",
+    benefits: "Les avantages pour votre entreprise",
+    idealFor: "Idéal pour",
+    // Avoids gendered agreement with the service name.
+    interested: () => "Ce service vous intéresse ?",
+    ctaText: "Parlez-nous de votre entreprise et de vos objectifs. Notre équipe vous proposera une solution adaptée à vos besoins et à votre budget.",
+    contact: "Nous contacter",
+    otherServices: "Découvrir nos autres services",
+  },
+};
 
 export default function ServiceDetailView({ slug }: { slug: string }) {
-  const service = getService(slug);
+  const lang = useLang();
+  const t = copy[lang];
+  const service = getService(slug, lang);
   if (!service) return null;
 
   const Icon = service.icon;
-  const otherServices = services.filter((item) => item.slug !== slug);
+  const otherServices = getCompanyProfile(lang).services.filter((item) => item.slug !== slug);
 
   return (
     <main className="relative isolate overflow-x-clip bg-[#0000FF] text-white">
@@ -30,30 +68,30 @@ export default function ServiceDetailView({ slug }: { slug: string }) {
         <div className="container relative z-10 mx-auto px-6">
           <motion.div initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.5 }}>
             <Link
-              href="/services"
+              href={localizePath("/services", lang)}
               className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/8 px-4 py-2 text-sm font-semibold text-white/85 backdrop-blur transition hover:bg-white/15 hover:text-white"
             >
-              <ArrowLeft size={16} /> All services
+              <ArrowLeft size={16} /> {t.allServices}
             </Link>
           </motion.div>
 
           <div className="mt-10 grid items-center gap-10 lg:grid-cols-[1.2fr_0.8fr]">
             <motion.div initial="hidden" animate="show" variants={fadeUp}>
-              <p className="font-semibold uppercase tracking-[0.28em] text-cyan-300">Our services</p>
+              <p className="font-semibold uppercase tracking-[0.28em] text-cyan-300">{t.eyebrow}</p>
               <h1 className="mt-5 text-4xl font-bold leading-tight md:text-6xl">{service.title}</h1>
               <p className="mt-6 max-w-2xl text-xl leading-8 text-white/80">{service.headline}</p>
               <div className="mt-8 flex flex-wrap gap-4">
                 <Link
-                  href="/contact"
+                  href={localizePath("/contact", lang)}
                   className="inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 font-semibold text-[#0000FF] shadow-[0_18px_45px_rgba(0,0,0,0.25)] transition hover:-translate-y-0.5 hover:bg-cyan-100"
                 >
-                  Request this service <ArrowRight size={18} />
+                  {t.request} <ArrowRight size={18} />
                 </Link>
                 <a
                   href="#features"
                   className="inline-flex items-center gap-2 rounded-full border border-white/25 px-6 py-3 font-semibold text-white transition hover:bg-white/10"
                 >
-                  Explore features
+                  {t.exploreFeatures}
                 </a>
               </div>
             </motion.div>
@@ -98,7 +136,7 @@ export default function ServiceDetailView({ slug }: { slug: string }) {
             variants={fadeUp}
             className="mx-auto max-w-4xl rounded-[2rem] border border-white/12 bg-white/8 p-8 shadow-[0_26px_80px_rgba(0,0,0,0.24)] backdrop-blur-xl md:p-12"
           >
-            <h2 className="text-3xl font-bold md:text-4xl">Overview</h2>
+            <h2 className="text-3xl font-bold md:text-4xl">{t.overview}</h2>
             {service.overview.map((paragraph) => (
               <p key={paragraph} className="mt-5 text-lg leading-8 text-white/78">
                 {paragraph}
@@ -113,8 +151,8 @@ export default function ServiceDetailView({ slug }: { slug: string }) {
         <DataNetworkBackground variant="light" className="opacity-80" />
         <div className="container relative z-10 mx-auto px-6">
           <motion.div initial="hidden" whileInView="show" viewport={{ once: true }} variants={fadeUp} className="mx-auto max-w-3xl text-center">
-            <p className="font-semibold uppercase tracking-[0.28em] text-cyan-300">What&apos;s included</p>
-            <h2 className="mt-5 text-3xl font-bold md:text-5xl">Key features</h2>
+            <p className="font-semibold uppercase tracking-[0.28em] text-cyan-300">{t.included}</p>
+            <h2 className="mt-5 text-3xl font-bold md:text-5xl">{t.keyFeatures}</h2>
           </motion.div>
 
           <div className="mt-10 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
@@ -149,7 +187,7 @@ export default function ServiceDetailView({ slug }: { slug: string }) {
             viewport={{ once: true }}
             className="rounded-[2rem] border border-white/12 bg-white/8 p-8 backdrop-blur-xl"
           >
-            <h2 className="text-2xl font-bold md:text-3xl">Benefits for your business</h2>
+            <h2 className="text-2xl font-bold md:text-3xl">{t.benefits}</h2>
             <ul className="mt-6 space-y-4">
               {service.benefits.map((benefit) => (
                 <li key={benefit} className="flex items-start gap-3 leading-7 text-white/85">
@@ -166,7 +204,7 @@ export default function ServiceDetailView({ slug }: { slug: string }) {
             viewport={{ once: true }}
             className="rounded-[2rem] border border-white/12 bg-white/8 p-8 backdrop-blur-xl"
           >
-            <h2 className="text-2xl font-bold md:text-3xl">Ideal for</h2>
+            <h2 className="text-2xl font-bold md:text-3xl">{t.idealFor}</h2>
             <ul className="mt-6 space-y-4">
               {service.idealFor.map((item) => (
                 <li key={item} className="flex items-start gap-3 leading-7 text-white/85">
@@ -189,15 +227,15 @@ export default function ServiceDetailView({ slug }: { slug: string }) {
             variants={fadeUp}
             className="mx-auto max-w-4xl rounded-[2rem] border border-white/15 bg-gradient-to-br from-white/15 to-white/5 p-10 text-center shadow-[0_30px_90px_rgba(0,0,0,0.25)] backdrop-blur-xl"
           >
-            <h2 className="text-3xl font-bold md:text-4xl">Interested in {service.title}?</h2>
+            <h2 className="text-3xl font-bold md:text-4xl">{t.interested(service.title)}</h2>
             <p className="mx-auto mt-4 max-w-2xl text-lg leading-8 text-white/78">
-              Tell us about your business and goals. Our team will get back to you with a solution tailored to your needs and budget.
+              {t.ctaText}
             </p>
             <Link
-              href="/contact"
+              href={localizePath("/contact", lang)}
               className="mt-8 inline-flex items-center gap-2 rounded-full bg-white px-7 py-3 font-semibold text-[#0000FF] transition hover:-translate-y-0.5 hover:bg-cyan-100"
             >
-              Contact us <ArrowRight size={18} />
+              {t.contact} <ArrowRight size={18} />
             </Link>
           </motion.div>
         </div>
@@ -206,14 +244,14 @@ export default function ServiceDetailView({ slug }: { slug: string }) {
       {/* Other services */}
       <section className="relative pb-16 pt-6">
         <div className="container relative z-10 mx-auto px-6">
-          <h2 className="text-center text-2xl font-bold md:text-3xl">Explore other services</h2>
+          <h2 className="text-center text-2xl font-bold md:text-3xl">{t.otherServices}</h2>
           <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {otherServices.map((item) => {
               const OtherIcon = item.icon;
               return (
                 <Link
                   key={item.slug}
-                  href={`/services/${item.slug}`}
+                  href={localizePath(`/services/${item.slug}`, lang)}
                   className="group flex items-center gap-3 rounded-2xl border border-white/12 bg-white/8 p-4 backdrop-blur transition hover:-translate-y-1 hover:bg-white/15"
                 >
                   <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-brand-blue to-button-blue">

@@ -76,3 +76,55 @@ export const productDetails: ProductDetail[] = [
     mock: "stock",
   },
 ];
+
+// French versions. Same order, ids, icons and accents as the English data above.
+const productTextFr: Pick<ProductDetail, "tagline" | "description" | "features" | "highlights">[] = [
+  {
+    tagline: "La RH et la paie, automatisées pour Maurice.",
+    description:
+      "Un système complet de RH et de paie qui gère les calculs réglementaires, les bulletins de paie, les congés, les présences et les dossiers du personnel, pour que votre équipe RH passe moins de temps sur l'administratif et plus de temps avec les collaborateurs.",
+    features: [
+      "Paie avec calcul automatique de la PAYE, de la CSG, du NSF et du PRGF",
+      "Bulletins de paie et ordres de virement bancaire personnalisables",
+      "Congés, notes de frais et heures supplémentaires avec validation à plusieurs niveaux",
+      "Temps et présences avec intégration des pointeuses biométriques",
+      "Portail libre-service pour les bulletins de paie et les demandes des employés",
+      "Tableaux de bord, rapports réglementaires et journaux d'audit",
+    ],
+    highlights: ["Paie", "Congés et frais", "Libre-service", "Rapports légaux"],
+  },
+  {
+    tagline: "Un point de vente rapide et flexible pour chaque magasin.",
+    description:
+      "Un système de point de vente simple et hautement personnalisable pour les petites et moyennes entreprises, du magasin unique au réseau de plusieurs points de vente.",
+    features: [
+      "Un encaissement rapide et intuitif qui fait avancer les files d'attente",
+      "Gestion d'un ou de plusieurs magasins",
+      "Stock mis à jour automatiquement à chaque vente",
+      "Fiches clients et historique d'achats",
+      "Factures et reçus professionnels",
+      "Rapports de ventes quotidiens, hebdomadaires et mensuels",
+    ],
+    highlights: ["Encaissement", "Multi-magasins", "Clients", "Rapports de ventes"],
+  },
+  {
+    tagline: "Sachez exactement ce que vous avez, et où.",
+    description:
+      "Une gestion du stock et de l'inventaire qui vous donne une vue en temps réel des niveaux de stock, des mouvements, des achats et de la valorisation, pour mieux acheter et éviter les ruptures.",
+    features: [
+      "Niveaux de stock en temps réel sur tous vos sites",
+      "Mouvements et transferts de stock",
+      "Achats et fiches fournisseurs",
+      "Valorisation du stock",
+      "Des rapports de stock clairs pour mieux décider",
+    ],
+    highlights: ["Niveaux de stock", "Mouvements", "Achats", "Valorisation"],
+  },
+];
+
+export const productDetailsFr: ProductDetail[] = productDetails.map((product, index) => ({ ...product, ...productTextFr[index] }));
+
+/** The PRIMUS product list in the given language. */
+export function getProductDetails(lang: "en" | "fr"): ProductDetail[] {
+  return lang === "fr" ? productDetailsFr : productDetails;
+}

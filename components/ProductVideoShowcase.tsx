@@ -3,20 +3,55 @@
 import { useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { CalendarCheck, Clock3, FileSpreadsheet, Play, Users, Video } from "lucide-react";
+import { useLang } from "@/components/useLang";
 
 const VIDEO_ID = "-QlOucHgUFA";
-const VIDEO_TITLE = "PRIMUS HRMS Promo Video";
+const highlightIcons = [FileSpreadsheet, Users, CalendarCheck, Clock3];
 
-const highlights = [
-  { icon: FileSpreadsheet, label: "Automated payroll", text: "PAYE, CSG & NSF handled for you" },
-  { icon: Users, label: "Employee management", text: "All staff records in one place" },
-  { icon: CalendarCheck, label: "Leave tracking", text: "Requests, balances & approvals" },
-  { icon: Clock3, label: "Time & attendance", text: "Including biometric devices" },
-];
+const copy = {
+  en: {
+    videoTitle: "PRIMUS HRMS Promo Video",
+    badge: "Product video",
+    titleBefore: "See",
+    titleAfter: "in action",
+    intro: "Watch how our PRIMUS HRMS & Payroll software automates payroll and simplifies HR management for businesses in Mauritius.",
+    playLabel: "Play video:",
+    watch: "Watch the demo",
+    caption: "PRIMUS HRMS Promo",
+    clickToPlay: "Click to play",
+    highlights: [
+      { label: "Automated payroll", text: "PAYE, CSG & NSF handled for you" },
+      { label: "Employee management", text: "All staff records in one place" },
+      { label: "Leave tracking", text: "Requests, balances & approvals" },
+      { label: "Time & attendance", text: "Including biometric devices" },
+    ],
+  },
+  fr: {
+    videoTitle: "Vidéo de présentation PRIMUS HRMS",
+    badge: "Vidéo produit",
+    titleBefore: "Découvrez",
+    titleAfter: "en action",
+    intro: "Découvrez comment notre logiciel PRIMUS HRMS & Paie automatise la paie et simplifie la gestion RH des entreprises à Maurice.",
+    playLabel: "Lire la vidéo :",
+    watch: "Voir la démo",
+    caption: "Présentation PRIMUS HRMS",
+    clickToPlay: "Cliquez pour lire",
+    highlights: [
+      { label: "Paie automatisée", text: "PAYE, CSG et NSF gérés pour vous" },
+      { label: "Gestion du personnel", text: "Tous les dossiers des employés au même endroit" },
+      { label: "Suivi des congés", text: "Demandes, soldes et validations" },
+      { label: "Temps et présences", text: "Y compris les pointeuses biométriques" },
+    ],
+  },
+};
 
 export default function ProductVideoShowcase() {
   const [playing, setPlaying] = useState(false);
   const reduceMotion = useReducedMotion();
+  const lang = useLang();
+  const t = copy[lang];
+  const VIDEO_TITLE = t.videoTitle;
+  const highlights = t.highlights.map((item, index) => ({ ...item, icon: highlightIcons[index] }));
 
   return (
     <section className="relative overflow-hidden py-14 text-white [perspective:2200px] md:py-20">
@@ -31,13 +66,13 @@ export default function ProductVideoShowcase() {
           className="mx-auto max-w-3xl text-center"
         >
           <span className="inline-flex items-center gap-2 rounded-full border border-red-400/40 bg-red-500/15 px-4 py-1.5 text-sm font-semibold text-red-100">
-            <Video size={16} className="text-red-400" /> Product video
+            <Video size={16} className="text-red-400" /> {t.badge}
           </span>
           <h2 className="mt-5 text-3xl font-bold md:text-5xl">
-            See <span className="bg-gradient-to-r from-cyan-200 to-white bg-clip-text text-transparent">PRIMUS</span> in action
+            {t.titleBefore} <span className="bg-gradient-to-r from-cyan-200 to-white bg-clip-text text-transparent">PRIMUS</span> {t.titleAfter}
           </h2>
           <p className="mt-6 text-lg leading-8 text-white/75">
-            Watch how our PRIMUS HRMS &amp; Payroll software automates payroll and simplifies HR management for businesses in Mauritius.
+            {t.intro}
           </p>
         </motion.div>
 
@@ -81,7 +116,7 @@ export default function ProductVideoShowcase() {
                 <button
                   type="button"
                   onClick={() => setPlaying(true)}
-                  aria-label={`Play video: ${VIDEO_TITLE}`}
+                  aria-label={`${t.playLabel} ${VIDEO_TITLE}`}
                   className="group absolute inset-0 h-full w-full cursor-pointer outline-none focus-visible:ring-4 focus-visible:ring-inset focus-visible:ring-cyan-300"
                 >
                   {/* eslint-disable-next-line @next/next/no-img-element -- remote YouTube thumbnail, no optimization needed */}
@@ -112,10 +147,10 @@ export default function ProductVideoShowcase() {
 
                   <span className="absolute bottom-5 left-5 right-5 flex items-end justify-between gap-4 text-left md:bottom-7 md:left-7 md:right-7">
                     <span>
-                      <span className="block text-xs font-semibold uppercase tracking-[0.3em] text-cyan-200">Watch the demo</span>
-                      <span className="mt-1 block text-lg font-bold md:text-2xl">PRIMUS HRMS Promo</span>
+                      <span className="block text-xs font-semibold uppercase tracking-[0.3em] text-cyan-200">{t.watch}</span>
+                      <span className="mt-1 block text-lg font-bold md:text-2xl">{t.caption}</span>
                     </span>
-                    <span className="hidden rounded-full bg-black/40 px-3 py-1 text-sm font-semibold backdrop-blur sm:inline-block">Click to play</span>
+                    <span className="hidden rounded-full bg-black/40 px-3 py-1 text-sm font-semibold backdrop-blur sm:inline-block">{t.clickToPlay}</span>
                   </span>
                 </button>
               )}

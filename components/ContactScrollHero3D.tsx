@@ -4,8 +4,40 @@ import { motion, useScroll, useTransform } from "framer-motion";
 import { Mail, MapPin, Phone, Send } from "lucide-react";
 import { useRef } from "react";
 import DataNetworkBackground from "@/components/DataNetworkBackground";
+import { useLang } from "@/components/useLang";
 
-const orbitLabels = ["Mail", "Call", "Meet", "Plan"];
+const copy = {
+  en: {
+    orbitLabels: ["Mail", "Call", "Meet", "Plan"],
+    eyebrow: "Contact Macro Solution",
+    title: "Let's talk about your next project.",
+    intro:
+      "Tell us what you need to improve, automate, connect, or secure. Macro Solution helps businesses in Mauritius turn operational challenges into practical software and IT solutions.",
+    call: "Call",
+    directTitle: "Direct Connection",
+    directText: "Start the discussion, explain the workflow challenge, and map the next best solution.",
+    mailTitle: "Mail Brief",
+    mailText: "Send your needs, expected outcome, and business priorities in one clear brief.",
+    localTitle: "Local Presence",
+    localText: "A nearby technology partner for practical collaboration and long-term support.",
+    connect: "Connect with us",
+  },
+  fr: {
+    orbitLabels: ["E-mail", "Appel", "Rencontre", "Plan"],
+    eyebrow: "Contacter Macro Solution",
+    title: "Parlons de votre prochain projet.",
+    intro:
+      "Dites-nous ce que vous souhaitez améliorer, automatiser, connecter ou sécuriser. Macro Solution aide les entreprises à Maurice à transformer leurs défis opérationnels en solutions logicielles et informatiques concrètes.",
+    call: "Appel",
+    directTitle: "Contact direct",
+    directText: "Lancez la discussion, exposez votre problématique et définissons ensemble la meilleure solution.",
+    mailTitle: "Brief par e-mail",
+    mailText: "Envoyez vos besoins, les résultats attendus et vos priorités dans un brief clair.",
+    localTitle: "Présence locale",
+    localText: "Un partenaire technologique proche de vous, pour une collaboration concrète et un support durable.",
+    connect: "Contactez-nous",
+  },
+};
 const techStreams = [
   { className: "left-[6%] top-[20%] w-48 rotate-12", delay: 0 },
   { className: "right-[10%] top-[26%] w-56 -rotate-6", delay: 0.8 },
@@ -21,6 +53,8 @@ const glowDots = [
 ];
 
 export default function ContactScrollHero3D() {
+  const lang = useLang();
+  const t = copy[lang];
   const sectionRef = useRef<HTMLElement>(null);
   const { scrollYProgress } = useScroll({
     target: sectionRef,
@@ -84,12 +118,12 @@ export default function ContactScrollHero3D() {
 
         <div className="container relative z-10 mx-auto grid min-h-[620px] items-center gap-12 px-6 lg:grid-cols-[0.9fr_1.1fr]">
           <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8 }}>
-            <p className="font-semibold uppercase tracking-[0.28em] text-cyan-100">Contact Macro Solution</p>
+            <p className="font-semibold uppercase tracking-[0.28em] text-cyan-100">{t.eyebrow}</p>
             <h1 className="mt-6 text-3xl font-bold leading-[1.08] md:text-5xl lg:text-6xl">
-              Let&apos;s talk about your next project.
+              {t.title}
             </h1>
             <p className="mt-7 max-w-2xl border border-white/14 bg-white/10 p-5 text-base font-medium leading-8 text-white/88 shadow-[0_18px_45px_rgba(0,0,0,0.16)] backdrop-blur md:text-lg [clip-path:polygon(0_0,100%_0,96%_100%,0_100%,4%_50%)]">
-              Tell us what you need to improve, automate, connect, or secure. Macro Solution helps businesses in Mauritius turn operational challenges into practical software and IT solutions.
+              {t.intro}
             </p>
           </motion.div>
 
@@ -106,15 +140,15 @@ export default function ContactScrollHero3D() {
                 <div>
                   <div className="flex items-center justify-between text-cyan-100">
                     <Phone size={20} />
-                    <span className="text-xs font-semibold uppercase tracking-[0.28em]">Call</span>
+                    <span className="text-xs font-semibold uppercase tracking-[0.28em]">{t.call}</span>
                   </div>
-                  <h3 className="mt-6 text-2xl font-bold">Direct Connection</h3>
+                  <h3 className="mt-6 text-2xl font-bold">{t.directTitle}</h3>
                   <p className="mt-4 text-sm leading-7 text-white/78">
-                    Start the discussion, explain the workflow challenge, and map the next best solution.
+                    {t.directText}
                   </p>
                 </div>
                 <div className="space-y-3">
-                  {orbitLabels.map((item, index) => (
+                  {t.orbitLabels.map((item, index) => (
                     <motion.div
                       key={item}
                       animate={{ y: index % 2 === 0 ? [0, -4, 0] : [0, 4, 0] }}
@@ -134,8 +168,8 @@ export default function ContactScrollHero3D() {
               className="absolute bottom-0 left-0 w-[48%] rounded-[1.5rem] border border-white/12 bg-[linear-gradient(135deg,rgba(11,94,215,0.9),rgba(77,159,255,0.82))] p-4 shadow-[0_26px_80px_rgba(11,94,215,0.24)]"
             >
               <Mail className="text-white" />
-              <h3 className="mt-3 text-lg font-bold">Mail Brief</h3>
-              <p className="mt-2 text-sm leading-5 text-white/85">Send your needs, expected outcome, and business priorities in one clear brief.</p>
+              <h3 className="mt-3 text-lg font-bold">{t.mailTitle}</h3>
+              <p className="mt-2 text-sm leading-5 text-white/85">{t.mailText}</p>
             </motion.div>
 
             <motion.div
@@ -144,8 +178,8 @@ export default function ContactScrollHero3D() {
               className="absolute bottom-0 right-0 w-[48%] rounded-[1.5rem] border border-white/12 bg-[linear-gradient(135deg,rgba(124,58,237,0.88),rgba(11,94,215,0.76))] p-4 shadow-[0_26px_80px_rgba(0,0,0,0.22)]"
             >
               <MapPin className="text-white" />
-              <h3 className="mt-3 text-lg font-bold">Local Presence</h3>
-              <p className="mt-2 text-sm leading-5 text-white/85">A nearby technology partner for practical collaboration and long-term support.</p>
+              <h3 className="mt-3 text-lg font-bold">{t.localTitle}</h3>
+              <p className="mt-2 text-sm leading-5 text-white/85">{t.localText}</p>
             </motion.div>
 
             <motion.div
@@ -153,7 +187,7 @@ export default function ContactScrollHero3D() {
               transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
               className="absolute right-0 top-0 hidden items-center gap-2 rounded-full border border-white/18 bg-white/10 px-5 py-3 text-sm font-semibold text-cyan-100 shadow-[0_18px_60px_rgba(255,255,255,0.12)] backdrop-blur-md xl:inline-flex"
             >
-              Connect with us
+              {t.connect}
               <Send size={16} />
             </motion.div>
           </div>

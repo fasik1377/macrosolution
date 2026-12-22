@@ -5,28 +5,49 @@ import Image from "next/image";
 import { motion } from "framer-motion";
 import { Globe2, Mail, MapPin, Phone } from "lucide-react";
 import HomeTechBackground from "@/components/HomeTechBackground";
-import { company } from "@/components/companyProfile";
+import { getCompanyProfile } from "@/components/companyProfile";
+import { localizePath } from "@/components/i18nPaths";
+import { useLang } from "@/components/useLang";
 
-const navLinks = [
-  { label: "Home", href: "/" },
-  { label: "About", href: "/about" },
-  { label: "Services", href: "/services" },
-  { label: "Products", href: "/products" },
-  { label: "Contact", href: "/contact" },
-];
+const navPaths = ["/", "/about", "/services", "/products", "/contact"];
 
-const contactItems = [
-  { icon: Mail, label: "info@macrosolution.mu", href: "mailto:info@macrosolution.mu" },
-  { icon: Phone, label: "+230 57680 610 / +230 5763 2872", href: "tel:+23057680610" },
-  { icon: Globe2, label: "www.macrosolution.mu", href: "https://www.macrosolution.mu" },
-  { icon: MapPin, label: company.address, href: company.mapUrl },
-];
+const copy = {
+  en: {
+    nav: ["Home", "About", "Services", "Products", "Contact"],
+    eyebrow: "User Friendly Applications at Affordable Prices",
+    partner: "Your Technology Partner in Mauritius",
+    primusAlt: "PRIMUS secondary logo",
+    navLabel: "Footer navigation",
+    blackRiver: "Custom software development in Black River",
+    copyright: "Copyright 2026 Macro Solution. All rights reserved.",
+  },
+  fr: {
+    nav: ["Accueil", "À propos", "Services", "Produits", "Contact"],
+    eyebrow: "Des applications conviviales à des prix abordables",
+    partner: "Votre partenaire technologique à Maurice",
+    primusAlt: "Logo secondaire PRIMUS",
+    navLabel: "Navigation du pied de page",
+    blackRiver: "Développement de logiciels sur mesure à Rivière Noire",
+    copyright: "Copyright 2026 Macro Solution. Tous droits réservés.",
+  },
+};
 
 type FooterProps = {
   background?: boolean;
 };
 
 export default function Footer({ background = true }: FooterProps) {
+  const lang = useLang();
+  const t = copy[lang];
+  const { company } = getCompanyProfile(lang);
+  const navLinks = navPaths.map((path, index) => ({ label: t.nav[index], href: localizePath(path, lang) }));
+  const contactItems = [
+    { icon: Mail, label: "info@macrosolution.mu", href: "mailto:info@macrosolution.mu" },
+    { icon: Phone, label: "+230 57680 610 / +230 5763 2872", href: "tel:+23057680610" },
+    { icon: Globe2, label: "www.macrosolution.mu", href: "https://www.macrosolution.mu" },
+    { icon: MapPin, label: company.address, href: company.mapUrl },
+  ];
+
   return (
     <footer
       className={`relative -mt-px overflow-hidden text-white ${
@@ -41,20 +62,20 @@ export default function Footer({ background = true }: FooterProps) {
         <div className="flex flex-col gap-7 border-b border-white/14 pb-8 lg:flex-row lg:items-end lg:justify-between">
           <div>
             <p className="text-xs font-semibold uppercase tracking-[0.28em] text-cyan-100">
-              User Friendly Applications at Affordable Prices
+              {t.eyebrow}
             </p>
             <h2 className="mt-3 text-3xl font-bold uppercase leading-none text-white md:text-5xl">
               Macro Solution Ltd
             </h2>
             <p className="mt-3 text-sm font-semibold uppercase tracking-[0.2em] text-white/72 md:text-lg">
-              Your Technology Partner in Mauritius
+              {t.partner}
             </p>
           </div>
 
           <div className="inline-flex w-fit border border-white/14 bg-white/8 p-3 backdrop-blur-sm">
             <Image
               src="/primus-logo.png"
-              alt="PRIMUS secondary logo"
+              alt={t.primusAlt}
               width={150}
               height={60}
               className="h-auto w-28 object-contain md:w-32"
@@ -85,7 +106,7 @@ export default function Footer({ background = true }: FooterProps) {
             })}
           </div>
 
-          <nav aria-label="Footer navigation" className="flex flex-wrap items-center gap-x-6 gap-y-3 xl:flex-nowrap">
+          <nav aria-label={t.navLabel} className="flex flex-wrap items-center gap-x-6 gap-y-3 xl:flex-nowrap">
             {navLinks.map((item) => (
               <Link
                 key={item.href}
@@ -99,11 +120,11 @@ export default function Footer({ background = true }: FooterProps) {
         </div>
 
         <p className="pt-6 text-center text-sm text-white/68">
-          <Link href="/custom-software-development-black-river" className="transition hover:text-cyan-100">
-            Custom software development in Black River
+          <Link href={localizePath("/custom-software-development-black-river", lang)} className="transition hover:text-cyan-100">
+            {t.blackRiver}
           </Link>
           <span aria-hidden="true" className="mx-2">&middot;</span>
-          Copyright 2026 Macro Solution. All rights reserved.
+          {t.copyright}
         </p>
       </div>
     </footer>

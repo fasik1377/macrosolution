@@ -85,13 +85,41 @@ const sendEmail = (email: MailtrapEmail) =>
 
 // The inquiry itself reaches the company through Web3Forms (see app/contact/page.tsx); this route
 // only sends the visitor a copy of their message as a confirmation.
-async function sendConfirmationEmail(data: ContactPayload) {
+type Lang = "en" | "fr";
+
+const confirmationCopy = {
+  en: {
+    labels: { name: "Name", company: "Company", email: "Email", solution: "Solution", message: "Message" },
+    generalInquiry: "General Inquiry",
+    subject: "We have received your message - Macro Solution",
+    hello: "Hello",
+    thanks: "Thank you for contacting Macro Solution.",
+    sent: "Your message has been sent to our team at",
+    wait: "Please wait patiently for our response - we will get back to you as soon as possible.",
+    copy: "Here is a copy of your message:",
+    regards: "Best regards,",
+  },
+  fr: {
+    labels: { name: "Nom", company: "Entreprise", email: "E-mail", solution: "Solution", message: "Message" },
+    generalInquiry: "Demande générale",
+    subject: "Nous avons bien reçu votre message - Macro Solution",
+    hello: "Bonjour",
+    thanks: "Merci d'avoir contacté Macro Solution.",
+    sent: "Votre message a été transmis à notre équipe à l'adresse",
+    wait: "Nous vous répondrons dans les meilleurs délais.",
+    copy: "Voici une copie de votre message :",
+    regards: "Cordialement,",
+  },
+};
+
+async function sendConfirmationEmail(data: ContactPayload, lang: Lang = "en") {
+  const t = confirmationCopy[lang];
   const rows: [string, string][] = [
-    ["Name", data.name],
-    ["Company", data.company || "-"],
-    ["Email", data.email],
-    ["Solution", data.solution || "General Inquiry"],
-    ["Message", data.message],
+    [t.labels.name, data.name],
+    [t.labels.company, data.company || "-"],
+    [t.labels.email, data.email],
+    [t.labels.solution, data.solution || t.generalInquiry],
+    [t.labels.message, data.message],
   ];
 
   const rowsText = rows.map(([label, value]) => `${label}: ${value}`).join("\n\n");
@@ -109,15 +137,15 @@ ${rows
     from: { email: CONTACT_FROM_EMAIL, name: "Macro Solution" },
     to: [{ email: data.email, name: data.name }],
     reply_to: { email: CONTACT_TO_EMAIL, name: "Macro Solution" },
-    subject: "We have received your message - Macro Solution",
-    text: `Hello ${data.name},\n\nThank you for contacting Macro Solution. Your message has been sent to our team at ${CONTACT_TO_EMAIL}.\n\nPlease wait patiently for our response - we will get back to you as soon as possible.\n\nHere is a copy of your message:\n\n${rowsText}\n\nBest regards,\nMacro Solution\n${CONTACT_TO_EMAIL}`,
+    subject: t.subject,
+    text: `${t.hello} ${data.name},\n\n${t.thanks} ${t.sent} ${CONTACT_TO_EMAIL}.\n\n${t.wait}\n\n${t.copy}\n\n${rowsText}\n\n${t.regards}\nMacro Solution\n${CONTACT_TO_EMAIL}`,
     html: `<div style="font-family:Arial,sans-serif;font-size:14px;color:#222">
-<p>Hello ${escapeHtml(data.name)},</p>
-<p>Thank you for contacting Macro Solution. <strong>Your message has been sent to our team at ${CONTACT_TO_EMAIL}.</strong></p>
-<p>Please wait patiently for our response - we will get back to you as soon as possible.</p>
-<p>Here is a copy of your message:</p>
+<p>${t.hello} ${escapeHtml(data.name)},</p>
+<p>${escapeHtml(t.thanks)} <strong>${escapeHtml(t.sent)} ${CONTACT_TO_EMAIL}.</strong></p>
+<p>${escapeHtml(t.wait)}</p>
+<p>${escapeHtml(t.copy)}</p>
 ${rowsHtml}
-<p>Best regards,<br>Macro Solution<br><a href="mailto:${CONTACT_TO_EMAIL}">${CONTACT_TO_EMAIL}</a></p>
+<p>${escapeHtml(t.regards)}<br>Macro Solution<br><a href="mailto:${CONTACT_TO_EMAIL}">${CONTACT_TO_EMAIL}</a></p>
 </div>`,
     category: "Contact Form Confirmation",
   });
@@ -150,7 +178,10 @@ export async function POST(request: NextRequest) {
       throw new Error("Email is not configured: set MAILTRAP_API_TOKEN or SMTP_HOST/SMTP_USER/SMTP_PASS (see .env.example)");
     }
 
-    await sendConfirmationEmail(data);
+    // Language of the confirmation email; anything other than "fr" falls back to English.
+    const lang: Lang = body.lang === "fr" ? "fr" : "en";
+
+    await sendConfirmationEmail(data, lang);
 
     return NextResponse.json({ success: true, message: "Confirmation email sent" });
   } catch (error) {

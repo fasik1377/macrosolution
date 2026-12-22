@@ -9,8 +9,10 @@ import Footer from "@/components/Footer";
 import Navbar from "@/components/Navbar";
 import DataNetworkBackground from "@/components/DataNetworkBackground";
 import TechPageBackground from "@/components/TechPageBackground";
-import { services } from "@/components/companyProfile";
+import { getCompanyProfile } from "@/components/companyProfile";
+import { localizePath } from "@/components/i18nPaths";
 import { fadeUp } from "@/components/motion";
+import { useLang } from "@/components/useLang";
 
 const ServicesScrollHero3D = dynamic(() => import("@/components/ServicesScrollHero3D"), {
   ssr: false,
@@ -19,20 +21,70 @@ const ServicesScrollHero3D = dynamic(() => import("@/components/ServicesScrollHe
 
 const MotionLink = motion.create(Link);
 
-const approach = [
-  "Discovery sessions that clarify your business vision, workflows, users, and technical priorities.",
-  "Solution choices that stay practical for budget, performance, security, and supportability.",
-  "Implementation, training, and support focused on adoption, not just feature delivery.",
-];
+const deliveryLayerIcons = [Radar, Layers3, Cpu, Workflow];
 
-const deliveryLayers = [
-  { title: "Strategy", icon: Radar, text: "We align technology decisions with business direction and operational reality." },
-  { title: "System Design", icon: Layers3, text: "Architecture, integrations, and scalable product thinking come together early." },
-  { title: "Execution", icon: Cpu, text: "Implementation moves with quality controls, testing rhythm, and delivery focus." },
-  { title: "Optimization", icon: Workflow, text: "Launch is only the beginning - we refine for adoption, speed, and resilience." },
-];
+const copy = {
+  en: {
+    capabilitiesEyebrow: "Core capabilities",
+    capabilitiesTitle: "A broader delivery team for your business systems",
+    capabilitiesText:
+      "From packaged software to custom builds, we design, create, and implement solutions that are easier to operate, easier to support, and more aligned with how your team works.",
+    learnMoreAria: (title: string) => `Learn more about ${title}`,
+    learnMore: "Learn more",
+    howEyebrow: "How we work",
+    howTitle: "Delivery with clarity, control, and room to scale.",
+    howText:
+      "We keep you informed at every step, from the first discovery session to training and support after go-live, so you always know where your project stands.",
+    approach: [
+      "Discovery sessions that clarify your business vision, workflows, users, and technical priorities.",
+      "Solution choices that stay practical for budget, performance, security, and supportability.",
+      "Implementation, training, and support focused on adoption, not just feature delivery.",
+    ],
+    processEyebrow: "Our Process",
+    processTitle: "Four steps from first idea to a system your team uses every day.",
+    deliveryLayers: [
+      { title: "Strategy", text: "We align technology decisions with business direction and operational reality." },
+      { title: "System Design", text: "Architecture, integrations, and scalable product thinking come together early." },
+      { title: "Execution", text: "Implementation moves with quality controls, testing rhythm, and delivery focus." },
+      { title: "Optimization", text: "Launch is only the beginning - we refine for adoption, speed, and resilience." },
+    ],
+    next: "Next",
+  },
+  fr: {
+    capabilitiesEyebrow: "Nos compétences clés",
+    capabilitiesTitle: "Une équipe complète au service de vos systèmes de gestion",
+    capabilitiesText:
+      "Des logiciels standards aux développements sur mesure, nous concevons, créons et mettons en œuvre des solutions plus simples à exploiter, plus faciles à maintenir et mieux adaptées à la façon de travailler de vos équipes.",
+    learnMoreAria: (title: string) => `En savoir plus sur ${title}`,
+    learnMore: "En savoir plus",
+    howEyebrow: "Notre méthode",
+    howTitle: "Une réalisation claire, maîtrisée et évolutive.",
+    howText:
+      "Nous vous tenons informé à chaque étape, de la première séance de découverte à la formation et au support après la mise en service, pour que vous sachiez toujours où en est votre projet.",
+    approach: [
+      "Des séances de découverte pour clarifier votre vision, vos processus, vos utilisateurs et vos priorités techniques.",
+      "Des choix de solutions réalistes en termes de budget, de performance, de sécurité et de maintenance.",
+      "Une mise en œuvre, une formation et un support axés sur l'adoption, et pas seulement sur les fonctionnalités.",
+    ],
+    processEyebrow: "Notre processus",
+    processTitle: "Quatre étapes, de la première idée à un système que votre équipe utilise au quotidien.",
+    deliveryLayers: [
+      { title: "Stratégie", text: "Nous alignons les choix technologiques sur l'orientation de votre entreprise et votre réalité opérationnelle." },
+      { title: "Conception", text: "Architecture, intégrations et vision produit évolutive sont pensées dès le départ." },
+      { title: "Réalisation", text: "La mise en œuvre s'appuie sur des contrôles qualité, des tests réguliers et un suivi rigoureux." },
+      { title: "Optimisation", text: "La mise en service n'est qu'un début : nous ajustons pour l'adoption, la rapidité et la fiabilité." },
+    ],
+    next: "Suite",
+  },
+};
 
 export default function ServicesPage() {
+  const lang = useLang();
+  const t = copy[lang];
+  const { services } = getCompanyProfile(lang);
+  const approach = t.approach;
+  const deliveryLayers = t.deliveryLayers.map((layer, index) => ({ ...layer, icon: deliveryLayerIcons[index] }));
+
   return (
     <main className="relative isolate overflow-x-clip bg-[#0000FF] text-white">
       <TechPageBackground />
@@ -57,10 +109,10 @@ export default function ServicesPage() {
             variants={fadeUp}
             className="mx-auto max-w-3xl text-center"
           >
-            <p className="font-semibold uppercase tracking-[0.28em] text-cyan-300">Core capabilities</p>
-            <h2 className="mt-5 text-3xl font-bold md:text-5xl">A broader delivery team for your business systems</h2>
+            <p className="font-semibold uppercase tracking-[0.28em] text-cyan-300">{t.capabilitiesEyebrow}</p>
+            <h2 className="mt-5 text-3xl font-bold md:text-5xl">{t.capabilitiesTitle}</h2>
             <p className="mt-6 text-lg leading-8 text-white/72">
-              From packaged software to custom builds, we design, create, and implement solutions that are easier to operate, easier to support, and more aligned with how your team works.
+              {t.capabilitiesText}
             </p>
           </motion.div>
 
@@ -71,8 +123,8 @@ export default function ServicesPage() {
               return (
                 <MotionLink
                   key={service.slug}
-                  href={`/services/${service.slug}`}
-                  aria-label={`Learn more about ${service.title}`}
+                  href={localizePath(`/services/${service.slug}`, lang)}
+                  aria-label={t.learnMoreAria(service.title)}
                   whileHover={{ y: -16, rotateX: 7, rotateY: index % 2 === 0 ? 8 : -8, scale: 1.03 }}
                   className="group relative flex flex-col overflow-hidden rounded-[2rem] border border-white/12 bg-white/8 p-8 outline-none focus-visible:ring-4 focus-visible:ring-cyan-300/70 shadow-[0_26px_80px_rgba(0,0,0,0.24)] backdrop-blur-xl [transform-style:preserve-3d]"
                 >
@@ -89,7 +141,7 @@ export default function ServicesPage() {
                   <h3 className="relative mt-6 text-2xl font-bold [transform:translateZ(26px)]">{service.title}</h3>
                   <p className="relative mt-4 leading-7 text-white/72">{service.description}</p>
                   <span className="relative mt-auto inline-flex items-center gap-2 pt-6 text-sm font-semibold uppercase tracking-[0.2em] text-cyan-200 transition group-hover:gap-3 group-hover:text-white">
-                    Learn more <ArrowRight size={16} />
+                    {t.learnMore} <ArrowRight size={16} />
                   </span>
                 </MotionLink>
               );
@@ -102,10 +154,10 @@ export default function ServicesPage() {
         <DataNetworkBackground variant="light" className="opacity-88" />
         <div className="container relative z-10 mx-auto grid items-center gap-12 px-6 lg:grid-cols-[0.92fr_1.08fr]">
           <motion.div initial={{ opacity: 0, x: -30 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }}>
-            <p className="font-semibold uppercase tracking-[0.28em] text-cyan-300">How we work</p>
-            <h2 className="mt-5 text-3xl font-bold md:text-5xl">Delivery with clarity, control, and room to scale.</h2>
+            <p className="font-semibold uppercase tracking-[0.28em] text-cyan-300">{t.howEyebrow}</p>
+            <h2 className="mt-5 text-3xl font-bold md:text-5xl">{t.howTitle}</h2>
             <p className="mt-6 text-lg leading-8 text-white/72">
-              We keep you informed at every step, from the first discovery session to training and support after go-live, so you always know where your project stands.
+              {t.howText}
             </p>
           </motion.div>
 
@@ -148,7 +200,7 @@ export default function ServicesPage() {
               viewport={{ once: true, amount: 0.2 }}
               className="font-semibold uppercase tracking-[0.3em] text-cyan-300"
             >
-              Our Process
+              {t.processEyebrow}
             </motion.p>
             <motion.h2
               initial={{ opacity: 0, y: 26 }}
@@ -157,7 +209,7 @@ export default function ServicesPage() {
               transition={{ duration: 0.8, ease: "easeOut" }}
               className="mt-5 text-3xl font-bold md:text-5xl"
             >
-              Four steps from first idea to a system your team uses every day.
+              {t.processTitle}
             </motion.h2>
           </div>
 
@@ -182,7 +234,7 @@ export default function ServicesPage() {
                   </div>
                   {index < deliveryLayers.length - 1 && (
                     <div className="relative mt-auto flex items-center gap-2 pt-6 text-cyan-200">
-                      <span className="text-xs font-semibold uppercase tracking-[0.3em]">Next</span>
+                      <span className="text-xs font-semibold uppercase tracking-[0.3em]">{t.next}</span>
                       <ArrowRight size={16} />
                     </div>
                   )}

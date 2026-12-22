@@ -5,6 +5,7 @@ import { Building2, Sparkles } from "lucide-react";
 import { useRef, type CSSProperties } from "react";
 
 import { usePauseWhenOffscreen } from "@/components/usePauseWhenOffscreen";
+import { useLang } from "@/components/useLang";
 
 const clients = [
   {
@@ -47,9 +48,34 @@ const clients = [
 
 const track = [...clients, ...clients];
 
+const copy = {
+  en: {
+    eyebrow: "Our Clients",
+    title: "Organisations That Trust Us",
+    intro:
+      "We are proud to serve leading organisations across Mauritius with reliable software, infrastructure and technology support.",
+    partner: "Trusted Partner",
+    sectorLabel: "Sector",
+    verified: "Verified",
+    sectors: clients.map((client) => client.sector),
+  },
+  fr: {
+    eyebrow: "Nos clients",
+    title: "Ils nous font confiance",
+    intro:
+      "Nous sommes fiers d'accompagner des organisations de premier plan à Maurice avec des logiciels, une infrastructure et un support technologique fiables.",
+    partner: "Partenaire de confiance",
+    sectorLabel: "Secteur",
+    verified: "Vérifié",
+    sectors: ["Assurance", "Hôtel & spa", "Assurance", "Banque", "Coffrage & échafaudage", "Cabinet comptable"],
+  },
+};
+
 export default function Clients3DSlider() {
   const sectionRef = useRef<HTMLElement>(null);
   usePauseWhenOffscreen(sectionRef);
+  const lang = useLang();
+  const t = copy[lang];
 
   return (
     <section ref={sectionRef} className="relative overflow-hidden py-16 text-white md:py-24">
@@ -63,13 +89,13 @@ export default function Clients3DSlider() {
       <div className="container relative z-10 mx-auto px-6">
         <div className="mx-auto max-w-3xl text-center">
           <p className="text-sm font-semibold uppercase tracking-[0.34em] text-cyan-300">
-            Our Clients
+            {t.eyebrow}
           </p>
           <h2 className="mt-5 text-4xl font-bold leading-tight md:text-5xl">
-            Organisations That Trust Us
+            {t.title}
           </h2>
           <p className="mx-auto mt-6 max-w-2xl text-lg leading-8 text-white/74">
-            We are proud to serve leading organisations across Mauritius with reliable software, infrastructure and technology support.
+            {t.intro}
           </p>
         </div>
 
@@ -151,7 +177,7 @@ export default function Clients3DSlider() {
                         {client.name}
                       </h3>
                       <p className="mt-5 text-xs font-semibold uppercase tracking-[0.3em] text-cyan-100/86">
-                        Trusted Partner
+                        {t.partner}
                       </p>
                     </motion.div>
 
@@ -162,10 +188,10 @@ export default function Clients3DSlider() {
                         transition={{ duration: 11.5, repeat: Infinity, ease: "easeInOut", delay: delay + 0.18, times: [0, 0.38, 0.6, 0.84, 1] }}
                       >
                         <p className="text-[10px] font-semibold uppercase tracking-[0.3em] text-white/66">
-                          Sector
+                          {t.sectorLabel}
                         </p>
                         <p className="mt-2 text-sm text-white/92 drop-shadow-[0_8px_18px_rgba(15,23,42,0.22)] md:text-base">
-                          {client.sector}
+                          {t.sectors[index % clients.length]}
                         </p>
                       </motion.div>
 
@@ -175,7 +201,7 @@ export default function Clients3DSlider() {
                         transition={{ duration: 11.5, repeat: Infinity, ease: "easeInOut", delay: delay + 0.24, times: [0, 0.42, 0.64, 0.86, 1] }}
                         className="rounded-full border border-cyan-100/16 bg-white/10 px-2.5 py-1.5 text-[9px] font-bold uppercase tracking-[0.2em] text-white"
                       >
-                        Verified
+                        {t.verified}
                       </motion.span>
                     </div>
                   </div>

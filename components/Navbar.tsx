@@ -6,28 +6,85 @@ import { ArrowUpRight, Menu, X } from "lucide-react";
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { usePathname } from "next/navigation";
+import { localizePath, stripLangPrefix } from "@/components/i18nPaths";
+import { useLang } from "@/components/useLang";
+
+const copy = {
+  en: {
+    links: ["Home", "About", "Services", "Products", "Contact"],
+    homeLabel: "Macro Solution home",
+    tagline: "Software & IT · Mauritius",
+    toggle: "Toggle navigation",
+    switcher: "Choose language",
+  },
+  fr: {
+    links: ["Accueil", "À propos", "Services", "Produits", "Contact"],
+    homeLabel: "Accueil Macro Solution",
+    tagline: "Logiciels & IT · Maurice",
+    toggle: "Ouvrir ou fermer le menu",
+    switcher: "Choisir la langue",
+  },
+};
+
+// EN | FR switch: links to the same page in the other language.
+// Phones and tablets show only the other language to keep the header on one line.
+function LanguageSwitcher({ className = "" }: { className?: string }) {
+  const pathname = usePathname() ?? "/";
+  const lang = useLang();
+  const englishPath = stripLangPrefix(pathname);
+
+  return (
+    <div
+      role="group"
+      aria-label={copy[lang].switcher}
+      className={`flex items-center border border-white/18 bg-white/10 p-1 text-xs font-extrabold tracking-[0.18em] text-white shadow-[0_12px_32px_rgba(0,40,104,0.18)] backdrop-blur-md ${className}`}
+      style={{ clipPath: "polygon(0 0,100% 0,94% 100%,0 100%,8% 50%)" }}
+    >
+      {(["en", "fr"] as const).map((option) => {
+        const active = option === lang;
+        return (
+          <Link
+            key={option}
+            href={localizePath(englishPath, option)}
+            hrefLang={option}
+            lang={option}
+            aria-current={active ? "true" : undefined}
+            aria-label={option === "en" ? "English" : "Français"}
+            className={`relative inline-flex items-center gap-1.5 px-2.5 py-2 transition duration-300 lg:px-3 ${
+              active
+                ? "bg-white text-[#0018a8] shadow-[0_0_18px_rgba(125,211,252,0.55)] max-lg:hidden"
+                : "text-white/80 hover:bg-white/12 hover:text-white"
+            }`}
+          >
+            {option.toUpperCase()}
+          </Link>
+        );
+      })}
+    </div>
+  );
+}
 
 export default function Navbar() {
   const [open, setOpen] = useState(false);
-  const pathname = usePathname();
+  const pathname = usePathname() ?? "/";
+  const lang = useLang();
+  const t = copy[lang];
+  const homeHref = localizePath("/", lang);
 
-  const links = [
-    { label: "Home", href: "/" },
-    { label: "About", href: "/about" },
-    { label: "Services", href: "/services" },
-    { label: "Products", href: "/products" },
-    { label: "Contact", href: "/contact" },
-  ];
+  const links = ["/", "/about", "/services", "/products", "/contact"].map((path, index) => ({
+    label: t.links[index],
+    href: localizePath(path, lang),
+  }));
 
   return (
     <header className="fixed left-0 top-0 z-50 w-full bg-[linear-gradient(125deg,#0000FF_0%,#06174d_24%,#0018a8_48%,#083b8a_72%,#0000FF_100%)] shadow-[0_12px_36px_rgba(0,0,0,0.12)]">
       <div className="relative mx-auto flex w-full max-w-[1600px] items-center justify-between px-4 py-3 md:px-6 md:py-4">
         <Link
-          href="/"
-          aria-label="Macro Solution home"
-          className="group relative z-10 flex items-center gap-3 rounded-full outline-none focus-visible:ring-2 focus-visible:ring-cyan-300 focus-visible:ring-offset-2 focus-visible:ring-offset-[#06174d]"
+          href={homeHref}
+          aria-label={t.homeLabel}
+          className="group relative z-10 flex min-w-0 items-center gap-2 rounded-full min-[400px]:gap-3 outline-none focus-visible:ring-2 focus-visible:ring-cyan-300 focus-visible:ring-offset-2 focus-visible:ring-offset-[#06174d]"
         >
-          <span className="relative grid h-14 w-14 shrink-0 place-items-center md:h-16 md:w-16">
+          <span className="relative grid h-12 w-12 shrink-0 place-items-center min-[400px]:h-14 min-[400px]:w-14 md:h-16 md:w-16">
             {/* Soft halo */}
             <span
               aria-hidden="true"
@@ -52,26 +109,26 @@ export default function Navbar() {
           </span>
 
           {/* Wordmark: on phones (nav links hidden) and wide screens (room beside the centred links, 1360px+) */}
-          <span className="leading-none md:hidden min-[1360px]:block">
-            <span className="block text-base font-extrabold uppercase tracking-[0.14em] text-white md:text-lg">
+          <span className="leading-none max-[359px]:hidden md:hidden min-[1360px]:block">
+            <span className="block whitespace-nowrap text-sm font-extrabold uppercase tracking-[0.08em] text-white min-[400px]:text-base min-[400px]:tracking-[0.14em] md:text-lg">
               Macro <span className="text-cyan-300">Solution</span>
             </span>
-            <span className="mt-1.5 block text-[10px] font-semibold uppercase tracking-[0.28em] text-white/60">
-              Software &amp; IT &middot; Mauritius
+            <span className="mt-1.5 block whitespace-nowrap text-[9px] font-semibold uppercase tracking-[0.12em] text-white/60 min-[400px]:text-[10px] min-[400px]:tracking-[0.28em]">
+              {t.tagline}
             </span>
           </span>
         </Link>
 
-        <nav className="absolute left-1/2 z-10 hidden -translate-x-1/2 items-center gap-1 bg-transparent px-4 py-2.5 md:flex">
+        <nav className="absolute left-1/2 z-10 hidden w-max -translate-x-1/2 items-center gap-0.5 bg-transparent px-4 py-2.5 md:flex lg:gap-1">
           {links.map((item) => {
-            const isActive = item.href === "/" ? pathname === "/" : pathname === item.href || pathname.startsWith(`${item.href}/`);
-            const isContact = item.href === "/contact";
+            const isActive = item.href === homeHref ? pathname === homeHref : pathname === item.href || pathname.startsWith(`${item.href}/`);
+            const isContact = item.href === localizePath("/contact", lang);
 
             return (
               <motion.div key={item.href} whileHover={{ y: -3 }} transition={{ type: "spring", stiffness: 260, damping: 18 }}>
                 <Link
                   href={item.href}
-                  className={`group relative overflow-hidden px-5 py-3 text-sm font-bold uppercase tracking-[0.2em] transition duration-300 ${
+                  className={`group relative overflow-hidden px-2.5 py-3 text-xs font-bold uppercase tracking-[0.1em] transition duration-300 lg:px-5 lg:text-sm lg:tracking-[0.2em] ${
                     isActive
                       ? "bg-white/10 text-white shadow-[0_0_0_1px_rgba(255,255,255,0.18)]"
                       : isContact
@@ -116,14 +173,18 @@ export default function Navbar() {
           })}
         </nav>
 
-        <button
-          onClick={() => setOpen(!open)}
-          className="relative z-10 border border-white/18 bg-white/10 p-3 text-white shadow-[0_12px_32px_rgba(0,40,104,0.18)] backdrop-blur-md md:hidden"
-          style={{ clipPath: "polygon(0 0,100% 0,94% 100%,0 100%,10% 50%)" }}
-          aria-label="Toggle navigation"
-        >
-          {open ? <X /> : <Menu />}
-        </button>
+        <div className="relative z-10 flex shrink-0 items-center gap-2">
+          <LanguageSwitcher />
+          <button
+            onClick={() => setOpen(!open)}
+            className="shrink-0 border border-white/18 bg-white/10 p-3 text-white shadow-[0_12px_32px_rgba(0,40,104,0.18)] backdrop-blur-md md:hidden"
+            style={{ clipPath: "polygon(0 0,100% 0,94% 100%,0 100%,10% 50%)" }}
+            aria-label={t.toggle}
+            aria-expanded={open}
+          >
+            {open ? <X /> : <Menu />}
+          </button>
+        </div>
       </div>
 
       <AnimatePresence>
@@ -137,7 +198,7 @@ export default function Navbar() {
           >
             <div className="flex flex-col gap-3 p-6">
               {links.map((item) => {
-                const isActive = item.href === "/" ? pathname === "/" : pathname === item.href || pathname.startsWith(`${item.href}/`);
+                const isActive = item.href === homeHref ? pathname === homeHref : pathname === item.href || pathname.startsWith(`${item.href}/`);
 
                 return (
                   <Link

@@ -3,24 +3,35 @@
 import { motion, useScroll, useTransform } from "framer-motion";
 import { Eye, Orbit, Sparkles, Target, Zap } from "lucide-react";
 import { useRef } from "react";
+import { getCompanyProfile } from "@/components/companyProfile";
+import { useLang } from "@/components/useLang";
 
-const principles = ["Innovate", "Scale", "Deliver", "Transform"];
+const text = {
+  en: {
+    badge: "Mission & Vision",
+    title: "Our Purpose & Direction",
+    intro: "What drives Macro Solution, and where we are heading.",
+    principles: ["Innovate", "Scale", "Deliver", "Transform"],
+    cardTitles: ["World-class business software", "A leading IT partner in the region"],
+  },
+  fr: {
+    badge: "Mission & Vision",
+    title: "Notre raison d'être et notre cap",
+    intro: "Ce qui anime Macro Solution, et la direction que nous prenons.",
+    principles: ["Innover", "Évoluer", "Livrer", "Transformer"],
+    cardTitles: ["Des logiciels de gestion de classe mondiale", "Un partenaire informatique de référence dans la région"],
+  },
+};
 
 const cards = [
   {
     eyebrow: "M I S S I O N",
-    title: "World-class business software",
-    copy:
-      "To design, create, and implement world class IT management software that improves productivity, competitiveness, and innovation.",
     Icon: Target,
     accent: "from-cyan-300 via-sky-400 to-[#0b5ed7]",
     glow: "bg-cyan-300/24",
   },
   {
     eyebrow: "V I S I O N",
-    title: "A leading IT partner in the region",
-    copy:
-      "To become one of the leading software and IT solutions companies in the region.",
     Icon: Eye,
     accent: "from-[#8b5cf6] via-[#4d9fff] to-cyan-300",
     glow: "bg-violet-300/22",
@@ -28,6 +39,11 @@ const cards = [
 ];
 
 export default function MissionVision3D() {
+  const lang = useLang();
+  const t = text[lang];
+  const { company } = getCompanyProfile(lang);
+  const cardCopy = [company.mission, company.vision];
+  const principles = t.principles;
   const sectionRef = useRef<HTMLElement>(null);
   const { scrollYProgress } = useScroll({
     target: sectionRef,
@@ -72,13 +88,13 @@ export default function MissionVision3D() {
         >
           <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-5 py-2 text-sm font-semibold uppercase tracking-[0.32em] text-cyan-100 shadow-[0_18px_60px_rgba(3,15,37,0.22)] backdrop-blur-md">
             <Sparkles size={15} />
-            Mission &amp; Vision
+            {t.badge}
           </span>
           <h2 className="mt-6 text-4xl font-black leading-tight tracking-tight md:text-6xl">
-            Our Purpose &amp; Direction
+            {t.title}
           </h2>
           <p className="mx-auto mt-6 max-w-2xl text-lg leading-8 text-white/74">
-            What drives Macro Solution, and where we are heading.
+            {t.intro}
           </p>
         </motion.div>
 
@@ -99,7 +115,9 @@ export default function MissionVision3D() {
             style={{ rotateX: stageRotateX, rotateY: stageRotateY, scale: stageScale }}
             className="grid gap-5 [transform-style:preserve-3d] lg:grid-cols-[minmax(0,0.9fr)_0.56fr_minmax(0,0.9fr)] lg:items-center"
           >
-            {cards.map(({ eyebrow, title, copy, Icon, accent, glow }, index) => {
+            {cards.map(({ eyebrow, Icon, accent, glow }, index) => {
+              const title = t.cardTitles[index];
+              const copy = cardCopy[index];
               const cardMotion = index === 0
                 ? { rotateY: missionRotateY, rotateX: missionRotateX, y: missionY, scale: missionScale }
                 : { rotateY: visionRotateY, rotateX: visionRotateX, y: visionY, scale: visionScale };
