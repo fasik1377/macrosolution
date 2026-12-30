@@ -2,6 +2,7 @@ import type { MetadataRoute } from "next";
 import { SITE_URL } from "@/components/seo";
 import { services } from "@/components/companyProfile";
 import { BLACK_RIVER_PATH } from "@/components/blackRiverLanding";
+import { localLandingPages } from "@/components/localLanding";
 import { localizePath } from "@/components/i18nPaths";
 
 // Served at /sitemap.xml (referenced from public/robots.txt and public/llms.txt).
@@ -21,6 +22,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     })),
     { url: `${SITE_URL}/contact`, lastModified, changeFrequency: "monthly", priority: 0.7 },
     { url: `${SITE_URL}${BLACK_RIVER_PATH}`, lastModified, changeFrequency: "monthly", priority: 0.8 },
+    ...Object.values(localLandingPages).map((page) => ({
+      url: `${SITE_URL}${page.path}`,
+      lastModified,
+      changeFrequency: "monthly" as const,
+      priority: 0.8,
+    })),
   ];
 
   // Every page also exists in French under /fr. Each entry lists both versions (hreflang).

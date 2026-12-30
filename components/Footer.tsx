@@ -10,6 +10,11 @@ import { localizePath } from "@/components/i18nPaths";
 import { useLang } from "@/components/useLang";
 
 const navPaths = ["/", "/about", "/services", "/products", "/contact"];
+const areaPaths = [
+  "/custom-software-development-port-louis",
+  "/custom-software-development-vacoas-phoenix",
+  "/custom-software-development-black-river",
+];
 
 const copy = {
   en: {
@@ -18,7 +23,8 @@ const copy = {
     partner: "Your Technology Partner in Mauritius",
     primusAlt: "PRIMUS secondary logo",
     navLabel: "Footer navigation",
-    blackRiver: "Custom software development in Black River",
+    areasLabel: "Software development in",
+    areas: ["Port Louis", "Vacoas-Phoenix", "Black River"],
     copyright: "Copyright 2026 Macro Solution. All rights reserved.",
   },
   fr: {
@@ -27,7 +33,8 @@ const copy = {
     partner: "Votre partenaire technologique à Maurice",
     primusAlt: "Logo secondaire PRIMUS",
     navLabel: "Navigation du pied de page",
-    blackRiver: "Développement de logiciels sur mesure à Rivière Noire",
+    areasLabel: "Développement de logiciels à",
+    areas: ["Port-Louis", "Vacoas-Phoenix", "Rivière Noire"],
     copyright: "Copyright 2026 Macro Solution. Tous droits réservés.",
   },
 };
@@ -119,13 +126,19 @@ export default function Footer({ background = true }: FooterProps) {
           </nav>
         </div>
 
+        {/* Local landing pages (SEO): one link per area served. */}
         <p className="pt-6 text-center text-sm text-white/68">
-          <Link href={localizePath("/custom-software-development-black-river", lang)} className="transition hover:text-cyan-100">
-            {t.blackRiver}
-          </Link>
-          <span aria-hidden="true" className="mx-2">&middot;</span>
-          {t.copyright}
+          {t.areasLabel}{" "}
+          {areaPaths.map((path, index) => (
+            <span key={path}>
+              {index > 0 && <span aria-hidden="true" className="mx-1.5">&middot;</span>}
+              <Link href={localizePath(path, lang)} className="font-semibold text-white/85 transition hover:text-cyan-100">
+                {t.areas[index]}
+              </Link>
+            </span>
+          ))}
         </p>
+        <p className="pt-2 text-center text-sm text-white/68">{t.copyright}</p>
       </div>
     </footer>
   );

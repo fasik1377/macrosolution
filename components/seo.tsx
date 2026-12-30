@@ -354,3 +354,80 @@ export const blackRiverSchema = {
     },
   ],
 };
+
+// Local landing pages (Port Louis, Vacoas-Phoenix, ...): WebPage, Service, BreadcrumbList and FAQPage,
+// in the page's language. `path` is the page's own path (/fr/... for French).
+export function localLandingSchema({
+  path,
+  lang,
+  city,
+  content,
+}: {
+  path: string;
+  lang: "en" | "fr";
+  city: string;
+  content: {
+    seo: { title: string; description: string };
+    serviceName: string;
+    breadcrumb: { home: string; services: string };
+    faq: { items: { question: string; answer: string }[] };
+  };
+}) {
+  const url = `${SITE_URL}${path}`;
+  const inLanguage = lang === "fr" ? "fr-MU" : "en-MU";
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": ORGANIZATION_ID,
+        name: "Macro Solution Ltd",
+        url: `${SITE_URL}/`,
+        email: "info@macrosolution.mu",
+        telephone: telephones,
+        address,
+      },
+      {
+        "@type": "WebPage",
+        "@id": `${url}#webpage`,
+        url,
+        name: content.seo.title,
+        description: content.seo.description,
+        inLanguage,
+        isPartOf: { "@id": WEBSITE_ID },
+        breadcrumb: { "@id": `${url}#breadcrumb` },
+        mainEntity: { "@id": `${url}#service` },
+      },
+      {
+        "@type": "Service",
+        "@id": `${url}#service`,
+        name: content.serviceName,
+        serviceType: "Custom software development",
+        description: content.seo.description,
+        url,
+        provider: { "@id": ORGANIZATION_ID },
+        areaServed: [{ "@type": "City", name: city }, mauritius],
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": `${url}#breadcrumb`,
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: content.breadcrumb.home, item: `${SITE_URL}${localizePath("/", lang)}` },
+          { "@type": "ListItem", position: 2, name: content.breadcrumb.services, item: `${SITE_URL}${localizePath("/services", lang)}` },
+          { "@type": "ListItem", position: 3, name: content.serviceName, item: url },
+        ],
+      },
+      {
+        "@type": "FAQPage",
+        "@id": `${url}#faq`,
+        isPartOf: { "@id": `${url}#webpage` },
+        inLanguage,
+        mainEntity: content.faq.items.map(({ question, answer }) => ({
+          "@type": "Question",
+          name: question,
+          acceptedAnswer: { "@type": "Answer", text: answer },
+        })),
+      },
+    ],
+  };
+}
